@@ -1,0 +1,43 @@
+# Maquettes
+
+Maquettes validées par l'accompagnant le 13/12/2026, faites avec Claude Design.
+Elles servent pour la **forme** des écrans. Le contenu des exercices vient de [`contenu/`](../contenu/).
+[CHARTE.md](../CHARTE.md) reste la référence : en cas de désaccord, la charte l'emporte.
+
+| Fichier | Ce que c'est |
+|---|---|
+| `lire-ecrire.html` | La maquette d'origine, autonome : à ouvrir dans un navigateur, marche hors ligne. |
+| `lire-ecrire.png` | Capture de toute la maquette, pour la consulter sans navigateur. |
+| `lire-ecrire-source.html` | Le balisage lisible des écrans (styles, textes, états). Ne s'ouvre pas seul : sert de référence pour coder. |
+
+## Contenu de la maquette
+
+Écrans iPhone en portrait, 390 × 844. Pour chaque niveau, quatre états : avant réponse, première erreur (indice), deuxième erreur (réponse), bonne réponse.
+
+| Module | Niveau | Exercice | Tâche Linear |
+|---|---|---|---|
+| Lire | 1 | Écouter un mot, le retrouver écrit (4 mots) | LCM-9 |
+| Lire | 2 | Lire une phrase, répondre à une question (3 réponses) | LCM-9 |
+| Lire | 3 | Lire une annonce, une question par écran | LCM-9 |
+| Écrire un message | 1 | Comprendre un message, choisir la réponse | LCM-10 |
+| Écrire un message | 2 | Remettre les mots d'une réponse dans l'ordre | LCM-10 |
+| Écrire un message | 3 | Compléter une réponse à trous | LCM-10 |
+| Écrire un message | 4 | Écrire une réponse courte, avec des mots proposés | LCM-10 |
+
+Écran de conversation : la variante retenue est **A, « proche de WhatsApp »**.
+
+## Règles communes tirées de la maquette
+
+- Toucher une réponse, puis valider. Un doigt qui glisse ne compte pas comme une erreur.
+- L'indice et la réponse arrivent dans une bulle bleu ciel, juste au-dessus du bouton, avec leur bouton Écouter.
+- Un essai non retenu reste visible, bordé de pointillés gris. Jamais barré, jamais rouge.
+- Le bouton principal inactif dit quoi faire (« Choisis un mot ») et devient bleu nuit dès qu'on a choisi.
+- +10 km par exercice, même quand la réponse est donnée.
+
+## Écarts avec la charte, à valider
+
+| Point | Maquette | Charte | Choix pour le code |
+|---|---|---|---|
+| Place du bouton Écouter | Carré de 64 px, à droite du texte qu'il lit | « Sous le titre ou sous le texte » (§ 4) | Suivre la maquette, si l'accompagnant confirme : la charte sera mise à jour. |
+| Couleurs de la conversation | Bulle envoyée `#D9FDD3`, fond `#EFE7DB`, coches `#2F8FC4`, en-tête `#F7F7F7` | Couleurs de la palette seulement (§ 2) | Ajouter ces couleurs dans `css/tokens.css`, réservées à l'écran de conversation. |
+| Clavier du niveau 4 | Clavier AZERTY dessiné, avec une rangée de mots proposés | — | Une page web ne peut pas modifier le clavier de l'iPhone : les mots proposés s'affichent juste au-dessus du vrai clavier. |

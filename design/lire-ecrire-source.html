@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="44944f01-2934-4b90-9d56-0a722ed60538"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("6a2c5b02-a3ea-4ae6-8648-3940407a057e") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("5aef75d7-67b0-4ef8-bd10-774ac4ae7a6f") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("12333fbe-f83c-4338-b359-54dff270634f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("7af66592-744f-4eef-887d-061c29c246c5") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>body{margin:0;background:#E9E4D8;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#1B2A41;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#1B2A41}a:hover{color:#4B5563}</style>
+</helmet>
+<div style="padding:56px 56px 120px;display:flex;flex-direction:column;gap:88px;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#1B2A41">
+
+<div style="display:flex;flex-direction:column;gap:16px;max-width:1000px">
+  <div style="font-size:18px;color:#4B5563">En route · Les cours de Mehdi</div>
+  <h1 style="margin:0;font-size:48px;line-height:1.1;font-weight:700">Modules « Lire » et « Écrire un message »</h1>
+  <p style="margin:0;font-size:21px;line-height:1.45;max-width:820px">Écrans iPhone en portrait, 390 × 844. Quatre états par niveau. La charte est appliquée telle quelle.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px">
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.45"><b>Toucher, puis valider.</b> Un doigt qui glisse ne compte pas comme une erreur.</div>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.45"><b>Indice et réponse</b> arrivent dans une bulle bleu ciel, juste au-dessus du bouton, avec leur bouton Écouter.</div>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.45"><b>Un essai non retenu</b> reste visible, en pointillé gris. Jamais barré, jamais rouge.</div>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.45"><b>Le bouton Écouter</b> est un carré de 64 px, toujours à droite du texte qu'il lit.</div>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.45"><b>+10 km par exercice,</b> même quand la réponse est donnée (charte, § 6).</div>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.45"><b>Le bouton inactif dit quoi faire :</b> « Choisis un mot ». Il devient bleu nuit dès qu'on a choisi.</div>
+  </div>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;align-items:baseline;gap:14px"><span style="background:#1B2A41;color:#FFC83D;font-size:18px;font-weight:700;padding:4px 12px;border-radius:8px">Module 1</span><h2 style="margin:0;font-size:36px;font-weight:700">Lire</h2></div>
+  <sc-for list="{{ lire }}" as="lvl" hint-placeholder-count="3">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:24px;font-weight:700">{{ lvl.tag }}</span><span style="font-size:21px;color:#4B5563">{{ lvl.desc }}</span></div>
+      <div style="display:flex;gap:40px;align-items:flex-start">
+        <sc-for list="{{ lvl.screens }}" as="s" hint-placeholder-count="4">
+          <div style="width:410px;flex:none;display:flex;flex-direction:column;gap:16px">
+            <div style="font-size:18px;font-weight:700">{{ s.stateLabel }}</div>
+            <div style="width:410px;height:864px;border-radius:62px;background:#1D2433;padding:10px;box-shadow:0 24px 48px rgba(27,42,65,.18)">
+              <div style="position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#F6F3EC;display:flex;flex-direction:column">
+                <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 32px 0 40px;font-size:17px;font-weight:700"><span>9:41</span><span style="width:26px;height:13px;border-radius:4px;border:1.5px solid #1B2A41;padding:1.5px;display:flex"><span style="flex:1;background:#1B2A41;border-radius:2px"></span></span></div>
+                <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:4px 24px 20px">
+                  <div style="display:flex;flex-direction:column;gap:8px;flex:none">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                      <span style="font-size:18px;color:#4B5563;white-space:nowrap">{{ s.level }}</span>
+                      <span style="display:flex;align-items:center;gap:8px">
+                        <sc-if value="{{ s.k.gain }}"><span style="font-size:18px;font-weight:700;background:#1B2A41;color:#FFC83D;border-radius:999px;padding:2px 10px">+10 km</span></sc-if>
+                        <span style="font-size:21px;font-weight:700">{{ s.k.km }}</span>
+                      </span>
+                    </div>
+                    <div style="height:10px;border-radius:5px;background:#1B2A41;overflow:hidden"><div style="height:100%;width:{{ s.k.pct }};background:#FFC83D"></div></div>
+                  </div>
+                  <sc-if value="{{ s.hasConsigne }}">
+                    <div style="display:flex;align-items:center;gap:12px;flex:none;margin-top:4px">
+                      <div style="flex:1;font-size:24px;line-height:1.35;font-weight:700;text-wrap:pretty">{{ s.consigne }}</div>
+                      <div style="flex:none;width:64px;height:64px;border-radius:16px;background:#E6E0D2;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ s.listenCard }}">
+                    <div style="background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:none">
+                      <div style="height:64px;width:100%;border-radius:16px;background:#E6E0D2;display:flex;align-items:center;justify-content:center;gap:12px;font-size:21px;font-weight:700"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg><span>Écouter le mot</span></div>
+                      <div style="font-size:18px;color:#4B5563">Écoute-le autant que tu veux.</div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ s.hasText }}">
+                    <div style="background:#fff;border-radius:20px;padding:16px 16px 16px 20px;display:flex;gap:12px;align-items:flex-start;flex:none">
+                      <div style="flex:1;display:flex;flex-direction:column;font-size:24px;line-height:1.4">
+                        <sc-if value="{{ s.hasTitle }}"><div style="font-weight:700">{{ s.textTitle }}</div></sc-if>
+                        <sc-for list="{{ s.lines }}" as="ln"><div><sc-for list="{{ ln.parts }}" as="p"><sc-if value="{{ p.plain }}"><span>{{ p.t }}</span></sc-if><sc-if value="{{ p.read }}"><span style="background:#FFC83D;border-radius:4px;box-shadow:0 0 0 2px #FFC83D">{{ p.t }}</span></sc-if><sc-if value="{{ p.hint }}"><span style="background:#DCE8F5;border-radius:4px;box-shadow:0 0 0 3px #DCE8F5;font-weight:700">{{ p.t }}</span></sc-if></sc-for></div></sc-for>
+                      </div>
+                      <sc-if value="{{ s.reading }}"><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#1B2A41;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></sc-if>
+                      <sc-if value="{{ s.notReading }}"><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#E6E0D2;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ s.hasQ }}">
+                    <div style="display:flex;align-items:center;gap:12px;flex:none">
+                      <div style="flex:1;font-size:24px;line-height:1.35;font-weight:700;text-wrap:pretty">{{ s.question }}</div>
+                      <div style="flex:none;width:64px;height:64px;border-radius:16px;background:#E6E0D2;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div>
+                    </div>
+                  </sc-if>
+                  <div style="display:grid;grid-template-columns:{{ s.cols }};gap:10px;flex:none">
+                    <sc-for list="{{ s.options }}" as="o">
+                      <sc-if value="{{ o.idle }}"><div style="min-height:64px;display:flex;align-items:center;padding:8px 20px;background:#fff;border:2px solid #E6E0D2;border-radius:16px;font-size:26px">{{ o.label }}</div></sc-if>
+                      <sc-if value="{{ o.tried }}"><div style="min-height:64px;display:flex;align-items:center;padding:8px 20px;border:2px dashed #B9B09C;border-radius:16px;font-size:26px;color:#4B5563">{{ o.label }}</div></sc-if>
+                      <sc-if value="{{ o.shown }}"><div style="min-height:64px;display:flex;align-items:center;padding:8px 20px;background:#DCE8F5;border:2px solid #1B2A41;border-radius:16px;font-size:26px;font-weight:700">{{ o.label }}</div></sc-if>
+                      <sc-if value="{{ o.good }}"><div style="min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 8px 20px;background:#D9EFE3;border:2px solid #1F6E4E;border-radius:16px;font-size:26px;font-weight:700;color:#1F6E4E"><span>{{ o.label }}</span><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1F6E4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div></sc-if>
+                    </sc-for>
+                  </div>
+                  <div style="flex:1"></div>
+                  <sc-if value="{{ s.fb.hint }}"><div style="display:flex;align-items:center;gap:12px;background:#DCE8F5;border-radius:18px;padding:8px 8px 8px 16px;flex:none"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 18h6"></path><path d="M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"></path></svg><div style="flex:1;font-size:24px;line-height:1.3;text-wrap:pretty">{{ s.fb.text }}</div><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></div></sc-if>
+                  <sc-if value="{{ s.fb.answer }}"><div style="display:flex;align-items:center;gap:12px;background:#DCE8F5;border-radius:18px;padding:8px 8px 8px 16px;flex:none"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg><div style="flex:1;font-size:24px;line-height:1.3;text-wrap:pretty">{{ s.fb.text }}</div><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></div></sc-if>
+                  <sc-if value="{{ s.fb.good }}"><div style="display:flex;align-items:center;gap:12px;background:#D9EFE3;border-radius:18px;padding:8px 8px 8px 16px;flex:none;color:#1F6E4E"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1F6E4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div style="flex:1;font-size:24px;line-height:1.3;font-weight:700">{{ s.fb.text }}</div><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></div></sc-if>
+                  <sc-if value="{{ s.btn.on }}"><div style="height:72px;flex:none;border-radius:22px;background:#1B2A41;color:#FFC83D;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 16px"><span style="white-space:nowrap;text-align:center">{{ s.btn.label }}</span></div></sc-if>
+                  <sc-if value="{{ s.btn.off }}"><div style="height:72px;flex:none;border-radius:22px;background:#E6E0D2;color:#4B5563;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 16px"><span style="white-space:nowrap;text-align:center">{{ s.btn.label }}</span></div></sc-if>
+                  <div style="height:32px;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:#4B5563;text-decoration:underline;text-underline-offset:4px">Faire une pause</div>
+                </div>
+                <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#1B2A41"></div>
+              </div>
+            </div>
+            <sc-if value="{{ showNotes }}"><div style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.45"><div><b>Lecture.</b> {{ s.n1 }}</div><div><b>Fatigue.</b> {{ s.n2 }}</div></div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;align-items:baseline;gap:14px"><span style="background:#1B2A41;color:#FFC83D;font-size:18px;font-weight:700;padding:4px 12px;border-radius:8px">Module 2</span><h2 style="margin:0;font-size:36px;font-weight:700">Écrire un message</h2></div>
+  <sc-for list="{{ ecrire }}" as="v" hint-placeholder-count="2">
+    <div style="display:flex;flex-direction:column;gap:40px;padding-top:24px;border-top:2px solid #D8D1C1">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:900px">
+        <div style="display:flex;align-items:baseline;gap:14px"><span style="background:#FFC83D;color:#1B2A41;font-size:21px;font-weight:700;padding:4px 14px;border-radius:8px">{{ v.badge }}</span><span style="font-size:30px;font-weight:700">{{ v.title }}</span></div>
+        <p style="margin:0;font-size:19px;line-height:1.5">{{ v.desc }}</p>
+      </div>
+      <sc-for list="{{ v.levels }}" as="lvl" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:24px;font-weight:700">{{ lvl.tag }}</span><span style="font-size:21px;color:#4B5563">{{ lvl.desc }}</span></div>
+          <div style="display:flex;gap:40px;align-items:flex-start">
+            <sc-for list="{{ lvl.screens }}" as="s" hint-placeholder-count="4">
+              <div style="width:410px;flex:none;display:flex;flex-direction:column;gap:16px">
+                <div style="font-size:18px;font-weight:700">{{ s.stateLabel }}</div>
+                <div style="width:410px;height:864px;border-radius:62px;background:#1D2433;padding:10px;box-shadow:0 24px 48px rgba(27,42,65,.18)">
+                  <div style="position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#F6F3EC;display:flex;flex-direction:column">
+                    <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 32px 0 40px;font-size:17px;font-weight:700;background:{{ s.topBg }}"><span>9:41</span><span style="width:26px;height:13px;border-radius:4px;border:1.5px solid #1B2A41;padding:1.5px;display:flex"><span style="flex:1;background:#1B2A41;border-radius:2px"></span></span></div>
+                    <sc-if value="{{ s.isA }}">
+                      <div style="flex:none;background:#F7F7F7;display:flex;align-items:center;gap:10px;padding:4px 16px 10px 8px">
+                        <svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+                        <div style="width:44px;height:44px;border-radius:50%;background:#E6E0D2;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;flex:none">{{ s.c.initial }}</div>
+                        <div style="display:flex;flex-direction:column;flex:1;line-height:1.2"><span style="font-size:21px;font-weight:700">{{ s.c.name }}</span><span style="font-size:18px;color:#4B5563">{{ s.c.sub }}</span></div>
+                      </div>
+                      <div style="flex:none;background:#F6F3EC;padding:10px 16px;display:flex;align-items:center;gap:12px;border-top:1px solid #E2DDD0;border-bottom:1px solid #E2DDD0">
+                        <span style="font-size:18px;font-weight:700">{{ s.k.km }}</span>
+                        <div style="flex:1;height:8px;border-radius:4px;background:#1B2A41;overflow:hidden"><div style="height:100%;width:{{ s.k.pct }};background:#FFC83D"></div></div>
+                        <sc-if value="{{ s.k.gain }}"><span style="font-size:18px;font-weight:700;background:#1B2A41;color:#FFC83D;border-radius:999px;padding:2px 10px">+10 km</span></sc-if>
+                        <sc-if value="{{ s.keyboard }}"><span style="font-size:18px;color:#4B5563;text-decoration:underline;text-underline-offset:4px">Pause</span></sc-if>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ s.isB }}">
+                      <div style="flex:none;padding:2px 24px 8px;display:flex;flex-direction:column;gap:8px">
+                        <sc-if value="{{ s.noKb }}"><div style="display:flex;flex-direction:column;gap:8px">
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                            <span style="font-size:18px;color:#4B5563;white-space:nowrap">{{ s.level }}</span>
+                            <span style="display:flex;align-items:center;gap:8px">
+                              <sc-if value="{{ s.k.gain }}"><span style="font-size:18px;font-weight:700;background:#1B2A41;color:#FFC83D;border-radius:999px;padding:2px 10px">+10 km</span></sc-if>
+                              <span style="font-size:21px;font-weight:700">{{ s.k.km }}</span>
+                            </span>
+                          </div>
+                          <div style="height:10px;border-radius:5px;background:#1B2A41;overflow:hidden"><div style="height:100%;width:{{ s.k.pct }};background:#FFC83D"></div></div>
+                        </div></sc-if>
+                        <div style="display:flex;align-items:center;gap:12px;padding-top:4px">
+                          <div style="width:48px;height:48px;border-radius:50%;background:#1B2A41;color:#FFC83D;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex:none">{{ s.c.initial }}</div>
+                          <div style="display:flex;flex-direction:column;flex:1;line-height:1.2"><span style="font-size:24px;font-weight:700">{{ s.c.name }}</span><span style="font-size:18px;color:#4B5563">{{ s.c.sub }}</span></div>
+                          <sc-if value="{{ s.keyboard }}"><span style="font-size:18px;color:#4B5563;text-decoration:underline;text-underline-offset:4px">Pause</span></sc-if>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:10px 16px;background-color:{{ s.chatBg }};background-image:{{ s.chatImg }};background-size:20px 20px;border-top:{{ s.chatBorder }}">
+                      <sc-for list="{{ s.msgs }}" as="m">
+                        <sc-if value="{{ m.them }}">
+                          <div style="display:flex;align-items:flex-end;gap:8px">
+                            <sc-if value="{{ s.isA }}"><div style="max-width:250px;background:#fff;border-radius:4px 18px 18px 18px;padding:8px 12px 4px;box-shadow:0 1px 1px rgba(27,42,65,.14);display:flex;flex-direction:column"><div style="font-size:24px;line-height:1.3"><sc-for list="{{ m.parts }}" as="p"><sc-if value="{{ p.plain }}"><span>{{ p.t }}</span></sc-if><sc-if value="{{ p.read }}"><span style="background:#FFC83D;border-radius:4px;box-shadow:0 0 0 2px #FFC83D">{{ p.t }}</span></sc-if><sc-if value="{{ p.hint }}"><span style="background:#DCE8F5;border-radius:4px;box-shadow:0 0 0 3px #DCE8F5;font-weight:700">{{ p.t }}</span></sc-if></sc-for></div><div style="align-self:flex-end;font-size:18px;color:#4B5563">{{ m.time }}</div></div></sc-if>
+                            <sc-if value="{{ s.isB }}"><div style="max-width:250px;background:#fff;border:2px solid #E6E0D2;border-radius:6px 20px 20px 20px;padding:10px 14px"><div style="font-size:24px;line-height:1.3"><sc-for list="{{ m.parts }}" as="p"><sc-if value="{{ p.plain }}"><span>{{ p.t }}</span></sc-if><sc-if value="{{ p.read }}"><span style="background:#FFC83D;border-radius:4px;box-shadow:0 0 0 2px #FFC83D">{{ p.t }}</span></sc-if><sc-if value="{{ p.hint }}"><span style="background:#DCE8F5;border-radius:4px;box-shadow:0 0 0 3px #DCE8F5;font-weight:700">{{ p.t }}</span></sc-if></sc-for></div></div></sc-if>
+                            <sc-if value="{{ m.reading }}"><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#1B2A41;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></sc-if>
+                            <sc-if value="{{ m.notReading }}"><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#E6E0D2;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></sc-if>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ m.me }}">
+                          <sc-if value="{{ s.isA }}"><div style="align-self:flex-end;max-width:290px;background:#D9FDD3;border-radius:18px 4px 18px 18px;padding:8px 12px 4px;box-shadow:0 1px 1px rgba(27,42,65,.14);display:flex;flex-direction:column"><div style="font-size:24px;line-height:1.3">{{ m.text }}</div><div style="align-self:flex-end;display:flex;align-items:center;gap:4px;font-size:18px;color:#4B5563"><span>{{ m.time }}</span><svg width="22" height="16" sc-camel-view-box="0 0 22 16" fill="none" stroke="#2F8FC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8.5l4 4L13 4"></path><path d="M8.5 12.5L16 4.5"></path><path d="M11 12.5l9-9"></path></svg></div></div></sc-if>
+                          <sc-if value="{{ s.isB }}"><div style="align-self:flex-end;max-width:290px;background:#1B2A41;color:#F6F3EC;border-radius:20px 6px 20px 20px;padding:10px 14px;font-size:24px;line-height:1.3">{{ m.text }}</div></sc-if>
+                        </sc-if>
+                      </sc-for>
+                    </div>
+                    <div style="flex:none;background:{{ s.panelBg }};border-top:{{ s.panelBorder }};padding:{{ s.panelPad }};display:flex;flex-direction:column;gap:10px">
+                      <sc-if value="{{ s.hasConsigne }}">
+                        <div style="display:flex;align-items:center;gap:12px">
+                          <div style="flex:1;font-size:24px;line-height:1.35;font-weight:700;text-wrap:pretty">{{ s.consigne }}</div>
+                          <div style="flex:none;width:64px;height:64px;border-radius:16px;background:#E6E0D2;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ s.fb.hint }}"><div style="display:flex;align-items:center;gap:12px;background:#DCE8F5;border-radius:18px;padding:8px 8px 8px 16px"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 18h6"></path><path d="M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"></path></svg><div style="flex:1;font-size:24px;line-height:1.3;text-wrap:pretty">{{ s.fb.text }}</div><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></div></sc-if>
+                      <sc-if value="{{ s.fb.answer }}"><div style="display:flex;align-items:center;gap:12px;background:#DCE8F5;border-radius:18px;padding:8px 8px 8px 16px"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg><div style="flex:1;font-size:24px;line-height:1.3;text-wrap:pretty">{{ s.fb.text }}</div><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></div></sc-if>
+                      <sc-if value="{{ s.fb.good }}"><div style="display:flex;align-items:center;gap:12px;background:#D9EFE3;border-radius:18px;padding:8px 8px 8px 16px;color:#1F6E4E"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1F6E4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div style="flex:1;font-size:24px;line-height:1.3;font-weight:700">{{ s.fb.text }}</div><div style="flex:none;width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1B2A41" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"></path><path d="M16 9a4.5 4.5 0 0 1 0 6"></path><path d="M18.8 6.5a8 8 0 0 1 0 11"></path></svg></div></div></sc-if>
+                      <sc-if value="{{ s.isChoice }}">
+                        <div style="display:flex;flex-direction:column;gap:10px">
+                          <sc-for list="{{ s.options }}" as="o">
+                            <sc-if value="{{ o.idle }}"><div style="min-height:64px;display:flex;align-items:center;padding:6px 18px;background:#fff;border:2px solid #E6E0D2;border-radius:16px;font-size:24px;line-height:1.3">{{ o.label }}</div></sc-if>
+                            <sc-if value="{{ o.tried }}"><div style="min-height:64px;display:flex;align-items:center;padding:6px 18px;border:2px dashed #B9B09C;border-radius:16px;font-size:24px;line-height:1.3;color:#4B5563">{{ o.label }}</div></sc-if>
+                            <sc-if value="{{ o.shown }}"><div style="min-height:64px;display:flex;align-items:center;padding:6px 18px;background:#DCE8F5;border:2px solid #1B2A41;border-radius:16px;font-size:24px;line-height:1.3;font-weight:700">{{ o.label }}</div></sc-if>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ s.hasDraft }}">
+                        <div style="display:flex;flex-direction:column;gap:6px">
+                          <sc-if value="{{ s.isB }}"><span style="font-size:18px;color:#4B5563">Ta réponse</span></sc-if>
+                          <div style="min-height:64px;background:#fff;border:{{ s.draftBorder }};border-radius:22px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:24px">
+                            <sc-for list="{{ s.draft }}" as="d">
+                              <sc-if value="{{ d.w }}"><span>{{ d.t }}</span></sc-if>
+                              <sc-if value="{{ d.slot }}"><span style="display:inline-block;width:68px;height:44px;border:2px dashed #B9B09C;border-radius:12px"></span></sc-if>
+                              <sc-if value="{{ d.chip }}"><span style="display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:12px;background:#F6F3EC;border:2px solid #1B2A41;font-weight:700">{{ d.t }}</span></sc-if>
+                              <sc-if value="{{ d.sky }}"><span style="display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:12px;background:#DCE8F5;border:2px solid #1B2A41;font-weight:700">{{ d.t }}</span></sc-if>
+                              <sc-if value="{{ d.soft }}"><span style="background:#DCE8F5;border-bottom:3px dotted #1B2A41;padding:0 3px">{{ d.t }}</span></sc-if>
+                              <sc-if value="{{ d.caret }}"><span style="display:inline-block;width:2px;height:30px;background:#1B2A41;margin:0 -6px"></span></sc-if>
+                              <sc-if value="{{ d.ph }}"><span style="color:#4B5563">{{ d.t }}</span></sc-if>
+                            </sc-for>
+                          </div>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ s.hasBank }}">
+                        <div style="display:flex;flex-wrap:wrap;gap:10px">
+                          <sc-for list="{{ s.bank }}" as="b">
+                            <sc-if value="{{ b.avail }}"><div style="height:64px;min-width:64px;padding:0 20px;border-radius:16px;background:#fff;border:2px solid #E6E0D2;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">{{ b.t }}</div></sc-if>
+                            <sc-if value="{{ b.used }}"><div style="height:64px;min-width:64px;padding:0 20px;border-radius:16px;border:2px dashed #D4CCBA;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:transparent">{{ b.t }}</div></sc-if>
+                            <sc-if value="{{ b.tried }}"><div style="height:64px;min-width:64px;padding:0 20px;border-radius:16px;border:2px dashed #B9B09C;display:flex;align-items:center;justify-content:center;font-size:24px;color:#4B5563">{{ b.t }}</div></sc-if>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ s.btn.on }}"><div style="height:72px;flex:none;border-radius:22px;background:#1B2A41;color:#FFC83D;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 16px"><span style="white-space:nowrap;text-align:center">{{ s.btn.label }}</span></div></sc-if>
+                      <sc-if value="{{ s.btn.off }}"><div style="height:72px;flex:none;border-radius:22px;background:#E6E0D2;color:#4B5563;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 16px"><span style="white-space:nowrap;text-align:center">{{ s.btn.label }}</span></div></sc-if>
+                      <sc-if value="{{ s.showPause }}"><div style="height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#4B5563;text-decoration:underline;text-underline-offset:4px">Faire une pause</div></sc-if>
+                    </div>
+                    <sc-if value="{{ s.keyboard }}">
+                      <div style="flex:none;background:#D5D8DE;padding:8px 5px 30px;display:flex;flex-direction:column;gap:8px">
+                        <div style="display:flex;gap:6px;padding:0 3px 4px">
+                          <sc-for list="{{ s.sugg }}" as="g">
+                            <sc-if value="{{ g.avail }}"><div style="flex:1;height:64px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700">{{ g.t }}</div></sc-if>
+                            <sc-if value="{{ g.hint }}"><div style="flex:1;height:64px;border-radius:12px;background:#DCE8F5;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700">{{ g.t }}</div></sc-if>
+                          </sc-for>
+                        </div>
+                        <sc-for list="{{ s.kb }}" as="row">
+                          <div style="display:flex;gap:5px">
+                            <sc-for list="{{ row.keys }}" as="k"><div style="flex:{{ k.grow }};height:44px;border-radius:6px;background:{{ k.bg }};box-shadow:0 1px 0 rgba(27,42,65,.3);display:flex;align-items:center;justify-content:center;font-size:20px">{{ k.t }}</div></sc-for>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#1B2A41"></div>
+                  </div>
+                </div>
+                <sc-if value="{{ showNotes }}"><div style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.45"><div><b>Lecture.</b> {{ s.n1 }}</div><div><b>Fatigue.</b> {{ s.n2 }}</div></div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Affichage&quot;},&quot;variante&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Les deux&quot;,&quot;A seulement&quot;,&quot;B seulement&quot;],&quot;default&quot;:&quot;A seulement&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affichage&quot;}}">
+const NB = '\u00A0';
+const TRIP = 955;
+const LBL = ['1 · Avant réponse', '2 · Première erreur : un indice', '3 · Deuxième erreur : la réponse', '4 · Bonne réponse'];
+const seg = (...a) => a.map(x => typeof x === 'string' ? { t: x, plain: true, read: false, hint: false } : { t: x[0], plain: false, read: x[1] === 'r', hint: x[1] === 'h' });
+const op = (label, st) => ({ label, idle: !st, tried: st === 't', good: st === 'g', shown: st === 's' });
+const ops = (labels, sts) => labels.map((l, i) => op(l, sts[i]));
+const km = (n, gain) => ({ km: n + NB + 'km', pct: (n / TRIP * 100).toFixed(1) + '%', gain: !!gain });
+const NOFB = { hint: false, answer: false, good: false, text: '' };
+const fb = (k, text) => ({ hint: k === 'h', answer: k === 'a', good: k === 'g', text });
+const on = label => ({ on: true, off: false, label });
+const off = label => ({ on: false, off: true, label });
+const line = (...a) => ({ parts: seg(...a) });
+
+const LIRE_DEF = { hasConsigne: false, consigne: '', listenCard: false, hasText: false, hasTitle: false, textTitle: '', lines: [], reading: false, hasQ: false, question: '', cols: '1fr', options: [], fb: NOFB };
+const lireLevel = (tag, desc, base, states) => ({ tag, desc, screens: states.map((s, i) => { const o = Object.assign({}, LIRE_DEF, base, s, { stateLabel: LBL[i] }); o.notReading = !o.reading; return o; }) });
+
+const W1 = ['virage', 'volant', 'vidange', 'garage'];
+const W2 = ['La Dacia', 'La Clio', 'La Golf'];
+const W3 = ['98' + NB + '000' + NB + 'km', '65' + NB + '000' + NB + 'DH', '2016'];
+const ann = (l3, l4) => [line('Dacia Logan, 2016'), line('98' + NB + '000' + NB + 'km, diesel'), l3 || line('Prix' + NB + ': 65' + NB + '000' + NB + 'DH'), l4 || line('Rachid, à Fès')];
+
+const LIRE = [
+  lireLevel('Niveau 1', 'Écouter un mot, le retrouver écrit', { level: 'Lire · niveau 1', hasConsigne: true, consigne: 'Écoute le mot. Trouve-le écrit.', listenCard: true, cols: '1fr 1fr' }, [
+    { k: km(120), options: ops(W1, []), btn: off('Choisis un mot'), n1: "Le mot est d'abord entendu : on part de l'oral, son point fort.", n2: 'Quatre mots courts, en deux colonnes. Aucune image pour deviner à sa place.' },
+    { k: km(120), options: ops(W1, ['t']), fb: fb('h', 'Écoute lentement' + NB + ': vi… dange.'), btn: off('Choisis un autre mot'), n1: "L'indice redit le mot lentement, découpé en syllabes.", n2: 'Le mot essayé reste là, en pointillé gris. Pas de croix, pas de couleur.' },
+    { k: km(130, 1), options: ops(W1, ['t', 0, 's', 't']), fb: fb('a', "C'était" + NB + ': vidange. On continue.'), btn: on('Continuer'), n1: 'La réponse est montrée à sa place dans la liste, entourée de bleu nuit.', n2: "+10 km quand même : l'effort compte autant que la réponse." },
+    { k: km(130, 1), options: ops(W1, [0, 0, 'g']), fb: fb('g', 'Bien vu.'), btn: on('Continuer'), n1: "Confirmation en deux mots, lisible d'un coup d'œil, et lue à voix haute.", n2: 'Ni son, ni confettis : un fondu doux, puis « Continuer ».' },
+  ]),
+  lireLevel('Niveau 2', 'Lire une phrase, répondre à une question', { level: 'Lire · niveau 2', hasConsigne: true, consigne: 'Lis la phrase, puis réponds.', hasText: true, hasQ: true, question: 'Quelle voiture fait du bruit' + NB + '?', lines: [line('La Clio de mon père fait du bruit.')] }, [
+    { k: km(160), reading: true, lines: [line('La ', ['Clio', 'r'], ' de mon père fait du bruit.')], options: ops(W2, []), btn: off('Choisis une réponse'), n1: "Pendant l'écoute, le mot lu est surligné en jaune. L'œil suit la voix.", n2: 'Une phrase, une question, trois réponses de deux mots.' },
+    { k: km(160), lines: [line(['La Clio', 'h'], ' de mon père fait du bruit.')], options: ops(W2, ['t']), fb: fb('h', 'Relis le début de la phrase.'), btn: off('Choisis une autre réponse'), n1: 'Le passage utile est surligné en bleu ciel dans la phrase.', n2: "L'indice montre où regarder, sans donner la réponse." },
+    { k: km(170, 1), options: ops(W2, ['t', 's', 't']), fb: fb('a', "C'était" + NB + ': la Clio. On continue.'), btn: on('Continuer'), n1: 'La bonne réponse ressort, sur fond bleu ciel.', n2: "Le message ne parle pas de l'erreur. On avance." },
+    { k: km(170, 1), options: ops(W2, [0, 'g']), fb: fb('g', "C'est ça."), btn: on('Continuer'), n1: 'Vert pelouse et coche : le seul signal de réussite.', n2: 'Pas de « Bravo !!! ». Un ton sobre, d\'adulte à adulte.' },
+  ]),
+  lireLevel('Niveau 3', 'Lire une annonce, puis une question par écran', { hasText: true, hasTitle: false, textTitle: '', hasQ: true, level: 'Lire · niveau 3 · question 1 sur 2', question: 'Combien coûte la voiture' + NB + '?', lines: ann() }, [
+    { k: km(200), options: ops(W3, []), btn: off('Choisis une réponse'), n1: "L'annonce est coupée en lignes courtes : une info par ligne.", n2: 'Une seule question à la fois. L\'annonce reste visible, rien à mémoriser.' },
+    { k: km(200), lines: ann(line(['Prix', 'h'], NB + ': 65' + NB + '000' + NB + 'DH')), options: ops(W3, ['t']), fb: fb('h', 'Cherche le mot «' + NB + 'Prix' + NB + '».'), btn: off('Choisis une autre réponse'), n1: 'Le mot « Prix » est surligné dans l\'annonce.', n2: "L'indice apprend une méthode : chercher le mot clé." },
+    { k: km(200), lines: ann(line('Prix' + NB + ': ', ['65' + NB + '000' + NB + 'DH', 'h'])), options: ops(W3, ['t', 's', 't']), fb: fb('a', "C'était" + NB + ': 65' + NB + '000' + NB + 'DH. On continue.'), btn: on('Question suivante'), n1: "Le prix est surligné dans l'annonce et dans la liste.", n2: "Pas de km ici : ils arrivent à la fin de l'annonce." },
+    { k: km(210, 1), level: 'Lire · niveau 3 · question 2 sur 2', question: 'Dans quelle ville est la voiture' + NB + '?', options: ops(['Rabat', 'Oujda', 'Fès'], [0, 0, 'g']), fb: fb('g', "C'est ça."), btn: on('Continuer'), n1: 'Même annonce, nouvelle question : rien de neuf à déchiffrer.', n2: "+10 km pour l'annonce entière, une fois les questions finies." },
+  ]),
+];
+
+const V = {
+  A: { isA: true, isB: false, topBg: '#F7F7F7', chatBg: '#EFE7DB', chatImg: 'radial-gradient(rgba(27,42,65,.08) 1.5px, transparent 1.6px)', chatBorder: 'none', panelBg: '#F7F7F7', panelBorder: '1px solid #E2DDD0', draftBorder: '2px solid #E2DDD0' },
+  B: { isA: false, isB: true, topBg: '#F6F3EC', chatBg: '#F6F3EC', chatImg: 'none', chatBorder: '2px solid #E6E0D2', panelBg: '#F6F3EC', panelBorder: '2px solid #E6E0D2', draftBorder: '2px dashed #1B2A41' },
+};
+const them = (parts, reading) => ({ them: true, me: false, parts, reading: !!reading, notReading: !reading, time: '18:42', text: '' });
+const me = text => ({ them: false, me: true, parts: [], reading: false, notReading: false, time: '18:44', text });
+const pd = (type, t) => ({ t: t || '', w: type === 'w', slot: type === 'slot', chip: type === 'chip', sky: type === 'sky', soft: type === 'soft', caret: type === 'caret', ph: type === 'ph' });
+const bk = (t, st) => ({ t, avail: !st, used: st === 'u', tried: st === 't', hint: st === 'h' });
+const KB = [
+  'azertyuiop'.split(''), 'qsdfghjklm'.split(''), ['⇧', 'w', 'x', 'c', 'v', 'b', 'n', "'", '⌫'], ['123', 'espace', 'retour'],
+].map(r => ({ keys: r.map(t => ({ t: t === 'espace' ? '' : t, grow: t === 'espace' ? 5 : t === 'retour' ? 2.2 : (t.length > 1 && t !== 'espace') ? 1.4 : 1, bg: (t.length > 1 && t !== 'espace') ? '#B4B9C3' : '#fff' })) }));
+
+const ECR_DEF = { hasConsigne: false, consigne: '', fb: NOFB, isChoice: false, options: [], hasDraft: false, draft: [], hasBank: false, bank: [], keyboard: false, sugg: [], kb: KB, showPause: true, panelPad: '12px 20px 20px' };
+
+const E1o = ['Le Raja a gagné le derby.', 'Oui, samedi matin. Pas de souci.', 'La vidange coûte 400' + NB + 'DH.'];
+const e1m = (r, h) => them(seg('La Clio fait un ', r ? ['bruit', 'r'] : 'bruit', ' bizarre. Tu peux regarder ', h ? ['samedi', 'h'] : 'samedi', NB + '?'), r);
+const e2m = r => them(r ? seg('Tu viens voir le ', ['derby', 'r'], ' au café' + NB + '?') : seg('Tu viens voir le derby au café' + NB + '?'), r);
+const E2w = ['vous', 'Oui,', 'viens', 'avec', 'je'];
+const E2t = ['Oui,', 'je', 'viens', 'avec', 'vous'];
+const e3m = (r, h) => them(r ? seg('Match ', ['dimanche', 'r'], ' à 10' + NB + 'h. Tu ramènes quoi' + NB + '?') : h ? seg('Match dimanche à ', ['10' + NB + 'h', 'h'], '. Tu ramènes quoi' + NB + '?') : seg('Match dimanche à 10' + NB + 'h. Tu ramènes quoi' + NB + '?'), r);
+const e3d = (g1, g2) => [pd('w', 'Je viens à'), g1, pd('w', 'h avec le'), g2, pd('w', '.')];
+const e4m = r => them(r ? seg('Tu as payé combien pour la ', ['vidange', 'r'], NB + '?') : seg('Tu as payé combien pour la vidange' + NB + '?'), r);
+const E4s = ["J'ai", 'payé', '400', 'dirhams'];
+
+const ECR = [
+  { tag: 'Niveau 1', desc: 'Comprendre un message, choisir la réponse', c: { name: 'Papa', initial: 'P', subA: 'en ligne', subB: 'ton père' }, km0: 210, states: [
+    { msgs: [e1m(1)], hasConsigne: true, consigne: 'Lis le message. Choisis ta réponse.', isChoice: true, options: ops(E1o, []), btn: off('Choisis une réponse'), n1: 'Le message de Papa est lu à voix haute, mot par mot surligné.', n2: 'Trois réponses complètes, de vraies phrases de tous les jours.' },
+    { msgs: [e1m(0, 1)], isChoice: true, options: ops(E1o, ['t']), fb: fb('h', 'Papa parle de samedi. Cherche ce mot.'), btn: off('Choisis une autre réponse'), n1: 'Le mot « samedi » est surligné dans la bulle de Papa.', n2: "L'indice remplace la consigne : un seul texte à lire." },
+    { msgs: [e1m()], isChoice: true, options: ops(E1o, ['t', 's', 't']), fb: fb('a', "Voici la réponse. Tu peux l'envoyer."), btn: on('Envoyer'), n1: 'La bonne réponse est entourée, prête à partir.', n2: "C'est lui qui envoie : il garde la main. +10 km à l'envoi." },
+    { msgs: [e1m(), me('Oui, samedi matin. Pas de souci.')], gain: 1, fb: fb('g', 'Bien vu. Message envoyé.'), btn: on('Continuer'), n1: 'Sa réponse apparaît comme un vrai message envoyé.', n2: 'Un seul bouton reste : « Continuer ».' },
+  ] },
+  { tag: 'Niveau 2', desc: "Remettre les mots d'une réponse dans l'ordre", c: { name: 'Youssef', initial: 'Y', subA: 'en ligne', subB: 'ton cousin' }, km0: 230, states: [
+    { msgs: [e2m(1)], hasConsigne: true, consigne: "Remets les mots dans l'ordre.", hasDraft: true, draft: [1, 2, 3, 4, 5].map(() => pd('slot')), hasBank: true, bank: E2w.map(t => bk(t)), btn: off('Place tous les mots'), n1: 'Les mots sont de grandes étiquettes de 64 px, faciles à toucher.', n2: "Cinq mots seulement : une phrase qu'il pourrait vraiment envoyer." },
+    { msgs: [e2m()], hasDraft: true, draft: [pd('sky', 'Oui,'), pd('slot'), pd('slot'), pd('slot'), pd('slot')], hasBank: true, bank: E2w.map(t => bk(t, t === 'Oui,' ? 'u' : 0)), fb: fb('h', "Je t'aide" + NB + ': le premier mot est «' + NB + 'Oui' + NB + '».'), btn: off('Place les autres mots'), n1: "L'indice pose le premier mot à sa place, en bleu ciel.", n2: "On repart d'une phrase presque vide, pas d'un désordre à corriger." },
+    { msgs: [e2m()], hasDraft: true, draft: E2t.map(t => pd('sky', t)), hasBank: true, bank: E2w.map(t => bk(t, 'u')), fb: fb('a', "Voici l'ordre. Lis-le, puis envoie."), btn: on('Envoyer'), n1: "La phrase complète est posée dans l'ordre, en bleu ciel.", n2: "Il relit la phrase entière avant de l'envoyer." },
+    { msgs: [e2m(), me('Oui, je viens avec vous.')], gain: 1, fb: fb('g', "C'est ça. Message envoyé."), btn: on('Continuer'), n1: 'Le message envoyé se relit dans la conversation.', n2: 'Pas de score : seulement les kilomètres.' },
+  ] },
+  { tag: 'Niveau 3', desc: 'Compléter une réponse à trous', c: { name: 'Karim', initial: 'K', subA: 'en ligne', subB: 'le foot du dimanche' }, km0: 250, states: [
+    { msgs: [e3m(1)], hasConsigne: true, consigne: 'Complète ta réponse avec les mots.', hasDraft: true, draft: e3d(pd('slot'), pd('slot')), hasBank: true, bank: ['10', '20', 'ballon', 'cric'].map(t => bk(t)), btn: off('Complète les trous'), n1: 'Deux trous, quatre mots courts proposés.', n2: 'Le reste de la phrase est déjà écrit pour lui.' },
+    { msgs: [e3m(0, 1)], hasDraft: true, draft: e3d(pd('slot'), pd('chip', 'ballon')), hasBank: true, bank: [bk('10'), bk('20', 't'), bk('ballon', 'u'), bk('cric')], fb: fb('h', "Relis l'heure dans le message de Karim."), btn: off('Complète le premier trou'), n1: "L'heure est surlignée dans le message de Karim.", n2: 'Le mot bien placé, « ballon », reste en place.' },
+    { msgs: [e3m()], hasDraft: true, draft: e3d(pd('sky', '10'), pd('chip', 'ballon')), hasBank: true, bank: [bk('10', 'u'), bk('20', 't'), bk('ballon', 'u'), bk('cric')], fb: fb('a', "C'était" + NB + ': 10' + NB + 'h. Tu peux envoyer.'), btn: on('Envoyer'), n1: 'Le mot donné se distingue en bleu ciel dans la phrase.', n2: 'Le mot essayé reste visible, en pointillé, sans reproche.' },
+    { msgs: [e3m(), me('Je viens à 10' + NB + 'h avec le ballon.')], gain: 1, fb: fb('g', 'Propre. Message envoyé.'), btn: on('Continuer'), n1: 'La réponse part, complète, dans la conversation.', n2: "Pas de clavier à ce niveau : on écrit en touchant des mots." },
+  ] },
+  { tag: 'Niveau 4', desc: "Écrire une réponse courte, avec de l'aide", c: { name: 'Papa', initial: 'P', subA: 'en ligne', subB: 'ton père' }, km0: 270, states: [
+    { msgs: [e4m(1)], hasConsigne: true, consigne: 'Réponds à ton père. Écris le prix.', hasDraft: true, draft: [pd('caret'), pd('ph', 'Écris ici')], keyboard: true, showPause: false, panelPad: '14px 20px 12px', sugg: E4s.map(t => bk(t)), btn: off('Écris ta réponse'), n1: 'Des mots proposés au-dessus du clavier, en grand.', n2: 'Il peut écrire en touchant des mots, sans taper chaque lettre. « Pause » passe en haut.' },
+    { msgs: [e4m()], hasDraft: true, draft: [pd('w', "J'ai payé 400"), pd('soft', 'dirame'), pd('caret')], keyboard: true, showPause: false, panelPad: '14px 20px 12px', sugg: E4s.map(t => bk(t, t === 'dirhams' ? 'h' : 0)), fb: fb('h', 'Touche «' + NB + 'dirhams' + NB + '» pour corriger.'), btn: off('Corrige le mot souligné'), n1: 'Le mot à revoir est souligné en pointillé, sur fond bleu ciel. Jamais en rouge.', n2: 'Correction en un geste : toucher le mot proposé.' },
+    { msgs: [e4m()], hasDraft: true, draft: [pd('w', "J'ai payé 400"), pd('sky', 'dirhams'), pd('w', '.')], fb: fb('a', 'On écrit' + NB + ': dirhams. Tu peux envoyer.'), btn: on('Envoyer'), n1: "La phrase corrigée est prête. Il la relit, puis l'envoie.", n2: "Le clavier se ferme : l'écran redevient calme." },
+    { msgs: [e4m(), me("J'ai payé 400" + NB + 'dirhams.')], gain: 1, fb: fb('g', 'Bien vu. Message envoyé.'), btn: on('Continuer'), n1: "Le message part avec ses mots à lui, corrigés.", n2: '+10 km, comme à tous les niveaux.' },
+  ] },
+];
+
+const buildVariant = (key, badge, title, desc) => ({
+  badge, title, desc,
+  levels: ECR.map((L, li) => ({
+    tag: L.tag, desc: L.desc,
+    screens: L.states.map((s, i) => Object.assign({}, ECR_DEF, V[key], s, {
+      stateLabel: LBL[i], level: 'Écrire · niveau ' + (li + 1), noKb: !s.keyboard,
+      c: { name: L.c.name, initial: L.c.initial, sub: key === 'A' ? L.c.subA : L.c.subB },
+      k: km(L.km0 + (s.gain ? 10 : 0), s.gain),
+    })),
+  })),
+});
+
+const VA = buildVariant('A', 'Variante A · retenue', 'Proche de WhatsApp', "En-tête du contact, fond à motif, bulles blanches et vertes, heure et coches de lecture. Il retrouve les repères de son vrai téléphone. Les kilomètres passent dans une bande fine sous l'en-tête. Pas d'icônes d'appel : rien à toucher par erreur.");
+const VB = buildVariant('B', 'Variante B', 'Intégrée à « En route »', "Fond crème, niveau et kilomètres en haut comme dans « Lire ». Ses messages en bleu nuit, sans heure ni coches : moins de détails à lire. Le brouillon est une bulle en pointillé, « Ta réponse ».");
+
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.props.variante ?? 'A seulement';
+    const ecrire = v === 'A seulement' ? [VA] : v === 'B seulement' ? [VB] : [VA, VB];
+    return { lire: LIRE, ecrire, showNotes: this.props.showNotes ?? true };
+  }
+}
+</script>
+
+
+<div id="__claude_design_branding"><style>#__claude_design_branding{position:fixed;right:16px;bottom:16px;z-index:2147483646;display:flex;align-items:center;gap:7px;height:30px;padding:0 5px 0 10px;border-radius:999px;font-family:"Anthropic Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:12.5px;font-weight:400;line-height:1;letter-spacing:normal;text-transform:none;color:#141413;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(31,30,29,.14),0 2px 10px rgba(0,0,0,.09)}
+#__claude_design_branding *{box-sizing:border-box;margin:0}
+#__claude_design_branding a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#__claude_design_branding a:hover span{text-decoration:underline}
+#__claude_design_branding svg{flex:none}
+#__claude_design_branding a svg{color:#D97757}
+#__claude_design_branding button{width:20px;height:20px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:currentColor;opacity:.55;border:0;background:none;cursor:pointer;flex:none;font:inherit;transition:opacity .14s}
+#__claude_design_branding button:hover{opacity:1;background:rgba(127,127,127,.22)}
+@media print{#__claude_design_branding{display:none}}</style><a href="https://claude.com/product/design" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 20 21" fill="none" aria-hidden="true"><path fill="currentColor" d="M9.99902 0C15.5258 0.000170936 19.999 4.50643 19.999 10.0547C19.999 11.7656 19.5863 12.9976 18.7861 13.8203C17.9924 14.6362 16.9465 14.9138 15.9854 15.0078C15.05 15.0993 14.0097 15.0262 13.2549 15.0186C12.8524 15.0145 12.5177 15.0267 12.2441 15.0703C11.9682 15.1144 11.8143 15.1813 11.7305 15.2432C11.4745 15.4322 11.3353 15.7121 11.2656 16.1602C11.2303 16.3875 11.2168 16.6362 11.209 16.9131C11.2017 17.1715 11.1986 17.4893 11.1807 17.7705C11.1469 18.2975 11.0495 19.0865 10.4199 19.5908C9.7846 20.0996 8.88652 20.1057 7.85449 19.877C7.36399 19.7682 6.88652 19.6232 6.42578 19.4453C2.66989 17.9949 0.000187748 14.3414 0 10.0547C0 4.50643 4.47223 0.000171048 9.99902 0ZM9.99902 1.60547C5.36781 1.60564 1.60547 5.38391 1.60547 10.0547C1.60566 13.6582 3.84823 16.7296 7.00391 17.9482C7.39027 18.0974 7.79085 18.2184 8.20215 18.3096C9.1375 18.5169 9.384 18.3633 9.41602 18.3379C9.4524 18.3087 9.54558 18.1915 9.5791 17.668C9.5947 17.4239 9.59473 17.1786 9.60352 16.8672C9.61179 16.5742 9.62831 16.2435 9.67969 15.9131C9.78359 15.2455 10.0474 14.4906 10.7764 13.9521C11.1479 13.6778 11.5842 13.5493 11.9912 13.4844C12.4007 13.4191 12.8434 13.4088 13.2705 13.4131C14.1753 13.4222 15.0071 13.4905 15.8291 13.4102C16.6257 13.3322 17.2249 13.1235 17.6357 12.7012C18.0401 12.2855 18.3935 11.5261 18.3936 10.0547C18.3936 5.38391 14.6302 1.60564 9.99902 1.60547ZM5.11621 9.86719C5.86386 9.91468 6.45486 10.5348 6.45508 11.2939C6.45506 12.0838 5.81519 12.7245 5.02539 12.7246C4.28481 12.7246 3.67573 12.1617 3.60254 11.4404L3.59473 11.2939L3.60156 11.1533C3.66942 10.4596 4.23282 9.91186 4.93359 9.86719H5.11621ZM14.9814 7.19141C15.729 7.23889 16.3199 7.85919 16.3203 8.61816C16.3203 9.40801 15.6804 10.0487 14.8906 10.0488C14.1501 10.0487 13.5409 9.48586 13.4678 8.76465L13.46 8.61816L13.4668 8.47754C13.5348 7.78403 14.0983 7.23618 14.7988 7.19141H14.9814ZM6.4541 4.93457C7.20161 4.9822 7.79275 5.60231 7.79297 6.36133C7.79288 7.151 7.15291 7.7917 6.36328 7.79199C5.62274 7.79199 5.01369 7.22903 4.94043 6.50781L4.93262 6.36133L4.93945 6.2207C5.00731 5.52698 5.5707 4.97922 6.27148 4.93457H6.4541ZM11.3867 3.59668C12.1343 3.64419 12.7253 4.26436 12.7256 5.02344C12.7256 5.81326 12.0857 6.45393 11.2959 6.4541C10.5553 6.4541 9.94622 5.89123 9.87305 5.16992L9.86523 5.02344L9.87207 4.88281C9.93996 4.18912 10.5033 3.64133 11.2041 3.59668H11.3867Z"></path></svg><span>Made with Claude Design</span></a><button type="button" aria-label="Dismiss" onclick="this.parentElement.remove()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button></div></body></html>
