@@ -4,8 +4,9 @@ import { chargerProgression, progression, sauver, gagnerKm, ajouterMinutes, aujo
 import { messageDoux, marquerVu } from "./doux.js";
 import { parler, taire, lireBloc, reglerVoix, voixDisponible, voixFrancaises, voixChoisie, voixAutomatique, imposerVoix, noteVoix } from "./voix.js";
 import { lu } from "./lu.js";
-import { esc, nombre, avecArticle, aVille } from "./texte.js";
+import { esc, nombre, aVille } from "./texte.js";
 import { ICONES } from "./icones.js";
+import { nouvelExercice, ecranLire, choisir, valider, fini, derniereQuestion, questionSuivante, enregistrer, texteAttente } from "./lire.js";
 
 let D; // { reglages, mots, sujets }
 const racine = document.getElementById("app");
@@ -15,9 +16,11 @@ const H1 = 'tabindex="-1"';
 const titreLu = (texte, options) => lu([{ texte, tag: "h1", attrs: H1 }], options);
 const bouton = (action, texte, classe = "principal") => `<button class="${classe}" data-action="${action}">${esc(texte)}</button>`;
 
-function afficher(html) {
+// memeEcran : on redessine l'écran en cours (après « Valider »), sans fondu ni retour en haut.
+function afficher(html, { memeEcran = false } = {}) {
   taire();
-  racine.innerHTML = `<section class="ecran">${html}</section>`;
+  racine.innerHTML = `<section class="ecran${memeEcran ? " meme" : ""}">${html}</section>`;
+  if (memeEcran) return;
   window.scrollTo(0, 0);
   racine.querySelector("h1")?.focus({ preventScroll: true });
 }
@@ -47,16 +50,11 @@ const ECRANS = {
       <div class="bas">${bouton("accueil", "Retour", "secondaire")}</div>`);
   },
 
-  // Exercice provisoire « découvrir un mot » : il fait tourner la séance (nombre d'exercices, kilomètres)
-  // en attendant les vrais exercices du module Lire (LCM-9).
-  exercice() {
-    const s = seance, m = s.mots[s.n];
-    afficher(`<div class="tag">Lire · exercice ${s.n + 1} sur ${s.total}</div>${titreLu("Lis ce mot.")}
-      <div class="carte mot">${m.emoji ? `<div class="emoji">${m.emoji}</div>` : ""}${lu([
-        { texte: avecArticle(m), classe: "grand" },
-        { texte: m.syllabes.replaceAll("/", " · "), classe: "syllabes", dire: false },
-        { texte: m.phrase, tag: "p", classe: "phrase" }])}</div>
-      <div class="bas">${bouton("suivant", s.n + 1 < s.total ? "Suivant" : "Terminer")}${bouton("pause", "Faire une pause", "lien")}</div>`);
+  // Module « Lire » (js/lire.js).
+  exercice(options) {
+    const v = voyageActuel(D.reglages);
+    const ex = seance.ex;
+    afficher(ecranLire(ex, { km: progression().km, fraction: v ? v.kmDansVoyage / v.longueur : 0, gain: ex.gain }), options);
   },
 
   fin() {
@@ -125,17 +123,18 @@ const ECRANS = {
 // ---------- séance ----------
 let seance = null, apresDoux = null;
 
-function choisirMots(n) {
-  const p = progression(), vus = new Set(p.motsVus);
-  let choix = D.mots.filter((m) => m.niveau <= 2 && !vus.has(m.id));
-  if (choix.length < n) { p.motsVus = []; choix = D.mots.filter((m) => m.niveau <= 2); }
-  return choix.sort(() => Math.random() - 0.5).slice(0, n);
+// Un nouvel exercice. Au niveau 1, le mot se fait entendre tout de suite
+// (on vient d'appuyer sur un bouton : l'iPhone accepte alors de parler).
+function montrerExercice() {
+  seance.ex = nouvelExercice(D);
+  sauver(); // l'adaptation éventuelle est gardée tout de suite
+  ECRANS.exercice();
+  if (seance.ex.mot) parler(seance.ex.mot, { bouton: racine.querySelector(".ecouter-mot") });
 }
 
 function demarrerSeance() {
-  const total = D.reglages.seance.exercices;
-  seance = { total, n: 0, mots: choisirMots(total), kmDebut: progression().km, derniereAction: Date.now() };
-  ECRANS.exercice();
+  seance = { total: D.reglages.seance.exercices, n: 0, kmDebut: progression().km, derniereAction: Date.now() };
+  montrerExercice();
 }
 
 // Temps actif : on compte le temps entre deux actions, au plus 3 minutes (s'il a posé le téléphone).
@@ -145,14 +144,32 @@ function compterTemps() {
   seance.derniereAction = maintenant;
 }
 
+// Après « Valider » : l'écran montre l'indice, la réponse ou la confirmation, lus à voix haute.
+function validerReponse() {
+  const ex = seance.ex;
+  valider(ex);
+  if (fini(ex) && derniereQuestion(ex)) exerciceFini();
+  ECRANS.exercice({ memeEcran: true });
+  const b = racine.querySelector(".bulle .ecouter");
+  if (b) lireBloc(b);
+}
+
+// L'exercice est fini (trouvé, ou réponse montrée) : les km sont gagnés tout de suite, rien n'est perdu s'il quitte.
 function exerciceFini() {
   compterTemps();
-  const p = progression();
-  p.motsVus.push(seance.mots[seance.n].id);
+  enregistrer(D, seance.ex);
   aujourdhui().exercices++;
-  gagnerKm(D.reglages.kilometres.parExercice); // gagnés tout de suite : rien n'est perdu s'il quitte
+  seance.ex.gain = D.reglages.kilometres.parExercice;
+  gagnerKm(seance.ex.gain);
+  sauver();
+}
+
+function continuer() {
+  const ex = seance.ex;
+  if (!derniereQuestion(ex)) { questionSuivante(ex); return ECRANS.exercice(); }
   seance.n++;
-  if (seance.n < seance.total) { sauver(); return ECRANS.exercice(); }
+  if (seance.n < seance.total) return montrerExercice();
+  const p = progression();
   gagnerKm(D.reglages.kilometres.parSeance);
   p.seances++; aujourdhui().seances++;
   sauver();
@@ -188,7 +205,22 @@ const ACTIONS = {
   encore: avantSeance,
   ecrire: () => ECRANS.bientot(),
   progression: () => ECRANS.progression(),
-  suivant: exerciceFini,
+  choisir: (b) => {
+    if (!choisir(seance.ex, +b.dataset.i)) return;
+    // Sans redessiner l'écran : une lecture en cours continue.
+    racine.querySelectorAll(".choix-btn").forEach((x) => {
+      const oui = x === b;
+      x.classList.toggle("choisi", oui);
+      x.setAttribute("aria-pressed", oui);
+    });
+    const v = racine.querySelector('[data-action="valider"]');
+    v.disabled = false;
+    v.textContent = texteAttente(seance.ex);
+  },
+  valider: validerReponse,
+  continuer,
+  "ecouter-mot": (b) => parler(seance.ex.mot, { bouton: b }),
+  "dire-choix": (b) => parler(seance.ex.questions[seance.ex.q].choix[+b.dataset.i], { bouton: b }),
   pause: () => { if (seance && seance.n < seance.total) compterTemps(), sauver(); seance = null; ECRANS.pause(); },
   "doux-continuer": () => { const f = apresDoux ?? ECRANS.accueil; apresDoux = null; f(); },
   ecouter: (b) => lireBloc(b),
@@ -216,5 +248,6 @@ async function demarrer() {
 }
 window.addEventListener("hashchange", () => { if (D && location.hash === "#voix") ECRANS.voix(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) taire(); });
+window.__lcm = { exercice: () => seance?.ex }; // pour outils/tester-appli.mjs
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 demarrer();

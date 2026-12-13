@@ -9,11 +9,12 @@ const signaler = (ou, msg) => problemes.push(`${ou} : ${msg}`);
 
 const THEMES = ["voiture", "mecanique", "foot"];
 const MOTS_INTERDITS = /\b(faux|fausse|erreur|raté|ratée|nul|nulle|échec|perdu)\b/i;
-const MAX_MOTS = 10;
+const MAX_MOTS = 10; // une ligne de texte à lire
+const MAX_MOTS_MESSAGE = 8; // une question, un indice, une réponse proposée (CHARTE.md § 5)
 const compterMots = (t) => t.split(/\s+/).filter((m) => /[\p{L}\d]/u.test(m)).length;
-const verifierTexte = (ou, t) => {
+const verifierTexte = (ou, t, max = MAX_MOTS) => {
   if (typeof t !== "string" || !t.trim()) return signaler(ou, "texte vide");
-  if (compterMots(t) > MAX_MOTS) signaler(ou, `plus de ${MAX_MOTS} mots : « ${t} »`);
+  if (compterMots(t) > max) signaler(ou, `plus de ${max} mots : « ${t} »`);
   if (MOTS_INTERDITS.test(t)) signaler(ou, `mot qui juge : « ${t} »`);
 };
 const verifierBase = (ou, o, ids) => {
@@ -35,6 +36,20 @@ mots.forEach((m, i) => {
   verifierTexte(ou + " phrase", m.phrase);
 });
 
+// Une question : la question, la bonne réponse, l'indice, et pour « Lire » les autres réponses proposées et le passage à surligner.
+const plat = (x) => String(x).toLowerCase();
+function verifierQuestion(ou, q, texte, pourLire) {
+  verifierTexte(ou + " question", q.question, MAX_MOTS_MESSAGE);
+  verifierTexte(ou + " indice", q.indice, MAX_MOTS_MESSAGE);
+  if (!q.reponse) return signaler(ou, "réponse manquante");
+  verifierTexte(ou + " reponse", q.reponse, MAX_MOTS_MESSAGE);
+  if (q.autres === undefined && !pourLire) return;
+  if (!Array.isArray(q.autres) || q.autres.length !== 2) return signaler(ou, `« ${q.question} » : il faut 2 autres réponses dans « autres »`);
+  q.autres.forEach((a) => verifierTexte(ou + " autres", a, MAX_MOTS_MESSAGE));
+  if (new Set([q.reponse, ...q.autres].map(plat)).size !== 3) signaler(ou, `« ${q.question} » : la bonne réponse et les autres doivent être différentes`);
+  if (!q.passage || !texte.some((l) => plat(l).includes(plat(q.passage)))) signaler(ou, `« ${q.question} » : le passage « ${q.passage ?? ""} » n'est pas dans le texte`);
+}
+
 const sujets = lire("sujets.json").sujets;
 const idsSujets = new Set();
 sujets.forEach((s, i) => {
@@ -45,13 +60,19 @@ sujets.forEach((s, i) => {
   else s.texte.forEach((l) => verifierTexte(ou + " texte", l));
   (s.mots ?? []).forEach((id) => idsMots.has(id) || signaler(ou, `mot inconnu : ${id}`));
   if (!Array.isArray(s.questions) || !s.questions.length) signaler(ou, "au moins une question");
-  (s.questions ?? []).forEach((q) => {
-    verifierTexte(ou + " question", q.question);
-    verifierTexte(ou + " indice", q.indice);
-    if (!q.reponse) signaler(ou, "réponse manquante");
-  });
+  (s.questions ?? []).forEach((q) => verifierQuestion(ou, q, s.texte ?? [], (s.questions?.length ?? 0) >= 2));
   if (s.pays !== undefined && !["maroc", "france"].includes(s.pays)) signaler(ou, "pays doit être maroc ou france");
   if (s.ecrire !== undefined) verifierTexte(ou + " ecrire", s.ecrire);
+});
+
+const phrases = lire("phrases.json").phrases;
+const idsPhrases = new Set();
+phrases.forEach((p, i) => {
+  const ou = `phrases.json n°${i + 1} (${p.id ?? "?"})`;
+  verifierBase(ou, { ...p, niveau: 2 }, idsPhrases);
+  verifierTexte(ou + " phrase", p.phrase);
+  verifierQuestion(ou, p, [p.phrase ?? ""], true);
+  if (p.pays !== undefined && !["maroc", "france"].includes(p.pays)) signaler(ou, "pays doit être maroc ou france");
 });
 
 // ---- reglages.json ----
@@ -62,6 +83,9 @@ nombreEntre("kilometres.parExercice", r.kilometres?.parExercice, 0, 1000);
 nombreEntre("kilometres.parSeance", r.kilometres?.parSeance, 0, 1000);
 nombreEntre("messagesDoux.minutesParJour", r.messagesDoux?.minutesParJour, 1, 600);
 nombreEntre("messagesDoux.heureDuSoir", r.messagesDoux?.heureDuSoir, 0, 23);
+nombreEntre("lire.niveauDepart", r.lire?.niveauDepart, 1, 3);
+nombreEntre("lire.reussitesPourNiveau2", r.lire?.reussitesPourNiveau2, 1, 100);
+nombreEntre("lire.reussitesPourNiveau3", r.lire?.reussitesPourNiveau3, 1, 100);
 for (const cle of ["vitesse", "vitesseLente"]) {
   const v = r.voix?.[cle];
   if (!(typeof v === "number" && v >= 0.5 && v <= 1.5)) signaler("reglages.json", `voix.${cle} doit être un nombre entre 0.5 et 1.5, avec un point (actuellement : ${v})`);
@@ -85,6 +109,10 @@ console.log(`${(r.voyages ?? []).length} voyages, ${r.seance?.exercices} exercic
 const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] ?? 0) + 1), a), {})).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);
 console.log(`${sujets.length} sujets (${compte(sujets, "theme")} | niveaux ${compte(sujets, "niveau")} | ${compte(sujets.map((s) => ({ pays: s.pays ?? "maroc" })), "pays")})`);
+// Module « Lire » (LCM-9) : combien d'exercices par niveau.
+const motsNiveau1 = mots.filter((m) => !/[\s-]/.test(m.mot) && m.mot.length <= 9 && m.niveau <= 2).length;
+const sujetsNiveau3 = sujets.filter((s) => s.questions?.length >= 2 && s.questions.every((q) => q.autres)).length;
+console.log(`Lire : niveau 1 ${motsNiveau1} mots, niveau 2 ${phrases.length} phrases, niveau 3 ${sujetsNiveau3} textes`);
 if (problemes.length) {
   console.log(`\n${problemes.length} point(s) à corriger :`);
   problemes.forEach((p) => console.log(" - " + p));

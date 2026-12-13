@@ -6,5 +6,7 @@ export const ICONES = {
   progression: svg('<path d="M14 42 20 6M34 42 28 6"/><path d="M24 36v4M24 24v5M24 13v4"/>'),
   ecouter: svg('<path d="M8 19h7l10-8v26l-10-8H8z"/><path d="M32 17c3 4 3 10 0 14M37 12c6 7 6 17 0 24"/>'),
   cadenas: svg('<rect x="11" y="21" width="26" height="20" rx="3"/><path d="M17 21v-6a7 7 0 0 1 14 0v6"/>'),
+  indice: svg('<path d="M18 36h12M20 42h8"/><path d="M24 6a12 12 0 0 0-7 21.7c1.3 1 2 2.5 2 4V32h10v-.3c0-1.5.7-3 2-4A12 12 0 0 0 24 6z"/>'),
+  reponse: svg('<path d="M10 24h28M28 14l10 10-10 10"/>'),
   ok: svg('<path d="M10 25l9 9 19-20"/>'),
 };

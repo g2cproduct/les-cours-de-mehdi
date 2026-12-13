@@ -39,103 +39,27 @@ async function nouvellePage({ reglages, progression } = {}) {
 const capture = async (page, nom) => { if (!CAPTURES) return; await page.waitForTimeout(400); await page.screenshot({ path: `${CAPTURES}/${nom}.png` }); };
 const titre = async (page) => (await page.locator("h1").innerText()).replace(/[\u00A0\u202F]/g, " ");
 const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: true }).click();
-
-// 1. Premier lancement, séance complète
-{
-  const { ctx, page } = await nouvellePage();
-  await page.goto(URL_APPLI);
-  await page.waitForSelector(".carte");
-  await page.evaluate(() => document.fonts.ready);
-  verifier((await titre(page)).includes("Prêt à prendre la route"), "accueil au premier lancement");
-  await capture(page, "1-accueil");
-  await cliquer(page, "C'est parti");
-  verifier((await titre(page)) === "On fait quoi ?", "menu avec Lire, Écrire, Ma progression");
-  await capture(page, "2-menu");
-  await cliquer(page, "Lire");
-  verifier((await page.locator(".tag").innerText()).includes("exercice 1 sur 6"), "séance de 6 exercices (réglage par défaut)");
-  await capture(page, "3-exercice");
-  for (let i = 0; i < 5; i++) await cliquer(page, "Suivant");
-  await cliquer(page, "Terminer");
-  verifier((await page.locator(".gros-km").innerText()).replace(/\s/g, "") === "+80km", "fin de séance : +80 km (6 × 10 + 20)");
-  await capture(page, "4-fin");
-  await cliquer(page, "Pause");
-  await cliquer(page, "Retour à l'accueil");
-  verifier((await page.locator(".km").innerText()).includes("80"), "accueil : 80 km enregistrés");
-  await page.reload(); await page.waitForSelector(".carte");
-  verifier((await page.locator(".km").innerText()).includes("80"), "progression gardée après rechargement");
-  await capture(page, "5-accueil-apres");
-
-  // Hors ligne
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload(); await page.waitForSelector(".carte"); // la page est maintenant contrôlée par le service worker
-  await ctx.setOffline(true);
-  await page.reload(); await page.waitForSelector(".carte", { timeout: 8000 }).catch(() => {});
-  verifier(await page.locator(".carte").isVisible(), "s'ouvre hors ligne");
-  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
-  verifier((await page.locator(".grand").count()) === 1, "une séance marche hors ligne");
-  verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
-  await ctx.close();
+const exercice = (page) => page.evaluate(() => { const x = window.__lcm.exercice(); const Q = x.questions[x.q];
+  return { niveau: x.niveau, type: x.type, id: x.id, facile: x.facile, bonne: Q.bonne, essais: x.essais, n: Q.choix.length, nq: x.questions.length, etat: x.etat }; });
+// Répond à l'exercice en cours, toutes ses questions : "bien" (du premier coup), "indice" (au 2e essai) ou "reponse" (réponse montrée).
+async function repondre(page, mode = "bien") {
+  for (;;) {
+    const e = await exercice(page);
+    const autres = [...Array(e.n).keys()].filter((i) => i !== e.bonne);
+    const essais = { bien: [e.bonne], indice: [autres[0], e.bonne], reponse: [autres[0], autres[1] ?? e.bonne] }[mode];
+    for (const i of essais) { await page.locator(".choix-btn").nth(i).click(); await cliquer(page, "Valider"); }
+    const suite = await page.locator('[data-action="continuer"]').innerText();
+    await page.locator('[data-action="continuer"]').click();
+    if (suite !== "Question suivante") return;
+  }
+}
+async function seanceComplete(page, total = 6) {
+  for (let i = 0; i < total; i++) await repondre(page);
+  return page.locator(".gros-km").isVisible();
 }
 
-// 2. Un changement dans reglages.json change le comportement
-{
-  const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, seance: { exercices: 3 }, kilometres: { parExercice: 5, parSeance: 0 } }) });
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
-  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
-  verifier((await page.locator(".tag").innerText()).includes("exercice 1 sur 3"), "réglage : 3 exercices par séance");
-  await cliquer(page, "Suivant"); await cliquer(page, "Suivant"); await cliquer(page, "Terminer");
-  verifier((await page.locator(".gros-km").innerText()).replace(/\s/g, "") === "+15km", "réglage : 5 km par exercice, 0 par séance");
-  await ctx.close();
-}
-
-// 3. Messages doux
-{
-  const { ctx, page } = await nouvellePage();
-  await page.goto(URL_APPLI + "?heure=23"); await page.waitForSelector("h1");
-  verifier((await titre(page)) === "Il est tard.", "message doux du soir à l'ouverture (après 22 h)");
-  await capture(page, "6-doux-soir");
-  await cliquer(page, "Encore un peu");
-  verifier(await page.locator(".carte").isVisible(), "on peut continuer : jamais bloquant");
-  await page.reload(); await page.waitForSelector("h1");
-  verifier((await titre(page)) !== "Il est tard.", "le message du soir ne s'affiche qu'une fois");
-  await ctx.close();
-}
-{
-  const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, messagesDoux: { minutesParJour: 20, heureDuSoir: 23 } }) });
-  await page.goto(URL_APPLI + "?heure=22&minutes=25"); await page.waitForSelector(".carte");
-  verifier((await titre(page)) !== "Il est tard.", "réglage : heure du soir passée à 23 h, rien à 22 h");
-  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
-  verifier((await titre(page)).includes("bien roulé"), "message doux après 20 minutes dans la journée");
-  await capture(page, "7-doux-duree");
-  await cliquer(page, "Encore un peu");
-  verifier((await page.locator(".tag").innerText()).includes("exercice 1"), "après le message, la séance démarre");
-  await ctx.close();
-}
-
-// 4. Fin d'un voyage et voyage suivant
-{
-  const { ctx, page } = await nouvellePage({ progression: { version: 1, km: 900, seances: 11, motsVus: [], jours: {}, doux: {} } });
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
-  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
-  for (let i = 0; i < 5; i++) await cliquer(page, "Suivant");
-  await cliquer(page, "Terminer");
-  const msg = await page.locator(".texte").innerText();
-  verifier(msg.includes("Marrakech") && msg.includes("Voyage terminé"), `fin du voyage 1 : « ${msg} »`);
-  await capture(page, "8-voyage-fini");
-  await cliquer(page, "Pause"); await cliquer(page, "Retour à l'accueil");
-  verifier((await page.locator(".carte .petit").innerText()).includes("Tanger"), "l'accueil passe au voyage 2");
-  await cliquer(page, "C'est parti"); await cliquer(page, "Ma progression");
-  const statuts = await page.locator(".voyage").evaluateAll((l) => l.map((e) => e.className));
-  verifier(statuts.join() === "voyage termine,voyage en-cours,voyage verrouille", `voyages : ${statuts.join(" / ")}`);
-  await capture(page, "9-voyages");
-  await ctx.close();
-}
-
-// 5. Lecture à voix haute (LCM-7). La voix de l'iPhone est simulée : on vérifie ce qui est dit, avec quelle voix,
-// et que le mot lu est surligné.
-{
-  const { ctx, page } = await nouvellePage();
-  await ctx.addInitScript(() => {
+// Voix de l'iPhone simulée : on note ce qui est dit, avec quelle voix et à quelle vitesse.
+function voixSimulee() {
     const voix = [
       { name: "Thomas", lang: "fr-FR", voiceURI: "com.apple.voice.compact.fr-FR.Thomas", localService: true, default: false },
       { name: "Jacques", lang: "fr-FR", voiceURI: "com.apple.eloquence.fr-FR.Jacques", localService: true, default: false },
@@ -161,7 +85,107 @@ const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: 
         minuteurs.push(setTimeout(() => { this.speaking = false; u.onend?.({}); }, 60 * (mots.length + 2)));
       },
     } });
-  });
+  }
+
+// 1. Premier lancement, séance complète
+{
+  const { ctx, page } = await nouvellePage();
+  await page.goto(URL_APPLI);
+  await page.waitForSelector(".carte");
+  await page.evaluate(() => document.fonts.ready);
+  verifier((await titre(page)).includes("Prêt à prendre la route"), "accueil au premier lancement");
+  await capture(page, "1-accueil");
+  await cliquer(page, "C'est parti");
+  verifier((await titre(page)) === "On fait quoi ?", "menu avec Lire, Écrire, Ma progression");
+  await capture(page, "2-menu");
+  await cliquer(page, "Lire");
+  verifier((await page.locator(".tag").innerText()).includes("Lire · niveau 1"), "la séance commence au niveau 1 de « Lire »");
+  await capture(page, "3-exercice");
+  for (let i = 0; i < 5; i++) await repondre(page);
+  verifier(await page.locator(".exo").isVisible(), "5 exercices faits : la séance continue");
+  await repondre(page);
+  verifier(await page.locator(".gros-km").isVisible(), "séance de 6 exercices (réglage par défaut)");
+  verifier((await page.locator(".gros-km").innerText()).replace(/\s/g, "") === "+80km", "fin de séance : +80 km (6 × 10 + 20)");
+  await capture(page, "4-fin");
+  await cliquer(page, "Pause");
+  await cliquer(page, "Retour à l'accueil");
+  verifier((await page.locator(".km").innerText()).includes("80"), "accueil : 80 km enregistrés");
+  await page.reload(); await page.waitForSelector(".carte");
+  verifier((await page.locator(".km").innerText()).includes("80"), "progression gardée après rechargement");
+  await capture(page, "5-accueil-apres");
+
+  // Hors ligne
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload(); await page.waitForSelector(".carte"); // la page est maintenant contrôlée par le service worker
+  await ctx.setOffline(true);
+  await page.reload(); await page.waitForSelector(".carte", { timeout: 8000 }).catch(() => {});
+  verifier(await page.locator(".carte").isVisible(), "s'ouvre hors ligne");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  verifier((await page.locator(".exo .choix-btn").count()) >= 3, "une séance marche hors ligne");
+  verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
+  await ctx.close();
+}
+
+// 2. Un changement dans reglages.json change le comportement
+{
+  const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, seance: { exercices: 3 }, kilometres: { parExercice: 5, parSeance: 0 } }) });
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  await repondre(page); await repondre(page);
+  verifier(await page.locator(".exo").isVisible(), "réglage : 2 exercices faits, la séance continue");
+  await repondre(page);
+  verifier(await page.locator(".gros-km").isVisible(), "réglage : 3 exercices par séance");
+  verifier((await page.locator(".gros-km").innerText()).replace(/\s/g, "") === "+15km", "réglage : 5 km par exercice, 0 par séance");
+  await ctx.close();
+}
+
+// 3. Messages doux
+{
+  const { ctx, page } = await nouvellePage();
+  await page.goto(URL_APPLI + "?heure=23"); await page.waitForSelector("h1");
+  verifier((await titre(page)) === "Il est tard.", "message doux du soir à l'ouverture (après 22 h)");
+  await capture(page, "6-doux-soir");
+  await cliquer(page, "Encore un peu");
+  verifier(await page.locator(".carte").isVisible(), "on peut continuer : jamais bloquant");
+  await page.reload(); await page.waitForSelector("h1");
+  verifier((await titre(page)) !== "Il est tard.", "le message du soir ne s'affiche qu'une fois");
+  await ctx.close();
+}
+{
+  const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, messagesDoux: { minutesParJour: 20, heureDuSoir: 23 } }) });
+  await page.goto(URL_APPLI + "?heure=22&minutes=25"); await page.waitForSelector(".carte");
+  verifier((await titre(page)) !== "Il est tard.", "réglage : heure du soir passée à 23 h, rien à 22 h");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  verifier((await titre(page)).includes("bien roulé"), "message doux après 20 minutes dans la journée");
+  await capture(page, "7-doux-duree");
+  await cliquer(page, "Encore un peu");
+  verifier(await page.locator(".exo").isVisible(), "après le message, la séance démarre");
+  await ctx.close();
+}
+
+// 4. Fin d'un voyage et voyage suivant
+{
+  const { ctx, page } = await nouvellePage({ progression: { version: 1, km: 900, seances: 11, motsVus: [], jours: {}, doux: {} } });
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  await seanceComplete(page);
+  const msg = await page.locator(".texte").innerText();
+  verifier(msg.includes("Marrakech") && msg.includes("Voyage terminé"), `fin du voyage 1 : « ${msg} »`);
+  await capture(page, "8-voyage-fini");
+  await cliquer(page, "Pause"); await cliquer(page, "Retour à l'accueil");
+  verifier((await page.locator(".carte .petit").innerText()).includes("Tanger"), "l'accueil passe au voyage 2");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Ma progression");
+  const statuts = await page.locator(".voyage").evaluateAll((l) => l.map((e) => e.className));
+  verifier(statuts.join() === "voyage termine,voyage en-cours,voyage verrouille", `voyages : ${statuts.join(" / ")}`);
+  await capture(page, "9-voyages");
+  await ctx.close();
+}
+
+// 5. Lecture à voix haute (LCM-7). La voix de l'iPhone est simulée : on vérifie ce qui est dit, avec quelle voix,
+// et que le mot lu est surligné.
+{
+  const { ctx, page } = await nouvellePage();
+  await ctx.addInitScript(voixSimulee);
   const dits = () => page.evaluate(() => window.__dits);
   const ecouterTitre = () => page.locator(".lu:has(h1) .ecouter").click();
   const titreAvecEcouter = async (nom) => verifier(await page.locator(".lu:has(h1) .ecouter").count() === 1, `${nom} : la consigne a son bouton Écouter, à droite`);
@@ -192,10 +216,8 @@ const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: 
   await cliquer(page, "Lire");
   verifier(await page.locator(".lu-maintenant, .ecouter.parle").count() === 0, "changer d'écran arrête la lecture");
   await titreAvecEcouter("exercice");
-  verifier(await page.locator(".carte.mot .ecouter").count() === 1, "exercice : le mot et sa phrase peuvent être écoutés");
   await capture(page, "11-voix-exercice");
-  for (let i = 0; i < 5; i++) await cliquer(page, "Suivant");
-  await cliquer(page, "Terminer");
+  await seanceComplete(page);
   await titreAvecEcouter("fin de séance");
   await page.locator(".lu:has(.gros-km) .ecouter").click();
   const dFin = (await dits()).at(-1).texte;
@@ -229,6 +251,87 @@ const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: 
   const { ctx, page } = await nouvellePage({ progression: { version: 1, km: 0, seances: 0, motsVus: [], jours: {}, doux: {} } });
   await page.goto(URL_APPLI + "?heure=23"); await page.waitForSelector("h1");
   verifier(await page.locator(".lu:has(h1) .ecouter").count() === 1, "message doux : le texte a son bouton Écouter");
+  await ctx.close();
+}
+
+// 6. Module « Lire » (LCM-9)
+const LIRE0 = { niveau: 1, reussites: { 1: 0, 2: 0, 3: 0 }, facile: null, vus: { phrase: [], sujet: [] }, historique: [], adaptations: [], niveaux: [] };
+const avecLire = (lire = {}) => ({ version: 1, km: 120, seances: 1, motsVus: [], jours: {}, doux: {}, lire: { ...LIRE0, ...lire } });
+const lireEtat = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("lcm.progression")).lire);
+const texteBas = async (page) => (await page.locator(".exo").innerText()).replace(/[\u00A0\u202F]/g, " ");
+const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
+{
+  const { ctx, page } = await nouvellePage({ progression: avecLire() });
+  await ctx.addInitScript(voixSimulee);
+  const dits = () => page.evaluate(() => window.__dits.map((d) => d.texte));
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  let e = await exercice(page);
+  const mot = await page.evaluate(() => window.__lcm.exercice().mot);
+  verifier(e.niveau === 1 && e.n === 4, "niveau 1 : 4 mots proposés");
+  verifier((await dits()).at(-1) === mot, `niveau 1 : le mot se fait entendre dès l'ouverture (« ${mot} »)`);
+  verifier(await page.locator(".choix.deux-colonnes").count() === 1, "niveau 1 : les mots sont sur deux colonnes");
+  verifier(await page.locator('.choix-btn[data-action="dire-choix"]').count() === 0, "niveau 1 : les mots proposés ne se font pas entendre avant la fin");
+  const valider = page.locator('[data-action="valider"]');
+  verifier(await valider.isDisabled() && (await valider.innerText()) === "Choisis un mot", "bouton inactif : « Choisis un mot »");
+  await page.locator(".ecouter-mot").click();
+  verifier((await dits()).at(-1) === mot, "« Écouter le mot » redit le mot");
+  const autres = [...Array(e.n).keys()].filter((i) => i !== e.bonne);
+  await page.locator(".choix-btn").nth(autres[0]).click();
+  verifier(!(await valider.isDisabled()) && (await valider.innerText()) === "Valider", "après un choix, le bouton devient « Valider »");
+  await cliquer(page, "Valider");
+  verifier(await page.locator(".bulle.indice").isVisible(), "1er essai non retenu : un indice dans une bulle");
+  const dIndice = await page.evaluate(() => window.__dits.at(-1));
+  verifier(dIndice.texte.includes("Écoute lentement") && dIndice.texte.includes(mot) && dIndice.vitesse === 0.65, `l'indice est lu tout de suite, lentement : « ${dIndice.texte} »`);
+  verifier(await page.locator(".choix-btn.essaye").isDisabled(), "le mot essayé reste visible, en pointillé, et ne peut plus être choisi");
+  verifier((await valider.innerText()) === "Choisis un autre mot", "bouton : « Choisis un autre mot »");
+  await page.locator(".choix-btn").nth(autres[1]).click(); await cliquer(page, "Valider");
+  verifier(await page.locator(".bulle.reponse").isVisible() && (await texteBas(page)).includes(`C'était : ${mot}. On continue.`), "2e essai : la réponse est montrée");
+  verifier(await page.locator(".choix-btn.montre").count() === 1 && await page.locator(".choix-btn.essaye").count() === 2, "la réponse est montrée à sa place, les essais en pointillé");
+  verifier((await dits()).at(-1).startsWith("C'était"), "la réponse est lue tout de suite");
+  verifier((await page.locator(".gain").innerText()).replace(/\s/g, "") === "+10km", "+10 km même quand la réponse est donnée");
+  verifier(!MOTS_QUI_JUGENT.test(await texteBas(page)), "aucun mot qui juge à l'écran");
+  await page.locator(".choix-btn").first().click();
+  verifier((await dits()).at(-1) === (await page.locator(".choix-btn").first().innerText()), "une fois fini, toucher un mot le fait entendre");
+  let L = await lireEtat(page);
+  verifier(L.historique.at(-1)?.resultat === "reponse" && L.historique.at(-1)?.niveau === 1 && L.facile === e.id, "enregistré : niveau 1, réponse montrée");
+  await cliquer(page, "Continuer");
+
+  // Après une réponse montrée : l'exercice suivant est plus facile, sans le dire.
+  e = await exercice(page);
+  const mots = await page.locator(".choix-btn").allInnerTexts();
+  const initiales = new Set(mots.map((m) => m.normalize("NFD")[0].toLowerCase()));
+  verifier(e.facile && e.n === 3 && initiales.size === 3, `exercice suivant plus facile : 3 mots, initiales différentes (${mots.join(", ")})`);
+  verifier(!/facile/i.test(await texteBas(page)), "rien n'indique à l'écran que c'est plus facile");
+  L = await lireEtat(page);
+  verifier(L.adaptations.length === 1 && L.adaptations[0].exercice === e.id, "l'adaptation est enregistrée pour l'accompagnant");
+  await repondre(page, "indice");
+  await repondre(page, "bien");
+  L = await lireEtat(page);
+  verifier(L.historique.map((h) => h.resultat).join() === "reponse,indice,premier-coup", `enregistré pour chaque exercice : ${L.historique.map((h) => h.resultat).join(", ")}`);
+  verifier((await exercice(page)).facile === false, "après une réussite, on revient à la version normale");
+  verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
+  await ctx.close();
+}
+{
+  // Passage au niveau 2 selon les réussites (seuil réglable dans reglages.json)
+  const { ctx, page } = await nouvellePage({ progression: avecLire(), reglages: (r) => ({ ...r, lire: { ...r.lire, reussitesPourNiveau2: 2 } }) });
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  await repondre(page, "reponse");
+  await repondre(page, "bien"); // version facile : ne compte pas
+  await repondre(page, "indice");
+  verifier((await exercice(page)).niveau === 1, "une seule réussite comptée : on reste au niveau 1");
+  await repondre(page, "bien");
+  const L = await lireEtat(page);
+  verifier((await exercice(page)).niveau === 2 && L.niveaux.at(-1)?.a === 2, "réglage : niveau 2 après 2 réussites au niveau 1");
+  await ctx.close();
+}
+{
+  const { ctx, page } = await nouvellePage({ progression: avecLire(), reglages: (r) => ({ ...r, lire: { ...r.lire, niveauDepart: 3 } }) });
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
+  await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+  verifier((await exercice(page)).niveau === 3, "réglage : niveau de départ");
   await ctx.close();
 }
 

@@ -1,12 +1,14 @@
 // Progression enregistrée sur le téléphone (localStorage), sans compte.
 const CLE = "lcm.progression";
-const VIDE = () => ({ version: 1, km: 0, seances: 0, motsVus: [], jours: {}, doux: {}, debut: new Date().toISOString() });
+const VIDE = () => ({ version: 1, km: 0, seances: 0, motsVus: [], jours: {}, doux: {}, lire: LIRE_VIDE(), debut: new Date().toISOString() });
+// Module « Lire » (js/lire.js). historique, adaptations et niveaux servent à la partie accompagnant (LCM-11).
+const LIRE_VIDE = () => ({ niveau: 1, reussites: { 1: 0, 2: 0, 3: 0 }, facile: null, vus: { phrase: [], sujet: [] }, historique: [], adaptations: [], niveaux: [] });
 
 let etat = VIDE();
 export function chargerProgression() {
   try {
     const lu = JSON.parse(localStorage.getItem(CLE));
-    if (lu && lu.version === 1) etat = { ...VIDE(), ...lu };
+    if (lu && lu.version === 1) etat = { ...VIDE(), ...lu, lire: { ...LIRE_VIDE(), ...lu.lire } };
   } catch { /* données illisibles : on repart de zéro sans rien dire */ }
   navigator.storage?.persist?.().catch(() => {});
   return etat;

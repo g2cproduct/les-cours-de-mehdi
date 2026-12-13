@@ -15,6 +15,12 @@
   "heureDuSoir": 22
  },
 
+ "lire": {
+  "niveauDepart": 1,
+  "reussitesPourNiveau2": 8,
+  "reussitesPourNiveau3": 8
+ },
+
  "voix": {
   "vitesse": 0.9,
   "vitesseLente": 0.65
