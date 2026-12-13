@@ -2,7 +2,8 @@
 import { chargerDonnees } from "./donnees.js";
 import { chargerProgression, progression, sauver, gagnerKm, ajouterMinutes, aujourdhui, voyages, voyageActuel, evenementsRoute } from "./progression.js";
 import { messageDoux, marquerVu } from "./doux.js";
-import { parler, taire, voixDisponible } from "./voix.js";
+import { parler, taire, lireBloc, reglerVoix, voixDisponible, voixFrancaises, voixChoisie, noteVoix } from "./voix.js";
+import { lu } from "./lu.js";
 import { esc, nombre, avecArticle, aVille } from "./texte.js";
 import { ICONES } from "./icones.js";
 
@@ -10,8 +11,8 @@ let D; // { reglages, mots, sujets }
 const racine = document.getElementById("app");
 
 // ---------- affichage ----------
-const ecouter = (texte) => voixDisponible()
-  ? `<button class="ecouter" data-action="ecouter" data-texte="${esc(texte)}">${ICONES.ecouter}<span>Écouter</span></button>` : "";
+const H1 = 'tabindex="-1"';
+const titreLu = (texte, options) => lu([{ texte, tag: "h1", attrs: H1 }], options);
 const bouton = (action, texte, classe = "principal") => `<button class="${classe}" data-action="${action}">${esc(texte)}</button>`;
 
 function afficher(html) {
@@ -31,17 +32,17 @@ const ECRANS = {
       const droite = v.suivante ? `${esc(v.suivante.nom)} · ${nombre(v.suivante.km)} km` : "Arrivé";
       carte = `<div class="carte">
         <div class="petit">${esc(v.voyage.nom)}</div>
-        <div class="km">Tu as roulé <b>${nombre(v.kmDansVoyage)} km</b></div>
+        ${lu([{ texte: `Tu as roulé ${nombre(v.kmDansVoyage)} km`, classe: "km" }], { suite: v.suivante ? `Prochaine étape : ${v.suivante.nom}.` : "" })}
         <div class="route" role="img" aria-label="${esc(`${Math.round(v.fraction * 100)} % vers la prochaine étape`)}"><i style="width:${(v.fraction * 100).toFixed(1)}%"></i></div>
         <div class="ligne-etapes"><span>${esc(v.precedente.nom)}</span><span>${droite}</span></div></div>`;
     }
-    afficher(`<div class="tag">Les cours de Mehdi</div><h1 tabindex="-1">${esc(titre)}</h1>${ecouter(titre)}${carte}
+    afficher(`<div class="tag">Les cours de Mehdi</div>${titreLu(titre)}${carte}
       <div class="bas">${bouton("menu", "C'est parti")}</div>`);
   },
 
   menu() {
     const tuile = (action, icone, texte) => `<button class="tuile" data-action="${action}">${ICONES[icone]}<span>${esc(texte)}</span></button>`;
-    afficher(`<div class="tag">Les cours de Mehdi</div><h1 tabindex="-1">On fait quoi ?</h1>${ecouter("On fait quoi ? Lire, écrire un message, ou voir ma progression.")}
+    afficher(`<div class="tag">Les cours de Mehdi</div>${titreLu("On fait quoi ?", { suite: "Lire, écrire un message, ou voir ma progression." })}
       <div class="tuiles">${tuile("lire", "lire", "Lire")}${tuile("ecrire", "ecrire", "Écrire un message")}${tuile("progression", "progression", "Ma progression")}</div>
       <div class="bas">${bouton("accueil", "Retour", "secondaire")}</div>`);
   },
@@ -50,17 +51,18 @@ const ECRANS = {
   // en attendant les vrais exercices du module Lire (LCM-9).
   exercice() {
     const s = seance, m = s.mots[s.n];
-    const dire = `${avecArticle(m)}. ${m.phrase}`;
-    afficher(`<div class="tag">Lire · exercice ${s.n + 1} sur ${s.total}</div><h1 tabindex="-1">Lis ce mot.</h1>${ecouter(dire)}
-      <div class="carte mot">${m.emoji ? `<div class="emoji">${m.emoji}</div>` : ""}<div class="grand">${esc(avecArticle(m))}</div>
-      <div class="syllabes">${esc(m.syllabes.replaceAll("/", " · "))}</div><p class="phrase">${esc(m.phrase)}</p></div>
+    afficher(`<div class="tag">Lire · exercice ${s.n + 1} sur ${s.total}</div>${titreLu("Lis ce mot.")}
+      <div class="carte mot">${m.emoji ? `<div class="emoji">${m.emoji}</div>` : ""}${lu([
+        { texte: avecArticle(m), classe: "grand" },
+        { texte: m.syllabes.replaceAll("/", " · "), classe: "syllabes", dire: false },
+        { texte: m.phrase, tag: "p", classe: "phrase" }])}</div>
       <div class="bas">${bouton("suivant", s.n + 1 < s.total ? "Suivant" : "Terminer")}${bouton("pause", "Faire une pause", "lien")}</div>`);
   },
 
   fin() {
     const r = seance.resultat;
-    afficher(`<div class="tag">Fin de séance</div><h1 tabindex="-1">Belle séance.</h1>
-      <div class="gros-km">+${nombre(r.km)} km</div><p class="texte">${esc(r.message)}</p>${ecouter(`Belle séance. Plus ${r.km} kilomètres. ${r.message}`)}
+    afficher(`<div class="tag">Fin de séance</div>${titreLu("Belle séance.")}
+      ${lu([{ texte: `+${nombre(r.km)} km`, classe: "gros-km" }, ...(r.message ? [{ texte: r.message, tag: "p", classe: "texte" }] : [])])}
       <div class="bas">${bouton("pause", "Pause")}${bouton("encore", "Encore une séance", "secondaire")}</div>`);
   },
 
@@ -68,14 +70,14 @@ const ECRANS = {
     const t = type === "soir"
       ? { titre: "Il est tard.", texte: "La route sera encore là demain.", oui: "Bonne nuit", non: "Encore un peu" }
       : { titre: "Tu as bien roulé aujourd'hui.", texte: "Une pause fait du bien. On reprend demain ?", oui: "Pause", non: "Encore un peu" };
-    afficher(`<div class="tag">Les cours de Mehdi</div><h1 tabindex="-1">${esc(t.titre)}</h1><p class="texte">${esc(t.texte)}</p>${ecouter(`${t.titre} ${t.texte}`)}
+    afficher(`<div class="tag">Les cours de Mehdi</div>${lu([{ texte: t.titre, tag: "h1", attrs: H1 }, { texte: t.texte, tag: "p", classe: "texte" }])}
       <div class="bas">${bouton("pause", t.oui)}${bouton("doux-continuer", t.non, "secondaire")}</div>`);
   },
 
   pause() {
     const km = aujourdhui().km;
     const texte = km > 0 ? `Aujourd'hui, tu as roulé ${nombre(km)} km.` : "La route t'attend.";
-    afficher(`<div class="tag">Pause</div><h1 tabindex="-1">Bonne pause.</h1><p class="texte">${esc(texte)}</p>${ecouter(`Bonne pause. ${texte}`)}
+    afficher(`<div class="tag">Pause</div>${lu([{ texte: "Bonne pause.", tag: "h1", attrs: H1 }, { texte, tag: "p", classe: "texte" }])}
       <div class="bas">${bouton("accueil", "Retour à l'accueil", "secondaire")}</div>`);
   },
 
@@ -87,14 +89,30 @@ const ECRANS = {
         : `${ICONES.cadenas}<span>Après le voyage précédent</span>`;
       return `<li class="voyage ${x.statut}"><b>${esc(x.voyage.nom)}</b><div class="etat">${etat}</div></li>`;
     };
-    afficher(`<div class="tag">Ma progression</div><h1 tabindex="-1">Mes voyages</h1>${ecouter(`Tu as roulé ${progression().km} kilomètres en tout.`)}
-      <p class="texte">En tout : <b>${nombre(progression().km)} km</b>.</p><ul class="voyages">${voyages(D.reglages).map(ligne).join("")}</ul>
+    const dire = (x) => `${x.voyage.nom} : ${x.statut === "termine" ? "terminé"
+      : x.statut === "en-cours" ? `${nombre(x.kmDansVoyage)} km sur ${nombre(x.longueur)}` : "après le voyage précédent"}.`;
+    const liste = voyages(D.reglages);
+    afficher(`<div class="tag">Ma progression</div>${lu([{ texte: "Mes voyages", tag: "h1", attrs: H1 },
+        { texte: `En tout : ${nombre(progression().km)} km.`, tag: "p", classe: "texte" }], { suite: liste.map(dire).join(" ") })}
+      <ul class="voyages">${liste.map(ligne).join("")}</ul>
       <div class="bas">${bouton("menu", "Retour", "secondaire")}</div>`);
   },
 
   bientot() {
-    afficher(`<div class="tag">Écrire un message</div><h1 tabindex="-1">Bientôt prêt.</h1><p class="texte">Cette partie arrive bientôt.</p>${ecouter("Bientôt prêt. Cette partie arrive bientôt.")}
+    afficher(`<div class="tag">Écrire un message</div>${lu([{ texte: "Bientôt prêt.", tag: "h1", attrs: H1 }, { texte: "Cette partie arrive bientôt.", tag: "p", classe: "texte" }])}
       <div class="bas">${bouton("menu", "Retour", "secondaire")}</div>`);
+  },
+
+  // Écran pour l'accompagnant (adresse de l'appli suivie de #voix) : la voix utilisée et celles présentes.
+  voix() {
+    const choisie = voixChoisie(), toutes = voixFrancaises();
+    const qualite = (v) => { const nom = `${v.voiceURI} ${v.name}`; return /premium/i.test(nom) ? "Premium" : /enhanced|amélior/i.test(nom) ? "Améliorée" : noteVoix(v) < 0 ? "fantaisie" : "standard"; };
+    const ligne = (v) => `<li class="voix${v === choisie ? " choisie" : ""}"><b>${esc(v.name)}</b> <span>${esc(v.lang)} · ${qualite(v)}${v === choisie ? " · utilisée" : ""}</span></li>`;
+    afficher(`<div class="tag">Accompagnant</div><h1 tabindex="-1">La voix</h1>
+      <p class="texte">${choisie ? `Voix utilisée : <b>${esc(choisie.name)}</b>${choisie.name.includes(qualite(choisie)) ? "" : ` (${qualite(choisie)})`}.` : voixDisponible() ? "Aucune voix française trouvée." : "La lecture à voix haute n'est pas disponible."}</p>
+      ${toutes.length ? `<ul class="voix-liste">${toutes.map(ligne).join("")}</ul>` : ""}
+      <p class="petit">${esc("Pour une voix plus claire : Réglages, Accessibilité, Contenu énoncé (ou Lire et énoncer), Voix, Français, puis télécharger une voix « Premium » ou « Améliorée ». Ensuite, fermer et rouvrir l'appli. Pas de son ? Vérifier le bouton silencieux de l'iPhone.")}</p>
+      <div class="bas">${voixDisponible() ? bouton("voix-tester", "Tester la voix", "secondaire") : ""}${bouton("accueil", "Retour", "secondaire")}</div>`);
   },
 
   erreur() {
@@ -171,7 +189,8 @@ const ACTIONS = {
   suivant: exerciceFini,
   pause: () => { if (seance && seance.n < seance.total) compterTemps(), sauver(); seance = null; ECRANS.pause(); },
   "doux-continuer": () => { const f = apresDoux ?? ECRANS.accueil; apresDoux = null; f(); },
-  ecouter: (b) => parler(b.dataset.texte),
+  ecouter: (b) => lireBloc(b),
+  "voix-tester": (b) => parler("La Clio de mon père fait du bruit. Le garage demande 400 dirhams.", { bouton: b }),
 };
 racine.addEventListener("click", (e) => {
   const b = e.target.closest("[data-action]");
@@ -182,9 +201,13 @@ racine.addEventListener("click", (e) => {
 async function demarrer() {
   chargerProgression();
   try { D = await chargerDonnees(); } catch (err) { console.error(err); return ECRANS.erreur(); }
+  reglerVoix(D.reglages.voix);
+  if (location.hash === "#voix") return ECRANS.voix();
   const type = messageDoux(D.reglages);
   if (type === "soir") { marquerVu(type); apresDoux = ECRANS.accueil; ECRANS.doux(type); }
   else ECRANS.accueil();
 }
+window.addEventListener("hashchange", () => { if (D && location.hash === "#voix") ECRANS.voix(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) taire(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 demarrer();

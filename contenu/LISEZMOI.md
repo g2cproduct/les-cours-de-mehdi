@@ -62,6 +62,8 @@ Les faits d'actualité vieillissent (joueurs, clubs, transferts, classements). P
 | `kilometres.parSeance` | Les kilomètres en plus à la fin d'une séance. |
 | `messagesDoux.minutesParJour` | Après combien de minutes dans la journée on propose une pause. |
 | `messagesDoux.heureDuSoir` | À partir de quelle heure on dit doucement qu'il est tard (22 = 22 h). |
+| `voix.vitesse` | La vitesse de la voix qui lit les textes : 1 = normal, 0.9 = un peu plus lent (par défaut), 0.8 = lent. Entre 0.5 et 1.5, avec un point. |
+| `voix.vitesseLente` | La vitesse quand un indice redit un mot lentement (0.65 par défaut). |
 | `voyages` | La liste des voyages, dans l'ordre. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. |
 
 Un voyage a un `id` unique, un `nom` et des `etapes`. Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).

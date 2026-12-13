@@ -16,9 +16,23 @@ h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
 .texte{font-size:var(--t-texte);margin:0 0 20px}
 .petit{font-size:var(--t-petit);color:var(--c-texte-2)}
 
-.ecouter{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:var(--h-bouton-2);padding:0 20px 0 14px;
-  border:0;border-radius:var(--rayon);background:var(--c-sable);font-weight:700;font-size:var(--t-bouton-2);margin-bottom:24px}
+/* Texte à écouter : le texte à gauche, le bouton Écouter (carré de 64 px) à droite. Voir js/lu.js. */
+.lu{display:flex;align-items:flex-start;gap:12px}
+.lu-texte{flex:1;min-width:0}
+.lu h1{margin:4px 0 0}
+.lu+.lu,.lu+*{margin-top:16px}
+.lu .texte{margin:8px 0 0}
+.ecouter{flex:none;display:grid;place-items:center;width:var(--h-bouton-2);height:var(--h-bouton-2);padding:0;border:0;
+  border-radius:var(--rayon);background:var(--c-sable);color:var(--c-texte)}
 .ecouter svg{width:32px;height:32px}
+.ecouter.parle{background:var(--c-texte);color:var(--c-accent)}
+/* Le mot en train d'être lu : surligné en jaune (remplissage, texte bleu nuit). */
+.m{border-radius:6px}
+.m.lu-maintenant{background:var(--c-accent);box-shadow:0 0 0 3px var(--c-accent)}
+.voix-liste{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:8px;font-size:var(--t-petit)}
+.voix-liste li{background:var(--c-surface);border-radius:var(--rayon);padding:12px 16px}
+.voix-liste li span{color:var(--c-texte-2)}
+.voix-liste li.choisie{box-shadow:inset 0 0 0 3px var(--c-texte)}
 
 .carte{background:var(--c-surface);border-radius:20px;padding:20px}
 .km{font-size:var(--t-texte);margin-top:2px}
@@ -38,9 +52,10 @@ h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
   font-size:var(--t-bouton);font-weight:700;text-align:left}
 .tuile svg{flex:none;width:44px;height:44px}
 
-.mot{text-align:center;padding:28px 20px}
+.mot{padding:24px 20px}
+.mot .lu{text-align:left}
 .emoji{font-size:56px;line-height:1}
-.grand{font-size:40px;font-weight:700;margin-top:8px}
+.grand{font-size:40px;font-weight:700;line-height:1.2}
 .syllabes{font-size:var(--t-texte);color:var(--c-texte-2);margin-top:4px}
 .phrase{font-size:var(--t-texte);margin:16px 0 0}
 

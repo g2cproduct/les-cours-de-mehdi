@@ -11,8 +11,9 @@ export async function chargerDonnees() {
 }
 
 // Valeurs par défaut si un réglage manque ou est mal écrit : l'appli ne doit jamais planter pour ça.
-const DEFAUT = { seance: { exercices: 6 }, kilometres: { parExercice: 10, parSeance: 20 }, messagesDoux: { minutesParJour: 20, heureDuSoir: 22 } };
+const DEFAUT = { seance: { exercices: 6 }, kilometres: { parExercice: 10, parSeance: 20 }, messagesDoux: { minutesParJour: 20, heureDuSoir: 22 }, voix: { vitesse: 0.9, vitesseLente: 0.65 } };
 function completerReglages(r) {
+  const nombreEntre = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? v : d);
   const entier = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? Math.round(v) : d);
   return {
     seance: { exercices: entier(r?.seance?.exercices, DEFAUT.seance.exercices, 1, 30) },
@@ -23,6 +24,10 @@ function completerReglages(r) {
     messagesDoux: {
       minutesParJour: entier(r?.messagesDoux?.minutesParJour, DEFAUT.messagesDoux.minutesParJour, 1, 600),
       heureDuSoir: entier(r?.messagesDoux?.heureDuSoir, DEFAUT.messagesDoux.heureDuSoir, 0, 23),
+    },
+    voix: {
+      vitesse: nombreEntre(r?.voix?.vitesse, DEFAUT.voix.vitesse, 0.5, 1.5),
+      vitesseLente: nombreEntre(r?.voix?.vitesseLente, DEFAUT.voix.vitesseLente, 0.5, 1.5),
     },
     voyages: (Array.isArray(r?.voyages) ? r.voyages : []).filter((v) => Array.isArray(v.etapes) && v.etapes.length >= 2),
   };

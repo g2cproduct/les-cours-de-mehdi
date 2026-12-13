@@ -37,7 +37,7 @@ async function nouvellePage({ reglages, progression } = {}) {
   return { ctx, page };
 }
 const capture = async (page, nom) => { if (!CAPTURES) return; await page.waitForTimeout(400); await page.screenshot({ path: `${CAPTURES}/${nom}.png` }); };
-const titre = (page) => page.locator("h1").innerText();
+const titre = async (page) => (await page.locator("h1").innerText()).replace(/[\u00A0\u202F]/g, " ");
 const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: true }).click();
 
 // 1. Premier lancement, séance complète
@@ -128,6 +128,97 @@ const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: 
   const statuts = await page.locator(".voyage").evaluateAll((l) => l.map((e) => e.className));
   verifier(statuts.join() === "voyage termine,voyage en-cours,voyage verrouille", `voyages : ${statuts.join(" / ")}`);
   await capture(page, "9-voyages");
+  await ctx.close();
+}
+
+// 5. Lecture à voix haute (LCM-7). La voix de l'iPhone est simulée : on vérifie ce qui est dit, avec quelle voix,
+// et que le mot lu est surligné.
+{
+  const { ctx, page } = await nouvellePage();
+  await ctx.addInitScript(() => {
+    const voix = [
+      { name: "Thomas", lang: "fr-FR", voiceURI: "com.apple.voice.compact.fr-FR.Thomas", localService: true, default: false },
+      { name: "Jacques", lang: "fr-FR", voiceURI: "com.apple.eloquence.fr-FR.Jacques", localService: true, default: false },
+      { name: "Audrey (Premium)", lang: "fr-FR", voiceURI: "com.apple.voice.premium.fr-FR.Audrey", localService: true, default: false },
+      { name: "Amélie (Améliorée)", lang: "fr-CA", voiceURI: "com.apple.voice.enhanced.fr-CA.Amelie", localService: true, default: false },
+      { name: "Samantha", lang: "en-US", voiceURI: "com.apple.voice.compact.en-US.Samantha", localService: true, default: true },
+    ];
+    window.__dits = []; window.__surlignes = [];
+    let minuteurs = [];
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: class { constructor(t) { this.text = t; } } });
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+      speaking: false, pending: false,
+      getVoices: () => voix, addEventListener() {},
+      cancel() { minuteurs.forEach(clearTimeout); minuteurs = []; this.speaking = false; },
+      speak(u) {
+        this.speaking = true;
+        window.__dits.push({ texte: u.text, voix: u.voice?.name, vitesse: u.rate });
+        const mots = [...u.text.matchAll(/\S+/g)];
+        mots.forEach((m, i) => minuteurs.push(setTimeout(() => {
+          u.onboundary?.({ name: "word", charIndex: m.index });
+          window.__surlignes.push(document.querySelector(".lu-maintenant")?.textContent ?? null);
+        }, 60 * (i + 1))));
+        minuteurs.push(setTimeout(() => { this.speaking = false; u.onend?.({}); }, 60 * (mots.length + 2)));
+      },
+    } });
+  });
+  const dits = () => page.evaluate(() => window.__dits);
+  const ecouterTitre = () => page.locator(".lu:has(h1) .ecouter").click();
+  const titreAvecEcouter = async (nom) => verifier(await page.locator(".lu:has(h1) .ecouter").count() === 1, `${nom} : la consigne a son bouton Écouter, à droite`);
+
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte");
+  await titreAvecEcouter("accueil");
+  verifier(await page.locator(".carte .lu .ecouter").count() === 1, "accueil : les kilomètres peuvent être écoutés");
+  await ecouterTitre();
+  await page.waitForTimeout(150);
+  verifier(await page.locator(".lu-maintenant").count() === 1, "pendant la lecture, un mot est surligné");
+  verifier(await page.locator(".ecouter.parle").count() === 1, "pendant la lecture, le bouton Écouter change d'aspect");
+  if (CAPTURES) await page.screenshot({ path: `${CAPTURES}/10-voix-surlignage.png` });
+  await page.waitForTimeout(900);
+  const d0 = (await dits())[0];
+  verifier(d0?.voix === "Audrey (Premium)", `meilleure voix française choisie : ${d0?.voix}`);
+  verifier(d0?.vitesse === 0.9, `vitesse de reglages.json : ${d0?.vitesse}`);
+  const surlignes = (await page.evaluate(() => window.__surlignes)).filter(Boolean);
+  verifier(surlignes.join(" ").replace(/\s+/g, " ") === "Salut Mehdi Prêt à prendre la route", `les mots sont surlignés dans l'ordre : ${surlignes.join(" / ")}`);
+  verifier(await page.locator(".lu-maintenant, .ecouter.parle").count() === 0, "à la fin de la lecture, plus rien n'est surligné");
+
+  await ecouterTitre(); await page.waitForTimeout(80); await ecouterTitre();
+  verifier(await page.locator(".lu-maintenant, .ecouter.parle").count() === 0, "un deuxième appui arrête la lecture");
+
+  await cliquer(page, "C'est parti");
+  await titreAvecEcouter("menu");
+  await ecouterTitre();
+  verifier((await dits()).at(-1).texte.includes("Lire, écrire un message"), "menu : la voix lit aussi les choix");
+  await cliquer(page, "Lire");
+  verifier(await page.locator(".lu-maintenant, .ecouter.parle").count() === 0, "changer d'écran arrête la lecture");
+  await titreAvecEcouter("exercice");
+  verifier(await page.locator(".carte.mot .ecouter").count() === 1, "exercice : le mot et sa phrase peuvent être écoutés");
+  await capture(page, "11-voix-exercice");
+  for (let i = 0; i < 5; i++) await cliquer(page, "Suivant");
+  await cliquer(page, "Terminer");
+  await titreAvecEcouter("fin de séance");
+  await page.locator(".lu:has(.gros-km) .ecouter").click();
+  const dFin = (await dits()).at(-1).texte;
+  verifier(dFin.startsWith("plus 80 kilomètres"), `les nombres et unités sont dits en toutes lettres : « ${dFin} »`);
+  await cliquer(page, "Pause");
+  await titreAvecEcouter("pause");
+  await cliquer(page, "Retour à l'accueil"); await cliquer(page, "C'est parti"); await cliquer(page, "Ma progression");
+  await titreAvecEcouter("mes voyages");
+  await cliquer(page, "Retour"); await cliquer(page, "Écrire un message");
+  await titreAvecEcouter("écrire (bientôt)");
+
+  await page.goto(URL_APPLI + "#voix"); await page.waitForSelector("h1");
+  const texteVoix = await page.locator(".texte").innerText();
+  verifier(texteVoix.includes("Audrey") && texteVoix.includes("Premium"), `écran accompagnant #voix : « ${texteVoix} »`);
+  verifier(!(await page.locator(".voix-liste").innerText()).includes("Samantha"), "seules les voix françaises sont listées");
+  await capture(page, "12-voix-accompagnant");
+  verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await nouvellePage({ progression: { version: 1, km: 0, seances: 0, motsVus: [], jours: {}, doux: {} } });
+  await page.goto(URL_APPLI + "?heure=23"); await page.waitForSelector("h1");
+  verifier(await page.locator(".lu:has(h1) .ecouter").count() === 1, "message doux : le texte a son bouton Écouter");
   await ctx.close();
 }
 

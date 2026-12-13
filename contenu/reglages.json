@@ -15,6 +15,11 @@
   "heureDuSoir": 22
  },
 
+ "voix": {
+  "vitesse": 0.9,
+  "vitesseLente": 0.65
+ },
+
  "voyages": [
   {"id": "saidia-marrakech", "nom": "De Saïdia à Marrakech", "etapes": [
    {"nom": "Saïdia", "km": 0},

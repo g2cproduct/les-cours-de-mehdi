@@ -62,6 +62,10 @@ nombreEntre("kilometres.parExercice", r.kilometres?.parExercice, 0, 1000);
 nombreEntre("kilometres.parSeance", r.kilometres?.parSeance, 0, 1000);
 nombreEntre("messagesDoux.minutesParJour", r.messagesDoux?.minutesParJour, 1, 600);
 nombreEntre("messagesDoux.heureDuSoir", r.messagesDoux?.heureDuSoir, 0, 23);
+for (const cle of ["vitesse", "vitesseLente"]) {
+  const v = r.voix?.[cle];
+  if (!(typeof v === "number" && v >= 0.5 && v <= 1.5)) signaler("reglages.json", `voix.${cle} doit être un nombre entre 0.5 et 1.5, avec un point (actuellement : ${v})`);
+}
 if (!Array.isArray(r.voyages) || !r.voyages.length) signaler("reglages.json", "il faut au moins un voyage");
 const idsVoyages = new Set();
 (r.voyages ?? []).forEach((v, i) => {
