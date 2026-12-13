@@ -35,6 +35,8 @@ function completerReglages(r) {
       reussitesPourNiveau2: entier(r?.lire?.reussitesPourNiveau2, DEFAUT.lire.reussitesPourNiveau2, 1, 100),
       reussitesPourNiveau3: entier(r?.lire?.reussitesPourNiveau3, DEFAUT.lire.reussitesPourNiveau3, 1, 100),
     },
+    // Noms des décors d'étape (« la médina ») : seulement des textes.
+    decors: Object.fromEntries(Object.entries(r?.decors ?? {}).filter(([, v]) => typeof v === "string")),
     voyages: (Array.isArray(r?.voyages) ? r.voyages : []).filter((v) => Array.isArray(v.etapes) && v.etapes.length >= 2),
   };
 }

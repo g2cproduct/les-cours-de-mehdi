@@ -1,6 +1,7 @@
 // Vérifie les fichiers de contenu/ : node outils/verifier-contenu.mjs
 // Contrôle la forme des fichiers et quelques règles de CHARTE.md (phrases courtes, aucun mot qui juge).
 import { readFileSync } from "node:fs";
+import { DECORS } from "../js/decors.js";
 
 const racine = new URL("../contenu/", import.meta.url);
 const lire = (f) => JSON.parse(readFileSync(new URL(f, racine), "utf8"));
@@ -112,9 +113,17 @@ const idsVoyages = new Set();
   v.etapes.forEach((e, j) => {
     if (!e.nom) signaler(ou, `étape n°${j + 1} sans nom`);
     if (j > 0 && !(e.km > v.etapes[j - 1].km)) signaler(ou, `l'étape « ${e.nom} » doit avoir plus de km que la précédente`);
+    // Accueil en carte de voyage (LCM-16) : le décor doit exister (dessin dans js/decors.js, nom dans "decors").
+    if (e.decor !== undefined && !(DECORS[e.decor] && typeof r.decors?.[e.decor] === "string"))
+      signaler(ou, `étape « ${e.nom} » : décor « ${e.decor} » inconnu (décors dessinés : ${Object.keys(DECORS).filter((d) => d !== "route").join(", ")})`);
+    if (e.phrase !== undefined) verifierTexte(`${ou}, étape « ${e.nom} »`, e.phrase, MAX_MOTS_MESSAGE);
   });
 });
-console.log(`${(r.voyages ?? []).length} voyages, ${r.seance?.exercices} exercices par séance`);
+Object.entries(r.decors ?? {}).forEach(([cle, nom]) => {
+  if (!DECORS[cle]) signaler("reglages.json decors", `« ${cle} » n'a pas de dessin dans js/decors.js`);
+  if (typeof nom !== "string" || !nom) signaler("reglages.json decors", `« ${cle} » : le nom affiché manque`);
+});
+console.log(`${(r.voyages ?? []).length} voyages, ${r.seance?.exercices} exercices par séance, ${Object.keys(r.decors ?? {}).length} décors d'étape`);
 
 const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] ?? 0) + 1), a), {})).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);

@@ -1,11 +1,13 @@
 // Les cours de Mehdi : navigation et écrans.
 import { chargerDonnees } from "./donnees.js";
-import { chargerProgression, progression, sauver, gagnerKm, ajouterMinutes, aujourdhui, voyages, voyageActuel, evenementsRoute } from "./progression.js";
+import { chargerProgression, progression, sauver, gagnerKm, ajouterMinutes, aujourdhui, voyages, voyageActuel, evenementsRoute, arriveeAMontrer, arriveeVue } from "./progression.js";
 import { messageDoux, marquerVu } from "./doux.js";
 import { parler, taire, lireBloc, reglerVoix, voixDisponible, voixFrancaises, voixChoisie, voixAutomatique, imposerVoix, noteVoix } from "./voix.js";
 import { lu } from "./lu.js";
 import { esc, nombre, aVille } from "./texte.js";
 import { ICONES } from "./icones.js";
+import { decor } from "./decors.js";
+import { carteVoyage, decorEtape, recadrerNoms } from "./carte.js";
 import { nouvelExercice, ecranLire, choisir, valider, fini, derniereQuestion, questionSuivante, enregistrer, texteAttente } from "./lire.js";
 
 let D; // { reglages, mots, sujets }
@@ -15,6 +17,7 @@ const racine = document.getElementById("app");
 const H1 = 'tabindex="-1"';
 const titreLu = (texte, options) => lu([{ texte, tag: "h1", attrs: H1 }], options);
 const bouton = (action, texte, classe = "principal") => `<button class="${classe}" data-action="${action}">${esc(texte)}</button>`;
+const boutonFleche = (action, texte) => `<button class="principal fleche" data-action="${action}">${esc(texte)}${ICONES.reponse}</button>`;
 
 // memeEcran : on redessine l'écran en cours (après « Valider »), sans fondu ni retour en haut.
 function afficher(html, { memeEcran = false } = {}) {
@@ -27,27 +30,34 @@ function afficher(html, { memeEcran = false } = {}) {
 
 // ---------- écrans ----------
 const ECRANS = {
+  // La carte du voyage en cours (LCM-16, design/accueil-carte.pdf). Une étape pas encore fêtée passe avant.
   accueil() {
-    const p = progression(), v = voyageActuel(D.reglages);
-    const titre = p.km === 0 ? "Salut Mehdi. Prêt à prendre la route ?" : "Salut Mehdi. On reprend la route ?";
-    let carte = "";
-    if (v) {
-      const droite = v.suivante ? `${esc(v.suivante.nom)} · ${nombre(v.suivante.km)} km` : "Arrivé";
-      carte = `<div class="carte">
-        <div class="petit">${esc(v.voyage.nom)}</div>
-        ${lu([{ texte: `Tu as roulé ${nombre(v.kmDansVoyage)} km`, classe: "km" }], { suite: v.suivante ? `Prochaine étape : ${v.suivante.nom}.` : "" })}
-        <div class="route" role="img" aria-label="${esc(`${Math.round(v.fraction * 100)} % vers la prochaine étape`)}"><i style="width:${(v.fraction * 100).toFixed(1)}%"></i></div>
-        <div class="ligne-etapes"><span>${esc(v.precedente.nom)}</span><span>${droite}</span></div></div>`;
-    }
-    afficher(`<div class="tag">Les cours de Mehdi</div>${titreLu(titre)}${carte}
-      <div class="bas">${bouton("menu", "C'est parti")}</div>`);
+    if (montrerArrivee("accueil")) return;
+    const v = voyageActuel(D.reglages);
+    const ici = v.precedente, [a, ...nom] = aVille(ici.nom).split(" ");
+    const reste = v.suivante ? `Encore ${nombre(v.suivante.km - v.kmDansVoyage)} km jusqu'${aVille(v.suivante.nom)}.` : "Voyage terminé.";
+    const { nom: dec } = decorEtape(v.voyage, v.voyage.etapes.indexOf(ici));
+    // Le bouton Écouter du décor lit aussi la ligne du dessous (« Encore 113 km jusqu'à Fès. »).
+    afficher(`<div class="entete-carte"><b>${esc(v.voyage.nom)}</b><span class="km-pastille">${nombre(progression().km)} km</span></div>
+      <div class="decor bandeau">${decor(dec, "bandeau")}${lu([{ texte: `Tu es ${a}`, tag: "span" }, { texte: nom.join(" "), tag: "h1", attrs: H1, colle: true }],
+        { suite: reste, classe: "ou" })}</div>
+      <p class="reste">${esc(reste)}</p>
+      ${carteVoyage(v)}
+      <div class="bas">${boutonFleche("rouler", "Rouler")}<button class="lien" data-action="voyages">Mes voyages</button></div>`);
+    recadrerNoms(racine);
   },
 
-  menu() {
-    const tuile = (action, icone, texte) => `<button class="tuile" data-action="${action}">${ICONES[icone]}<span>${esc(texte)}</span></button>`;
-    afficher(`<div class="tag">Les cours de Mehdi</div>${titreLu("On fait quoi ?", { suite: "Lire, écrire un message, ou voir ma progression." })}
-      <div class="tuiles">${tuile("lire", "lire", "Lire")}${tuile("ecrire", "ecrire", "Écrire un message")}${tuile("progression", "progression", "Ma progression")}</div>
-      <div class="bas">${bouton("accueil", "Retour", "secondaire")}</div>`);
+  // Arrivée à une étape : son décor, sa phrase, et « Nouveau décor » si le décor change.
+  arrivee({ etape, voyage, index }) {
+    const d = decorEtape(voyage, index);
+    const nouveau = d.nouveau ? `Nouveau décor : ${D.reglages.decors?.[d.nom] ?? d.nom}` : "";
+    const [a, ...nom] = aVille(etape.nom).split(" ");
+    afficher(`<div class="entete-carte"><b>Étape ${index + 1} sur ${voyage.etapes.length}</b><span class="km-pastille">${nombre(etape.km)} km</span></div>
+      <div class="decor grand">${decor(d.nom)}</div>
+      <div class="arrive">${lu([{ texte: `Tu arrives ${a}`, classe: "petit" }, { texte: nom.join(" "), tag: "h1", attrs: H1, colle: true },
+        ...(etape.phrase ? [{ texte: etape.phrase, tag: "p", classe: "texte" }] : [])], { suite: nouveau })}
+      ${nouveau ? `<div class="bulle bien nouveau">${ICONES.ok}<span>${esc(nouveau)}</span></div>` : ""}</div>
+      <div class="bas">${bouton("apres-arrivee", "Continuer")}<button class="lien" data-action="pause">Faire une pause</button></div>`);
   },
 
   // Module « Lire » (js/lire.js).
@@ -94,12 +104,7 @@ const ECRANS = {
     afficher(`<div class="tag">Ma progression</div>${lu([{ texte: "Mes voyages", tag: "h1", attrs: H1 },
         { texte: `En tout : ${nombre(progression().km)} km.`, tag: "p", classe: "texte" }], { suite: liste.map(dire).join(" ") })}
       <ul class="voyages">${liste.map(ligne).join("")}</ul>
-      <div class="bas">${bouton("menu", "Retour", "secondaire")}</div>`);
-  },
-
-  bientot() {
-    afficher(`<div class="tag">Écrire un message</div>${lu([{ texte: "Bientôt prêt.", tag: "h1", attrs: H1 }, { texte: "Cette partie arrive bientôt.", tag: "p", classe: "texte" }])}
-      <div class="bas">${bouton("menu", "Retour", "secondaire")}</div>`);
+      <div class="bas">${bouton("accueil", "Retour", "secondaire")}</div>`);
   },
 
   // Écran pour l'accompagnant (adresse de l'appli suivie de #voix) : la voix utilisée et celles présentes.
@@ -198,9 +203,21 @@ function continuer() {
   p.seances++; aujourdhui().seances++;
   sauver();
   seance.resultat = { km: p.km - seance.kmDebut, message: messageRoute(seance.kmDebut, p.km) };
-  ECRANS.fin();
+  if (!montrerArrivee("fin")) ECRANS.fin();
 }
 
+// L'arrivée à la dernière étape passée, une seule fois. ensuite : l'écran qui suit « Continuer ».
+let apresArrivee = "accueil";
+function montrerArrivee(ensuite) {
+  const a = arriveeAMontrer(D.reglages);
+  if (!a) return false;
+  arriveeVue();
+  apresArrivee = ensuite;
+  ECRANS.arrivee(a);
+  return true;
+}
+
+// Message de fin de séance. L'arrivée à une étape a son propre écran, juste avant.
 function messageRoute(avant, apres) {
   const ev = evenementsRoute(D.reglages, avant, apres);
   if (ev.voyagesFinis.length) {
@@ -209,7 +226,6 @@ function messageRoute(avant, apres) {
       ? `Tu es arrivé ${aVille(arrivee)}. Voyage terminé. Un nouveau voyage t'attend.`
       : `Tu es arrivé ${aVille(arrivee)}. Voyage terminé.`;
   }
-  if (ev.etapes.length) return `Tu arrives ${aVille(ev.etapes.at(-1).nom)}.`;
   const v = voyageActuel(D.reglages, apres);
   return v?.suivante ? `Tu approches ${v.suivante.nom.match(/^[AEIOUÉÈÂaeiou]/) ? "d'" : "de "}${v.suivante.nom}.` : "";
 }
@@ -224,11 +240,10 @@ function avantSeance() {
 // ---------- actions ----------
 const ACTIONS = {
   accueil: () => ECRANS.accueil(),
-  menu: () => ECRANS.menu(),
-  lire: avantSeance,
+  rouler: avantSeance,
   encore: avantSeance,
-  ecrire: () => ECRANS.bientot(),
-  progression: () => ECRANS.progression(),
+  voyages: () => ECRANS.progression(),
+  "apres-arrivee": () => ECRANS[apresArrivee](),
   choisir: (b) => {
     if (!choisir(seance.ex, +b.dataset.i)) return;
     // Sans redessiner l'écran : une lecture en cours continue.

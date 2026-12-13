@@ -9,4 +9,6 @@ export const ICONES = {
   indice: svg('<path d="M18 36h12M20 42h8"/><path d="M24 6a12 12 0 0 0-7 21.7c1.3 1 2 2.5 2 4V32h10v-.3c0-1.5.7-3 2-4A12 12 0 0 0 24 6z"/>'),
   reponse: svg('<path d="M10 24h28M28 14l10 10-10 10"/>'),
   ok: svg('<path d="M10 25l9 9 19-20"/>'),
+  voiture: svg('<path d="M6 32v-7l6-10h24l6 10v7z"/><path d="M12 25h24"/><circle cx="15" cy="34" r="3.5"/><circle cx="33" cy="34" r="3.5"/>'),
+  drapeau: svg('<path d="M13 42V7"/><path d="M13 9h22l-6 8 6 8H13"/>'),
 };

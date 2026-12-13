@@ -1,6 +1,7 @@
 // Progression enregistrée sur le téléphone (localStorage), sans compte.
 const CLE = "lcm.progression";
-const VIDE = () => ({ version: 1, km: 0, seances: 0, motsVus: [], jours: {}, doux: {}, lire: LIRE_VIDE(), debut: new Date().toISOString() });
+// kmVus : les arrivées d'étape déjà montrées, jusqu'à ce total de kilomètres (LCM-16).
+const VIDE = () => ({ version: 1, km: 0, kmVus: 0, seances: 0, motsVus: [], jours: {}, doux: {}, lire: LIRE_VIDE(), debut: new Date().toISOString() });
 // Module « Lire » (js/lire.js). historique, adaptations et niveaux servent à la partie accompagnant (LCM-11).
 const LIRE_VIDE = () => ({ niveau: 1, reussites: { 1: 0, 2: 0, 3: 0 }, facile: null, vus: { phrase: [], sujet: [] }, historique: [], adaptations: [], niveaux: [] });
 
@@ -8,7 +9,7 @@ let etat = VIDE();
 export function chargerProgression() {
   try {
     const lu = JSON.parse(localStorage.getItem(CLE));
-    if (lu && lu.version === 1) etat = { ...VIDE(), ...lu, lire: { ...LIRE_VIDE(), ...lu.lire } };
+    if (lu && lu.version === 1) etat = { ...VIDE(), kmVus: lu.km ?? 0, ...lu, lire: { ...LIRE_VIDE(), ...lu.lire } };
   } catch { /* données illisibles : on repart de zéro sans rien dire */ }
   navigator.storage?.persist?.().catch(() => {});
   return etat;
@@ -77,3 +78,13 @@ export function evenementsRoute(reglages, kmAvant, kmApres) {
   });
   return { etapes, voyagesFinis, nouveauVoyage: voyagesFinis.length ? voyageActuel(reglages, kmApres) : null };
 }
+
+// L'étape à fêter, s'il y en a une qu'il n'a pas encore vue (la dernière passée), avec son voyage et son rang.
+export function arriveeAMontrer(reglages) {
+  const ev = evenementsRoute(reglages, etat.kmVus, etat.km);
+  const etape = ev.etapes.at(-1);
+  if (!etape) return null;
+  const voyage = reglages.voyages.find((v) => v.etapes.includes(etape));
+  return { etape, voyage, index: voyage.etapes.indexOf(etape) };
+}
+export function arriveeVue() { etat.kmVus = etat.km; sauver(); }
