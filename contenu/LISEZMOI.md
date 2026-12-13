@@ -44,6 +44,8 @@ Choisir des situations du quotidien, partagées en famille ou entre amis : la vo
 | `pays` | `maroc` (en dirhams) ou `france` (en euros). Le Maroc d'abord : environ 1 sujet sur 10 en France. |
 | `fictif` | Facultatif : `true` si l'histoire est inventée (un transfert, un match). |
 
+Les faits réels (un joueur dans un club, un résultat) sont écrits tels qu'ils sont au moment où on ajoute le sujet. Pas besoin de les mettre à jour ensuite.
+
 ## Vérifier après une modification
 
 Sur un ordinateur avec Node.js, depuis le dossier du projet :
