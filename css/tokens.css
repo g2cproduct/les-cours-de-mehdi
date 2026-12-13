@@ -1,0 +1,14 @@
+/* Charte « En route » — voir CHARTE.md. Ne pas ajouter de couleur sans mettre à jour la charte. */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/atkinson-400.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/atkinson-700.woff2") format("woff2")}
+:root{
+  --c-fond:#F6F3EC; --c-surface:#FFFFFF; --c-texte:#1B2A41; --c-texte-2:#4B5563;
+  --c-accent:#FFC83D; --c-sable:#E6E0D2; --c-indice:#DCE8F5;
+  --c-reussite:#1F6E4E; --c-reussite-fond:#D9EFE3;
+  --font:"Atkinson Hyperlegible",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --t-titre:34px; --t-texte:24px; --t-petit:18px; --t-bouton:26px; --t-bouton-2:21px;
+  --h-bouton:72px; --h-bouton-2:64px;
+  --esp:8px; --marge:24px; --rayon:16px; --rayon-principal:22px;
+  --anim:.25s;
+}
+@media (prefers-reduced-motion:reduce){:root{--anim:0s}}
