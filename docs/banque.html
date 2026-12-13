@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banque de contenu · Les cours de Mehdi</title><link rel="stylesheet" href="../css/tokens.css"><style>
+body{margin:0;background:var(--c-fond);color:var(--c-texte);font-family:var(--font);font-size:var(--t-petit);line-height:1.4}
+main{max-width:1100px;margin:auto;padding:24px var(--marge) 48px}
+h1{font-size:var(--t-titre);margin:0 0 4px} h2{font-size:28px;margin:40px 0 12px}
+.resume{color:var(--c-texte-2)}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filtres button{font:700 var(--t-petit) var(--font);border:0;border-radius:999px;padding:10px 16px;background:var(--c-sable);color:var(--c-texte)}
+.filtres button[aria-pressed=true]{background:var(--c-texte);color:var(--c-accent)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.sujet{background:var(--c-surface);border-radius:20px;padding:18px 20px}
+.sujet h3{margin:0 0 4px;font-size:22px}
+.meta{color:var(--c-texte-2);font-size:16px}
+.texte{font-size:20px;margin:12px 0;padding:12px 14px;border-left:4px solid var(--c-accent);background:var(--c-fond);border-radius:6px}
+.q{margin:6px 0}.q b{display:block}.indice{background:var(--c-indice);border-radius:10px;padding:2px 8px;font-size:16px}
+.sms{margin-top:8px;background:var(--c-reussite-fond);color:var(--c-reussite);border-radius:10px;padding:6px 10px;font-weight:700}
+.fictif{font-size:14px;background:var(--c-sable);border-radius:6px;padding:1px 6px;margin-left:6px}
+table{width:100%;border-collapse:collapse;background:var(--c-surface);border-radius:16px;overflow:hidden}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--c-sable);vertical-align:top}
+th{background:var(--c-sable)} .syl{color:var(--c-texte-2)}
+.niv{display:inline-block;min-width:26px;text-align:center;border-radius:8px;background:var(--c-sable);font-weight:700}
+</style></head><body><main>
+<h1>Banque de contenu</h1><p class="resume" id="resume">Chargement…</p>
+<div class="filtres" id="filtres"></div>
+<h2>Sujets</h2><div class="grille" id="sujets"></div>
+<h2>Mots</h2><table><thead><tr><th>Mot</th><th>Syllabes</th><th>Niv.</th><th>Thème</th><th>Phrase</th></tr></thead><tbody id="mots"></tbody></table>
+</main><script>
+// Espaces insécables avant ? ! : ; » et les unités, et dans les nombres (règle de CHARTE.md).
+const insecables = (t) => t.replace(/ ([?!:;»])/g, " $1").replace(/« /g, "« ")
+  .replace(/(\d) (?=\d{3}\b)/g, "$1 ").replace(/(\d) (DH|km|h|ch|€)\b/g, "$1 $2");
+const esc = (t) => insecables(String(t)).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const NOMS = { voiture: "Voiture", mecanique: "Mécanique", foot: "Foot" };
+let filtre = "tout", donnees;
+function afficher() {
+  const { mots, sujets } = donnees, ok = (o) => filtre === "tout" || o.theme === filtre;
+  document.getElementById("sujets").innerHTML = sujets.filter(ok).map((s) => `<article class="sujet">
+    <h3>${esc(s.titre)}${s.fictif ? '<span class="fictif">inventé</span>' : ""}</h3>
+    <div class="meta">${NOMS[s.theme]} · ${esc(s.type)} · niveau ${s.niveau}</div>
+    <div class="texte">${s.texte.map(esc).join("<br>")}</div>
+    ${s.questions.map((q) => `<div class="q"><b>${esc(q.question)}</b>→ ${esc(q.reponse)} <span class="indice">💡 ${esc(q.indice)}</span></div>`).join("")}
+    ${s.ecrire ? `<div class="sms">✍️ À écrire : ${esc(s.ecrire)}</div>` : ""}</article>`).join("");
+  document.getElementById("mots").innerHTML = mots.filter(ok).map((m) => `<tr>
+    <td>${m.emoji ?? ""} <b>${esc((m.article && !m.article.endsWith("'") ? m.article + " " : m.article) + m.mot)}</b></td>
+    <td class="syl">${esc(m.syllabes.replaceAll("/", " · "))}</td><td><span class="niv">${m.niveau}</span></td>
+    <td>${NOMS[m.theme]}</td><td>${esc(m.phrase)}</td></tr>`).join("");
+}
+Promise.all(["mots", "sujets"].map((f) => fetch(`../contenu/${f}.json`).then((r) => r.json()))).then(([m, s]) => {
+  donnees = { mots: m.mots, sujets: s.sujets };
+  document.getElementById("resume").textContent = `${m.mots.length} mots et ${s.sujets.length} sujets.`;
+  const f = document.getElementById("filtres");
+  f.innerHTML = ["tout", ...Object.keys(NOMS)].map((t) => `<button data-t="${t}" aria-pressed="${t === filtre}">${t === "tout" ? "Tout" : NOMS[t]}</button>`).join("");
+  f.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.t;
+    f.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); afficher(); };
+  afficher();
+});
+</script></body></html>
