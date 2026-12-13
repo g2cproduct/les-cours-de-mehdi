@@ -2,7 +2,7 @@
 import { chargerDonnees } from "./donnees.js";
 import { chargerProgression, progression, sauver, gagnerKm, ajouterMinutes, aujourdhui, voyages, voyageActuel, evenementsRoute } from "./progression.js";
 import { messageDoux, marquerVu } from "./doux.js";
-import { parler, taire, lireBloc, reglerVoix, voixDisponible, voixFrancaises, voixChoisie, noteVoix } from "./voix.js";
+import { parler, taire, lireBloc, reglerVoix, voixDisponible, voixFrancaises, voixChoisie, voixAutomatique, imposerVoix, noteVoix } from "./voix.js";
 import { lu } from "./lu.js";
 import { esc, nombre, avecArticle, aVille } from "./texte.js";
 import { ICONES } from "./icones.js";
@@ -107,10 +107,12 @@ const ECRANS = {
   voix() {
     const choisie = voixChoisie(), toutes = voixFrancaises();
     const qualite = (v) => { const nom = `${v.voiceURI} ${v.name}`; return /premium/i.test(nom) ? "Premium" : /enhanced|amélior/i.test(nom) ? "Améliorée" : noteVoix(v) < 0 ? "fantaisie" : "standard"; };
-    const ligne = (v) => `<li class="voix${v === choisie ? " choisie" : ""}"><b>${esc(v.name)}</b> <span>${esc(v.lang)} · ${qualite(v)}${v === choisie ? " · utilisée" : ""}</span></li>`;
+    const auto = voixAutomatique();
+    const ligne = (v) => `<li><button class="voix${v === choisie && !auto ? " choisie" : ""}" data-action="voix-choisir" data-uri="${esc(v.voiceURI)}" aria-pressed="${v === choisie && !auto}"><b>${esc(v.name)}</b> <span>${esc(v.lang)} · ${qualite(v)}</span></button></li>`;
+    const automatique = `<li><button class="voix${auto ? " choisie" : ""}" data-action="voix-choisir" data-uri="" aria-pressed="${auto}"><b>Automatique</b> <span>la meilleure voix présente${auto && choisie ? ` : ${esc(choisie.name)}` : ""}</span></button></li>`;
     afficher(`<div class="tag">Accompagnant</div><h1 tabindex="-1">La voix</h1>
       <p class="texte">${choisie ? `Voix utilisée : <b>${esc(choisie.name)}</b>${choisie.name.includes(qualite(choisie)) ? "" : ` (${qualite(choisie)})`}.` : voixDisponible() ? "Aucune voix française trouvée." : "La lecture à voix haute n'est pas disponible."}</p>
-      ${toutes.length ? `<ul class="voix-liste">${toutes.map(ligne).join("")}</ul>` : ""}
+      ${toutes.length ? `<p class="petit">Touche une voix pour la choisir et l'entendre.</p><ul class="voix-liste">${automatique}${toutes.map(ligne).join("")}</ul>` : ""}
       <p class="petit">${esc("Pour une voix plus claire : Réglages, Accessibilité, Contenu énoncé (ou Lire et énoncer), Voix, Français, puis télécharger une voix « Premium » ou « Améliorée ». Ensuite, fermer et rouvrir l'appli. Pas de son ? Vérifier le bouton silencieux de l'iPhone.")}</p>
       <div class="bas">${voixDisponible() ? bouton("voix-tester", "Tester la voix", "secondaire") : ""}${bouton("accueil", "Retour", "secondaire")}</div>`);
   },
@@ -190,6 +192,11 @@ const ACTIONS = {
   pause: () => { if (seance && seance.n < seance.total) compterTemps(), sauver(); seance = null; ECRANS.pause(); },
   "doux-continuer": () => { const f = apresDoux ?? ECRANS.accueil; apresDoux = null; f(); },
   ecouter: (b) => lireBloc(b),
+  "voix-choisir": (b) => {
+    imposerVoix(b.dataset.uri || null);
+    ECRANS.voix();
+    parler("Salut Mehdi. On reprend la route ?", { bouton: racine.querySelector(".voix.choisie") });
+  },
   "voix-tester": (b) => parler("La Clio de mon père fait du bruit. Le garage demande 400 dirhams.", { bouton: b }),
 };
 racine.addEventListener("click", (e) => {

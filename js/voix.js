@@ -29,13 +29,26 @@ export function noteVoix(v) {
   return n;
 }
 
+// L'accompagnant peut imposer une voix (écran #voix). Le choix est gardé sur le téléphone.
+const CLE_VOIX = "lcm.voix";
+const voixImposee = () => { try { return localStorage.getItem(CLE_VOIX); } catch { return null; } };
+export const voixAutomatique = () => !voixImposee();
+
 let voix = null;
 export function voixFrancaises() {
   if (!voixDisponible()) return [];
   return speechSynthesis.getVoices().filter((v) => noteVoix(v) > -Infinity).sort((a, b) => noteVoix(b) - noteVoix(a));
 }
-function choisirVoix() { voix = voixFrancaises()[0] ?? null; }
+function choisirVoix() {
+  const liste = voixFrancaises(), imposee = voixImposee();
+  voix = (imposee && liste.find((v) => v.voiceURI === imposee)) || liste[0] || null;
+}
 export const voixChoisie = () => voix;
+// uri = null : retour au choix automatique.
+export function imposerVoix(uri) {
+  try { uri ? localStorage.setItem(CLE_VOIX, uri) : localStorage.removeItem(CLE_VOIX); } catch { /* stockage plein */ }
+  choisirVoix();
+}
 
 if (voixDisponible()) {
   choisirVoix();

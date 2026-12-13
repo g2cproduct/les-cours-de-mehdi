@@ -211,6 +211,16 @@ const cliquer = (page, texte) => page.getByRole("button", { name: texte, exact: 
   const texteVoix = await page.locator(".texte").innerText();
   verifier(texteVoix.includes("Audrey") && texteVoix.includes("Premium"), `écran accompagnant #voix : « ${texteVoix} »`);
   verifier(!(await page.locator(".voix-liste").innerText()).includes("Samantha"), "seules les voix françaises sont listées");
+  await page.locator(".voix", { hasText: "Thomas" }).click();
+  verifier((await page.locator(".texte").innerText()).includes("Thomas"), "on peut choisir une autre voix");
+  verifier((await dits()).at(-1).voix === "Thomas", "la voix choisie se fait entendre tout de suite");
+  await page.reload(); await page.waitForSelector(".voix-liste");
+  verifier((await page.locator(".voix.choisie").innerText()).includes("Thomas"), "le choix de voix est gardé");
+  await page.goto(URL_APPLI); await page.waitForSelector(".carte"); await ecouterTitre();
+  verifier((await dits()).at(-1).voix === "Thomas", "la voix choisie sert dans toute l'appli");
+  await page.goto(URL_APPLI + "#voix"); await page.waitForSelector(".voix-liste");
+  await page.locator(".voix", { hasText: "Automatique" }).click();
+  verifier((await page.locator(".texte").innerText()).includes("Audrey"), "« Automatique » revient à la meilleure voix");
   await capture(page, "12-voix-accompagnant");
   verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
   await ctx.close();
