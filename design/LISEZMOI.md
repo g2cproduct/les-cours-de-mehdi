@@ -77,7 +77,7 @@ Maquette : `accueil-carte.pdf`. Écran de référence : iPhone X installé (375 
 | Place du décor sur l'accueil | Décor sur toute la largeur | Décor calé à droite, le sol continue sous le nom de l'étape | Le nom de l'étape reste sur le ciel, donc lisible, avec tous les décors (mer, arbres). |
 | Couleur de la mer | Bleu gris (hors charte) | Bleu nuit, vagues blanches | Couleurs de la charte seulement. |
 | Mer et océan sur la carte | Mer à droite, près de Casablanca | Bout de mer sur le bord, à la hauteur de l'étape où le décor commence (Saïdia, Rabat : à gauche) | Règle simple, valable pour tous les voyages. |
-| Oujda, Meknès, Casablanca | Pas de décor propre | Gardent le décor de l'étape d'avant ; l'arrivée n'affiche pas « Nouveau décor » | Seuls 6 décors sont dessinés dans la maquette. |
+| Oujda, Meknès, Casablanca | Pas de décor propre | Trois décors en plus, dans le même style : le stade (Oujda), la grande porte (Meknès), la grande mosquée au bord de l'océan (Casablanca) | Demandé par l'accompagnant le 13/12/2026 : un décor par ville. |
 | Pastille des kilomètres | « 312 km » | Le total des kilomètres de Mehdi | Le même nombre que pendant les exercices ; il ne baisse jamais. |
 | Voyages sans décors | — | Simple carte, avec un décor « route dans la campagne » | Décision de cadrage : les décors de Tanger → Saïdia viendront avec LCM-13. |
 | Menu « On fait quoi ? » | — | Supprimé : « Rouler » lance une séance de « Lire » | Une seule action principale. « Écrire un message » reviendra avec LCM-10. |

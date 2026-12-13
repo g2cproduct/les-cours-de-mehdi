@@ -114,7 +114,7 @@ Une réussite, c'est un exercice trouvé du premier coup ou après l'indice. Un 
 Un voyage a un `id` unique, un `nom` et des `etapes`. Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).
 
 Pour l'accueil en carte de voyage, une étape peut aussi avoir :
-- `decor` : le décor qui commence à cette étape (`plage`, `orangers`, `montagnes`, `medina`, `ocean`, `palmiers`). Une étape sans décor garde celui de l'étape d'avant. Un voyage sans aucun décor s'affiche avec une simple route dans la campagne.
+- `decor` : le décor qui commence à cette étape (`plage`, `orangers`, `stade`, `montagnes`, `medina`, `porte`, `ocean`, `mosquee`, `palmiers`). Une étape sans décor garde celui de l'étape d'avant. Un voyage sans aucun décor s'affiche avec une simple route dans la campagne.
 - `phrase` : la phrase de l'écran d'arrivée, 8 mots au plus (« Le Maghreb de Fès joue ici. »).
 
 Exemple : `{"nom": "Fès", "km": 425, "detail": "Maghreb de Fès", "decor": "medina", "phrase": "Le Maghreb de Fès joue ici."}`

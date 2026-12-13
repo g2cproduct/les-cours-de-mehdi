@@ -46,6 +46,33 @@ export const DECORS = {
       + `<path d="M0 0 q-20 -14 -40 6 M0 0 q-14 -16 -28 -14 M0 0 q16 -16 32 -12 M0 0 q22 -10 40 8 M0 0 V-12" ${T("reussite", 4)}/></g>`).join("")
     + `<path d="M286 140 V100" ${T("texte", 4)}/><path d="M286 102 h20 l-6 8 l6 8 h-20" ${T("texte", 3.5)}/>`,
 
+  // Oujda (Mouloudia d'Oujda) : la tribune, deux projecteurs, la pelouse.
+  stade: soleil(222, 40, 16)
+    + `<rect x="-400" y="114" width="730" height="40" ${F("sable")}/>`
+    + [124, 134, 144].map((y) => `<path d="M-400 ${y} H330" ${T("surface", 2.5)}/>`).join("")
+    + [[140, 50], [292, 50]].map(([x, y]) => `<path d="M${x} 114 V${y + 12}" ${T("texte", 4)}/><rect x="${x - 14}" y="${y}" width="28" height="14" rx="3" ${F("accent")}/><rect x="${x - 14}" y="${y}" width="28" height="14" rx="3" ${T("texte", 3)}/>`).join("")
+    + `<rect x="-400" y="152" width="730" height="58" ${F("reussite")}/>`
+    + `<path d="M-400 160 H330 M200 160 V210" ${T("surface", 3)}/><ellipse cx="200" cy="184" rx="34" ry="11" ${T("surface", 3)}/>`,
+
+  // Meknès : la grande porte (Bab Mansour), ses deux tours et sa bande verte.
+  porte: `<rect x="-400" y="176" width="730" height="34" ${F("sable")}/>`
+    + `<rect x="112" y="72" width="176" height="110" ${F("sable")}/>`
+    + [[84, 58], [288, 58]].map(([x, y]) => `<rect x="${x}" y="${y}" width="36" height="124" ${F("sable")}/>`
+      + [0, 12, 24].map((d) => `<rect x="${x + d}" y="${y - 8}" width="8" height="8" ${F("sable")}/>`).join("")).join("")
+    + [124, 148, 236, 260].map((x) => `<rect x="${x}" y="64" width="10" height="8" ${F("sable")}/>`).join("")
+    + `<rect x="112" y="84" width="176" height="10" ${F("reussite")}/>`
+    + [140, 170, 230, 260].map((x) => `<path d="M${x} 104 l6 8 l-6 8 l-6 -8z" ${F("reussite")}/>`).join("")
+    + `<path d="M172 182 V138 q0 -30 28 -40 q28 10 28 40 V182" style="fill:var(--c-indice);stroke:var(--c-texte);stroke-width:9;stroke-linejoin:round"/>`,
+
+  // Casablanca : la grande mosquée au bord de l'océan, avec son grand minaret.
+  mosquee: soleil(292, 44, 16)
+    + `<rect x="120" y="112" width="190" height="34" ${F("surface")}/><rect x="120" y="112" width="190" height="7" ${F("reussite")}/>`
+    + `<rect x="198" y="30" width="26" height="116" ${F("sable")}/>`
+    + [54, 92].map((y) => `<rect x="198" y="${y}" width="26" height="6" ${F("reussite")}/>`).join("")
+    + `<rect x="204" y="16" width="14" height="14" ${F("sable")}/><path d="M211 16 V6" ${T("texte", 3)}/>`
+    + `<rect x="-400" y="144" width="730" height="12" ${F("sable")}/>`
+    + `<rect x="-400" y="156" width="730" height="54" ${F("texte")}/>${vague(172)}${vague(194)}`,
+
   // Pour un voyage sans décors (LCM-13 fera ceux de Tanger → Saïdia) : une route dans la campagne.
   route: soleil(268, 52, 20)
     + `<path d="M-400 156 H-10 q90 -22 170 -10 t170 -8 V210 H-400z" ${F("reussite")}/>`
