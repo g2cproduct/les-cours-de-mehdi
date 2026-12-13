@@ -1,0 +1,19 @@
+{
+ "_aide": "Phrases du niveau 2 de « Lire » : une phrase, une question, la bonne réponse et deux autres. Voir contenu/LISEZMOI.md.",
+ "phrases": [
+  {"id": "clio-bruit", "theme": "voiture", "phrase": "La Clio de mon père fait du bruit.", "question": "Quelle voiture fait du bruit ?", "reponse": "La Clio", "autres": ["La Dacia", "La Golf"], "indice": "Relis le début de la phrase.", "passage": "La Clio", "pays": "maroc"},
+  {"id": "frein-moto", "theme": "mecanique", "phrase": "Karim répare le frein de la moto.", "question": "Que répare Karim ?", "reponse": "Le frein", "autres": ["Le pneu", "Le phare"], "indice": "Cherche le mot après « répare ».", "passage": "le frein", "pays": "maroc"},
+  {"id": "garage-heure", "theme": "mecanique", "phrase": "Le garage ferme à 18 h.", "question": "À quelle heure ferme le garage ?", "reponse": "18 h", "autres": ["8 h", "12 h"], "indice": "Cherche « h ».", "passage": "18 h", "pays": "maroc"},
+  {"id": "dacia-blanche", "theme": "voiture", "phrase": "Mon cousin a acheté une Dacia blanche.", "question": "De quelle couleur est la Dacia ?", "reponse": "Blanche", "autres": ["Noire", "Grise"], "indice": "Regarde le dernier mot.", "passage": "blanche", "pays": "maroc"},
+  {"id": "plein-logan", "theme": "voiture", "phrase": "Le plein de la Logan coûte 500 DH.", "question": "Combien coûte le plein ?", "reponse": "500 DH", "autres": ["50 DH", "300 DH"], "indice": "Cherche « DH ».", "passage": "500 DH", "pays": "maroc"},
+  {"id": "foot-samedi", "theme": "foot", "phrase": "Samedi, on joue au foot au terrain du quartier.", "question": "Quel jour on joue au foot ?", "reponse": "Samedi", "autres": ["Lundi", "Dimanche"], "indice": "Regarde le premier mot.", "passage": "Samedi", "pays": "maroc"},
+  {"id": "maillot-10", "theme": "foot", "phrase": "Youssef porte le maillot numéro 10.", "question": "Quel numéro porte Youssef ?", "reponse": "10", "autres": ["7", "9"], "indice": "Cherche un nombre.", "passage": "10", "pays": "maroc"},
+  {"id": "huile-papa", "theme": "mecanique", "phrase": "Papa change l'huile de la voiture.", "question": "Que change papa ?", "reponse": "L'huile", "autres": ["Le pneu", "La batterie"], "indice": "Cherche le mot après « change ».", "passage": "l'huile", "pays": "maroc"},
+  {"id": "roue-coffre", "theme": "voiture", "phrase": "La roue de secours est dans le coffre.", "question": "Où est la roue de secours ?", "reponse": "Dans le coffre", "autres": ["Sous le siège", "Sur le toit"], "indice": "Regarde la fin de la phrase.", "passage": "dans le coffre", "pays": "maroc"},
+  {"id": "freins-mardi", "theme": "mecanique", "phrase": "Mardi, le mécanicien répare les freins.", "question": "Quel jour pour les freins ?", "reponse": "Mardi", "autres": ["Lundi", "Jeudi"], "indice": "Regarde le premier mot.", "passage": "Mardi", "pays": "maroc"},
+  {"id": "oncle-cafe", "theme": "foot", "phrase": "Mon oncle regarde le match au café.", "question": "Où est mon oncle ?", "reponse": "Au café", "autres": ["Au stade", "Au garage"], "indice": "Regarde la fin de la phrase.", "passage": "au café", "pays": "maroc"},
+  {"id": "voyant-batterie", "theme": "mecanique", "phrase": "Le voyant de la batterie s'allume.", "question": "Quel voyant s'allume ?", "reponse": "La batterie", "autres": ["Le moteur", "L'huile"], "indice": "Cherche le mot après « voyant de ».", "passage": "batterie", "pays": "maroc"},
+  {"id": "gardien-penalty", "theme": "foot", "phrase": "Le gardien arrête le penalty.", "question": "Qui arrête le penalty ?", "reponse": "Le gardien", "autres": ["L'arbitre", "L'attaquant"], "indice": "Relis le début de la phrase.", "passage": "Le gardien", "pays": "maroc"},
+  {"id": "taxi-gare", "theme": "voiture", "phrase": "Le petit taxi attend devant la gare.", "question": "Où attend le taxi ?", "reponse": "Devant la gare", "autres": ["Devant le stade", "Devant le garage"], "indice": "Regarde la fin de la phrase.", "passage": "devant la gare", "pays": "maroc"}
+ ]
+}

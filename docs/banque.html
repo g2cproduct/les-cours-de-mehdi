@@ -22,29 +22,35 @@ th{background:var(--c-sable)} .syl{color:var(--c-texte-2)}
 </style></head><body><main>
 <h1>Banque de contenu</h1><p class="resume" id="resume">Chargement…</p>
 <div class="filtres" id="filtres"></div>
-<h2>Sujets</h2><div class="grille" id="sujets"></div>
+<h2>Sujets</h2><p class="resume">Marqués « Lire, niveau 3 » : les textes utilisés au niveau 3 du module « Lire » (toutes leurs questions ont des réponses proposées).</p><div class="grille" id="sujets"></div>
+<h2>Phrases (Lire, niveau 2)</h2><div class="grille" id="phrases"></div>
 <h2>Mots</h2><table><thead><tr><th>Mot</th><th>Syllabes</th><th>Niv.</th><th>Thème</th><th>Phrase</th></tr></thead><tbody id="mots"></tbody></table>
 </main><script type="module">
 // Même mise en forme que l'appli (espaces insécables) : js/texte.js
 import { esc } from "../js/texte.js";
 const NOMS = { voiture: "Voiture", mecanique: "Mécanique", foot: "Foot" };
 let filtre = "tout", donnees;
+// Une question : la bonne réponse, les autres réponses proposées (« Lire ») et l'indice.
+const question = (q) => `<div class="q"><b>${esc(q.question)}</b>→ ${esc(q.reponse)}${q.autres ? ` <span class="meta">(aussi proposé : ${q.autres.map(esc).join(", ")})</span>` : ""} <span class="indice">💡 ${esc(q.indice)}</span></div>`;
 function afficher() {
-  const { mots, sujets } = donnees, ok = (o) => filtre === "tout" || o.theme === filtre;
+  const { mots, sujets, phrases } = donnees, ok = (o) => filtre === "tout" || o.theme === filtre;
   document.getElementById("sujets").innerHTML = sujets.filter(ok).map((s) => `<article class="sujet">
     <h3>${esc(s.titre)}${s.fictif ? '<span class="fictif">inventé</span>' : ""}${s.pays === "france" ? '<span class="fictif">France · €</span>' : ""}</h3>
     <div class="meta">${NOMS[s.theme]} · ${esc(s.type)} · niveau ${s.niveau}</div>
     <div class="texte">${s.texte.map(esc).join("<br>")}</div>
-    ${s.questions.map((q) => `<div class="q"><b>${esc(q.question)}</b>→ ${esc(q.reponse)} <span class="indice">💡 ${esc(q.indice)}</span></div>`).join("")}
+    ${s.questions.every((q) => q.autres) ? '<span class="fictif">Lire, niveau 3</span>' : ""}
+    ${s.questions.map(question).join("")}
     ${s.ecrire ? `<div class="sms">💬 Message à écrire : ${esc(s.ecrire)}</div>` : ""}</article>`).join("");
+  document.getElementById("phrases").innerHTML = phrases.filter(ok).map((p) => `<article class="sujet">
+    <div class="meta">${NOMS[p.theme]}</div><div class="texte">${esc(p.phrase)}</div>${question(p)}</article>`).join("");
   document.getElementById("mots").innerHTML = mots.filter(ok).map((m) => `<tr>
     <td>${m.emoji ?? ""} <b>${esc((m.article && !m.article.endsWith("'") ? m.article + " " : m.article) + m.mot)}</b></td>
     <td class="syl">${esc(m.syllabes.replaceAll("/", " · "))}</td><td><span class="niv">${m.niveau}</span></td>
     <td>${NOMS[m.theme]}</td><td>${esc(m.phrase)}</td></tr>`).join("");
 }
-Promise.all(["mots", "sujets"].map((f) => fetch(`../contenu/${f}.json`).then((r) => r.json()))).then(([m, s]) => {
-  donnees = { mots: m.mots, sujets: s.sujets };
-  document.getElementById("resume").textContent = `${m.mots.length} mots et ${s.sujets.length} sujets.`;
+Promise.all(["mots", "sujets", "phrases"].map((f) => fetch(`../contenu/${f}.json`).then((r) => r.json()))).then(([m, s, p]) => {
+  donnees = { mots: m.mots, sujets: s.sujets, phrases: p.phrases };
+  document.getElementById("resume").textContent = `${m.mots.length} mots, ${s.sujets.length} sujets et ${p.phrases.length} phrases.`;
   const f = document.getElementById("filtres");
   f.innerHTML = ["tout", ...Object.keys(NOMS)].map((t) => `<button data-t="${t}" aria-pressed="${t === filtre}">${t === "tout" ? "Tout" : NOMS[t]}</button>`).join("");
   f.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.t;

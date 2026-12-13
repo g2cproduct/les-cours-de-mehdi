@@ -69,3 +69,53 @@ h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
 .voyage svg{width:24px;height:24px}
 .voyage.termine .etat{color:var(--c-reussite)}
 .voyage.verrouille{background:none;border:2px solid var(--c-sable);color:var(--c-texte-2)}
+
+/* ---------- Module « Lire » (js/lire.js), d'après design/ ---------- */
+.ecran.meme{animation:none}
+.exo{flex:1;display:flex;flex-direction:column;gap:8px}
+.exo.serre .bloc-consigne{display:none}
+.exo>*{margin:0}
+.exo>.bas{margin-top:auto;padding-top:4px;gap:8px}
+.entete-lire{display:flex;flex-direction:column;gap:8px}
+.entete-lire .ligne{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.entete-lire .tag{white-space:nowrap}
+.km-total{display:flex;align-items:center;gap:8px;font-size:var(--t-bouton-2);white-space:nowrap}
+.gain{font-size:var(--t-petit);font-weight:700;background:var(--c-texte);color:var(--c-accent);border-radius:999px;padding:2px 10px;animation:apparition var(--anim) ease-out}
+.barre{height:10px;border-radius:5px;background:var(--c-texte);overflow:hidden}
+.barre i{display:block;height:100%;background:var(--c-accent)}
+.exo .lu{align-items:center}
+.exo h1.consigne,.exo .question{font-size:var(--t-texte);line-height:1.35;font-weight:700;margin:0}
+.ecoute-mot{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ecouter-mot{width:100%;min-height:var(--h-bouton-2);border:0;border-radius:var(--rayon);background:var(--c-sable);
+  display:flex;align-items:center;justify-content:center;gap:12px;font-size:var(--t-bouton-2);font-weight:700}
+.ecouter-mot svg{width:32px;height:32px}
+.ecouter-mot.parle{background:var(--c-texte);color:var(--c-accent)}
+.texte-lire{padding:8px 8px 8px 20px}
+.texte-lire .lu{align-items:flex-start}
+.lu.habille{display:flow-root}
+.lu.habille .ecouter{float:right;margin:0 0 4px 12px}
+mark.repere{background:var(--c-indice);color:inherit;border-radius:4px;box-shadow:0 0 0 3px var(--c-indice);font-weight:700}
+.choix{display:grid;grid-template-columns:1fr;gap:8px}
+.choix.deux-colonnes{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Deux colonnes : texte à 24 px (taille minimale d'un texte à lire), marges plus petites, pour tenir sur l'iPhone X. */
+.choix.deux-colonnes .choix-btn{font-size:var(--t-texte);padding:8px 10px 8px 14px;gap:6px}
+.choix.deux-colonnes .choix-btn svg{width:24px;height:24px}
+.choix-btn{min-height:var(--h-bouton-2);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 8px 20px;
+  background:var(--c-surface);border:2px solid var(--c-sable);border-radius:var(--rayon);font-size:var(--t-bouton);text-align:left;line-height:1.2}
+.choix-btn svg{flex:none;width:28px;height:28px}
+.choix-btn.choisi{border-color:var(--c-texte);box-shadow:inset 0 0 0 2px var(--c-texte)}
+.choix-btn.essaye{background:none;border:2px dashed var(--c-texte-2);color:var(--c-texte-2);cursor:default}
+.choix-btn.montre{background:var(--c-indice);border-color:var(--c-texte);font-weight:700}
+.choix-btn.bonne{background:var(--c-reussite-fond);border-color:var(--c-reussite);color:var(--c-reussite);font-weight:700}
+.choix-btn.parle{box-shadow:inset 0 0 0 3px var(--c-accent)}
+.choix-btn:disabled{opacity:1}
+.choix.mesure{visibility:hidden;position:absolute;left:var(--marge);right:var(--marge)}
+.choix-btn>span{min-width:0;overflow-wrap:normal}
+.bulle{display:flex;align-items:center;gap:12px;border-radius:18px;padding:6px 6px 6px 16px;background:var(--c-indice);animation:apparition var(--anim) ease-out}
+.bulle>svg{flex:none;width:28px;height:28px}
+.bulle .lu{flex:1;align-items:center}
+.bulle .lu-texte{font-size:var(--t-texte);line-height:1.3}
+.bulle .ecouter{background:var(--c-surface)}
+.bulle.bien{background:var(--c-reussite-fond);color:var(--c-reussite);font-weight:700}
+.principal:disabled{background:var(--c-sable);color:var(--c-texte-2);font-size:var(--t-bouton-2);cursor:default;filter:none}
+.exo .lien{min-height:32px}

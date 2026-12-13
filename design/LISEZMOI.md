@@ -43,3 +43,23 @@ Les trois écarts ont été validés par l'accompagnant le 13/12/2026 : la chart
 | Place du bouton Écouter | Carré de 64 px, à droite du texte qu'il lit | « Sous le titre ou sous le texte » (§ 4) | Maquette suivie, charte mise à jour (§ 4). |
 | Couleurs de la conversation | Bulle envoyée `#D9FDD3`, fond `#EFE7DB`, coches `#2F8FC4`, en-tête `#F7F7F7` | Couleurs de la palette seulement (§ 2) | Couleurs ajoutées à la charte (§ 2) et à `css/tokens.css` (`--c-conv-…`), réservées à l'écran de conversation. |
 | Clavier du niveau 4 | Clavier AZERTY dessiné, avec une rangée de mots proposés | — | Une page web ne peut pas modifier le clavier de l'iPhone : les mots proposés s'affichent juste au-dessus du vrai clavier. |
+
+## Écarts dans le code du module « Lire » (LCM-9)
+
+Validés par l'accompagnant le 13/12/2026. L'iPhone de référence est un **iPhone X** (375 × 812), plus petit que les maquettes (390 × 844) : rien ne doit défiler (CHARTE.md § 3).
+
+| Point | Maquette | Dans le code | Pourquoi |
+|---|---|---|---|
+| Écouter les réponses proposées | Pas de bouton | Le bouton Écouter de la question lit aussi les réponses (« La Dacia, la Clio ou la Golf ? »). Au niveau 1, les mots ne s'écoutent qu'une fois l'exercice fini (on touche un mot pour l'entendre). | Chaque réponse peut être écoutée. Au niveau 1, entendre les mots ferait comparer des sons au lieu de lire. |
+| Lecture automatique | — | Le mot du niveau 1 est dit à l'ouverture de l'exercice ; l'indice, la réponse et la confirmation sont lus tout de suite. | « Le mot est d'abord entendu » (note de la maquette), et la charte demande un indice lu à voix haute. |
+| Essai non retenu | Pointillé `#B9B09C` | Pointillé gris route `#4B5563` | Couleur de la charte. |
+| En-tête | « Lire · niveau 1 · exercice… » | « Lire · niveau 1 » ; au niveau 3, « Question 1 sur 2 » seulement | Place des kilomètres sur un iPhone X. |
+| Consigne (niveaux 1 et 2) | Toujours visible | Sur un petit écran, la bulle d'indice ou de réponse la remplace. | Idée reprise de la maquette « Écrire un message » (« l'indice remplace la consigne »). |
+| Niveau 3 : ordre | Texte, puis question | Pareil | — |
+| Niveau 3 : bouton Écouter du texte | À droite, sur toute la hauteur | En haut à droite ; les lignes du dessous prennent toute la largeur. | Largeur des lignes sur un iPhone X. |
+| Réponses du niveau 3 | Une colonne | Deux colonnes pour les réponses courtes, seulement si la place manque. | Hauteur sur un iPhone X. |
+| Réponses en deux colonnes | 26 px | 24 px (taille minimale d'un texte à lire) | Largeur sur un iPhone X. |
+| Bulle de réponse au niveau 3 | « C'était : 65 000 DH. On continue. » | « C'était : 65 000 DH. » | Hauteur ; le bouton dit déjà « Question suivante » ou « Continuer ». |
+| Réponse montrée (niveaux 2 et 3) | Surlignée dans le texte au niveau 3 seulement | Surlignée dans la phrase ou le texte aux deux niveaux | Même règle partout. |
+| Bouton choisi | — (pas d'état sur la maquette) | Bordure bleu nuit épaisse, puis « Valider » | Toucher, puis valider. |
+| Espacements | 10 px | 8 px | Hauteur sur un iPhone X. |
