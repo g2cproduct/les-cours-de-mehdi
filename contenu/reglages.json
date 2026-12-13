@@ -27,7 +27,7 @@
    {"nom": "Casablanca", "km": 715, "detail": "Wydad et Raja"},
    {"nom": "Marrakech", "km": 955, "detail": "circuit Moulay El Hassan"}
   ]},
-  {"id": "nord-mediterranee", "nom": "Le Nord, de Tanger à Saïdia", "etapes": [
+  {"id": "nord-mediterranee", "nom": "De Tanger à Saïdia", "etapes": [
    {"nom": "Tanger", "km": 0, "detail": "Ittihad de Tanger"},
    {"nom": "Tétouan", "km": 60, "detail": "Moghreb de Tétouan"},
    {"nom": "Chefchaouen", "km": 125},

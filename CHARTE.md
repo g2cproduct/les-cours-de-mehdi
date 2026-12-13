@@ -91,7 +91,7 @@ On montre ce qu'il a fait, jamais ce qu'il a raté.
 - Une séance terminée rapporte **+20 km** en plus.
 - Les kilomètres **ne baissent jamais**. Aucun objectif quotidien, aucune série de jours à tenir.
 - La route passe par des **étapes** au Maroc, liées aux voitures et au foot. Arriver à une étape affiche un message calme (« Tu arrives à Oujda. 85 km parcourus. »).
-- Plusieurs voyages se suivent : le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. La liste fait foi dans [`contenu/reglages.json`](contenu/reglages.json) (voyage 1 : Saïdia → Marrakech, voyage 2 : le Nord, voyage 3 : la France des circuits).
+- Plusieurs voyages se suivent : le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. La liste fait foi dans [`contenu/reglages.json`](contenu/reglages.json) (voyage 1 : Saïdia → Marrakech, voyage 2 : Tanger → Saïdia, voyage 3 : la France des circuits).
 - Itinéraire du premier voyage :
 
 | Étape | Kilomètres |
