@@ -34,10 +34,12 @@ Elles servent pour la **forme** des écrans. Le contenu des exercices vient de [
 - Le bouton principal inactif dit quoi faire (« Choisis un mot ») et devient bleu nuit dès qu'on a choisi.
 - +10 km par exercice, même quand la réponse est donnée.
 
-## Écarts avec la charte, à valider
+## Écarts avec la charte
+
+Les trois écarts ont été validés par l'accompagnant le 13/12/2026 : la charte et `css/tokens.css` sont à jour.
 
 | Point | Maquette | Charte | Choix pour le code |
 |---|---|---|---|
-| Place du bouton Écouter | Carré de 64 px, à droite du texte qu'il lit | « Sous le titre ou sous le texte » (§ 4) | Suivre la maquette, si l'accompagnant confirme : la charte sera mise à jour. |
-| Couleurs de la conversation | Bulle envoyée `#D9FDD3`, fond `#EFE7DB`, coches `#2F8FC4`, en-tête `#F7F7F7` | Couleurs de la palette seulement (§ 2) | Ajouter ces couleurs dans `css/tokens.css`, réservées à l'écran de conversation. |
+| Place du bouton Écouter | Carré de 64 px, à droite du texte qu'il lit | « Sous le titre ou sous le texte » (§ 4) | Maquette suivie, charte mise à jour (§ 4). |
+| Couleurs de la conversation | Bulle envoyée `#D9FDD3`, fond `#EFE7DB`, coches `#2F8FC4`, en-tête `#F7F7F7` | Couleurs de la palette seulement (§ 2) | Couleurs ajoutées à la charte (§ 2) et à `css/tokens.css` (`--c-conv-…`), réservées à l'écran de conversation. |
 | Clavier du niveau 4 | Clavier AZERTY dessiné, avec une rangée de mots proposés | — | Une page web ne peut pas modifier le clavier de l'iPhone : les mots proposés s'affichent juste au-dessus du vrai clavier. |

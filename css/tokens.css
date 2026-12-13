@@ -5,6 +5,8 @@
   --c-fond:#F6F3EC; --c-surface:#FFFFFF; --c-texte:#1B2A41; --c-texte-2:#4B5563;
   --c-accent:#FFC83D; --c-sable:#E6E0D2; --c-indice:#DCE8F5;
   --c-reussite:#1F6E4E; --c-reussite-fond:#D9EFE3;
+  /* Écran de conversation seulement (variante proche de WhatsApp, CHARTE.md § 2) */
+  --c-conv-fond:#EFE7DB; --c-conv-envoye:#D9FDD3; --c-conv-barre:#F7F7F7; --c-conv-trait:#E2DDD0; --c-conv-lu:#2F8FC4;
   --font:"Atkinson Hyperlegible",-apple-system,"Helvetica Neue",Arial,sans-serif;
   --t-titre:34px; --t-texte:24px; --t-petit:18px; --t-bouton:26px; --t-bouton-2:21px;
   --h-bouton:72px; --h-bouton-2:64px;

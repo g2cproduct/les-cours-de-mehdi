@@ -32,6 +32,18 @@ Couleurs et tailles en code : [`css/tokens.css`](css/tokens.css).
 | Indice | Bleu ciel | `#DCE8F5` | Fond d'une bulle d'indice |
 | Réussite | Vert pelouse | `#1F6E4E` (texte) / `#D9EFE3` (fond) | « Bien vu » |
 
+Couleurs réservées à l'écran de conversation (module « Écrire un message », variante proche de WhatsApp, validée le 13/12/2026) :
+
+| Rôle | Code | Usage |
+|---|---|---|
+| Fond de conversation | `#EFE7DB` | Fond à petits points derrière les bulles |
+| Bulle envoyée | `#D9FDD3` | Messages envoyés par Mehdi |
+| En-tête et zone de réponse | `#F7F7F7` | Barre du contact, panneau du bas |
+| Séparateur | `#E2DDD0` | Traits fins entre les zones |
+| Coches de lecture | `#2F8FC4` | Les deux coches sous un message envoyé |
+
+Les bulles reçues sont blanches et tout le texte reste bleu nuit.
+
 Règles :
 - **Pas de rouge**, nulle part. Une erreur n'a pas de couleur à part : on affiche un indice en bleu ciel.
 - Le jaune ne sert jamais de couleur de texte sur fond clair (illisible). Il va sur bleu nuit, ou en remplissage.
@@ -60,7 +72,7 @@ Règles :
 ## 4. Mise en page et icônes
 
 - **Une action par écran.** Le bouton principal est toujours en bas, à portée du pouce.
-- Le bouton **🔊 Écouter** est toujours au même endroit : sous le titre ou sous le texte.
+- Le bouton **🔊 Écouter** est un carré de 64 px, toujours **à droite du texte qu'il lit** (consigne, phrase, message, indice).
 - Espacements : multiples de 8 px. Marges latérales 24 px. Coins arrondis : 16 px (boutons secondaires), 22 px (bouton principal).
 - Icônes : un petit jeu d'icônes au trait épais, toutes du même style, en SVG dans l'appli. Les emoji servent seulement à illustrer les mots du vocabulaire (🚗 ⚽ 🔧), jamais comme décoration.
 - Pas de son de réussite ni d'échec. La seule voix est celle qui lit le texte quand il appuie sur « Écouter ».
@@ -133,7 +145,7 @@ Les valeurs chiffrées (6 exercices, 20 minutes, 22 h, 10 km, 20 km) sont regrou
 ## 8. Liste de contrôle pour chaque nouvel écran
 
 - [ ] Une seule action principale, en bas, en gros.
-- [ ] Un bouton 🔊 Écouter pour la consigne et pour chaque texte.
+- [ ] Un bouton 🔊 Écouter, à droite de la consigne et de chaque texte.
 - [ ] Le texte tient sans défiler, en 24 px minimum.
 - [ ] Les exemples parlent de voitures, de mécanique ou de foot, dans une situation de la vie de famille ou entre amis.
 - [ ] Aucun mot qui juge (« faux », « erreur », « raté », « nul »), aucun rouge.
