@@ -57,8 +57,8 @@ function prendre(liste, vus) {
   return melanger(reste)[0] ?? null;
 }
 
-// Niveau 1 : des mots d'un seul morceau, assez courts pour deux colonnes.
-const motSimple = (m) => !/[\s-]/.test(m.mot) && m.mot.length <= 9;
+// Niveau 1 : des mots d'un seul morceau, de 7 lettres au plus, pour tenir sur deux colonnes (iPhone X).
+const motSimple = (m) => !/[\s-]/.test(m.mot) && m.mot.length <= 7;
 const proches = (a, b) => plat(a.mot).includes(plat(b.mot)) || plat(b.mot).includes(plat(a.mot));
 
 function niveau1(D, L, facile) {
@@ -161,12 +161,15 @@ export function enregistrer(D, ex, maintenant = new Date()) {
 }
 
 // ---------- écran ----------
+// Au niveau 3, la bulle de réponse dit seulement « C'était : … » : la place manque sur un petit écran,
+// et le bouton dit déjà « Question suivante » ou « Continuer ».
 const attrsH1 = 'tabindex="-1"';
 
 // ctx : { km (total), fraction (de la route jusqu'à la prochaine étape), gain (km gagnés à cet exercice) }
 export function ecranLire(ex, ctx) {
   const Q = ex.questions[ex.q], final = fini(ex);
-  const niveau = `Lire · niveau ${ex.niveau}${ex.questions.length > 1 ? ` · question ${ex.q + 1} sur ${ex.questions.length}` : ""}`;
+  // Niveau 3 : « Question 1 sur 2 » seulement, pour garder la place des kilomètres sur un petit écran.
+  const niveau = ex.questions.length > 1 ? `Question ${ex.q + 1} sur ${ex.questions.length}` : `Lire · niveau ${ex.niveau}`;
   const gain = final && derniereQuestion(ex) && ctx.gain ? `<span class="gain">+${nombre(ctx.gain)} km</span>` : "";
   const entete = `<div class="entete-lire"><div class="ligne"><span class="tag">${esc(niveau)}</span><span class="km-total">${gain}<b>${esc(nombre(ctx.km) + " km")}</b></span></div>
     <div class="barre" aria-hidden="true"><i style="width:${(ctx.fraction * 100).toFixed(1)}%"></i></div></div>`;
@@ -181,7 +184,7 @@ export function ecranLire(ex, ctx) {
     <div class="petit">Écoute-le autant que tu veux.</div></div>`;
 
   const repere = ex.etat === "indice" ? Q.passage : ex.etat === "reponse" ? Q.reponse : null;
-  const texte = !ex.texte ? "" : `<div class="carte texte-lire">${lu(ex.texte.map((t) => ({ texte: t, repere })))}</div>`;
+  const texte = !ex.texte ? "" : `<div class="carte texte-lire">${lu(ex.texte.map((t) => ({ texte: t, repere })), { habille: ex.texte.length > 1 })}</div>`;
 
   const laQuestion = ex.consigne && Q.question ? lu([{ texte: Q.question, classe: "question" }], { suite: listeChoix(Q) }) : "";
 
@@ -195,15 +198,16 @@ export function ecranLire(ex, ctx) {
     return `<button class="choix-btn ${etat}" ${action ? `data-action="${action}"` : "disabled"} data-i="${i}" aria-pressed="${etat === "choisi"}">
       <span>${esc(c)}</span>${etat === "bonne" ? ICONES.ok : ""}</button>`;
   }).join("");
-  const colonnes = ex.niveau === 1 ? " deux-colonnes" : "";
 
   let bulle = "";
   if (ex.etat === "indice") bulle = `<div class="bulle indice">${ICONES.indice}${lu(Q.indice.lignes, { suite: Q.indice.suite, lent: Q.indice.lent })}</div>`;
-  if (ex.etat === "reponse") bulle = `<div class="bulle reponse">${ICONES.reponse}${lu([{ texte: `C'était : ${Q.enPhrase}. On continue.` }])}</div>`;
+  if (ex.etat === "reponse") bulle = `<div class="bulle reponse">${ICONES.reponse}${lu([{ texte: `C'était : ${Q.enPhrase}.${ex.niveau === 3 ? "" : " On continue."}` }])}</div>`;
   if (ex.etat === "bien") bulle = `<div class="bulle bien">${ICONES.ok}${lu([{ texte: ex.message }])}</div>`;
 
-  return `<div class="exo">${entete}${consigne}${ecouterMot}${texte}${laQuestion}
-    <div class="choix${colonnes}">${choix}</div>
+  // Niveau 3 (pas de consigne) : le texte d'abord, puis la question, comme sur la maquette.
+  const haut = ex.consigne ? consigne + ecouterMot + texte + laQuestion : texte + consigne;
+  return `<div class="exo">${entete}${haut}
+    <div class="choix">${choix}</div>
     <div class="bas">${bulle}${boutonPrincipal(ex)}<button class="lien" data-action="pause">Faire une pause</button></div></div>`;
 }
 

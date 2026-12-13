@@ -6,7 +6,8 @@
 //
 // Chaque ligne : texte, tag (div par défaut), classe, attrs (ex. 'tabindex="-1"'), dire: false (affichée, pas lue),
 // repere (un passage du texte à surligner en bleu ciel, pour un indice).
-// Options : suite (lue après les lignes, sans être affichée), lent (lecture lente), classe (du bloc).
+// Options : suite (lue après les lignes, sans être affichée), lent (lecture lente), classe (du bloc),
+// habille (le bouton reste en haut à droite et les lignes du dessous reprennent toute la largeur : pour un texte long).
 import { decouper, voixDisponible } from "./voix.js";
 import { ICONES } from "./icones.js";
 import { insecables } from "./texte.js";
@@ -14,7 +15,7 @@ import { insecables } from "./texte.js";
 const html = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const finPhrase = /[.?!:…]\s*$/;
 
-export function lu(lignes, { suite = "", lent = false, classe = "" } = {}) {
+export function lu(lignes, { suite = "", lent = false, classe = "", habille = false } = {}) {
   let dit = "", contenu = "";
   for (const l of lignes) {
     const tag = l.tag ?? "div";
@@ -37,6 +38,7 @@ export function lu(lignes, { suite = "", lent = false, classe = "" } = {}) {
   if (suite) dit += (dit && !finPhrase.test(dit) ? ". " : " ") + decouper(suite).dit;
   const bouton = voixDisponible()
     ? `<button class="ecouter" data-action="ecouter" aria-label="Écouter" aria-pressed="false"${lent ? ' data-lent="1"' : ""}>${ICONES.ecouter}</button>` : "";
+  if (habille) return `<div class="lu habille${classe ? " " + classe : ""}" data-dire="${html(dit)}">${bouton}<div class="lu-texte">${contenu}</div></div>`;
   return `<div class="lu${classe ? " " + classe : ""}" data-dire="${html(dit)}"><div class="lu-texte">${contenu}</div>${bouton}</div>`;
 }
 

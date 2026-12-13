@@ -55,8 +55,7 @@ const ECRANS = {
     const v = voyageActuel(D.reglages);
     const ex = seance.ex;
     afficher(ecranLire(ex, { km: progression().km, fraction: v ? v.kmDansVoyage / v.longueur : 0, gain: ex.gain }), options);
-    // Petit écran (iPhone X…) : si tout ne tient pas, la bulle remplace la consigne. Rien ne doit défiler.
-    if (racine.querySelector(".bulle") && document.documentElement.scrollHeight > innerHeight) racine.querySelector(".exo").classList.add("serre");
+    ajusterAEcran(ex);
   },
 
   fin() {
@@ -121,6 +120,33 @@ const ECRANS = {
     racine.innerHTML = `<section class="ecran"><h1>Un petit souci.</h1><p class="texte">Ferme l'appli et rouvre-la.</p></section>`;
   },
 };
+
+// Petit écran (iPhone X…) : rien ne doit défiler.
+// - Deux colonnes de réponses : au niveau 1 (comme sur la maquette) et au niveau 3 si la place manque,
+//   seulement si chaque réponse y tient, même en gras avec la coche. C'est décidé une fois par question,
+//   en comptant la place de la bulle d'indice qui peut venir, pour que l'écran ne saute pas d'un état à l'autre.
+// - Si ça ne tient toujours pas, la bulle (indice, réponse) remplace la consigne.
+const BULLE = 90;
+const deborde = (marge = 0) => document.documentElement.scrollHeight + marge > innerHeight;
+function ajusterAEcran(ex) {
+  const choix = racine.querySelector(".choix");
+  ex.deuxColonnes ??= [];
+  if (ex.niveau !== 2 && ex.deuxColonnes[ex.q] === undefined) {
+    let oui = false;
+    if (ex.niveau === 1 || deborde(racine.querySelector(".bulle") ? 0 : BULLE)) {
+      // On essaie, avec chaque réponse dans son aspect le plus large (en gras, avec la coche) : un essai à part, caché.
+      const essai = choix.cloneNode(true);
+      essai.classList.add("deux-colonnes", "mesure");
+      essai.querySelectorAll(".choix-btn").forEach((b) => { b.className = "choix-btn bonne"; if (!b.querySelector("svg")) b.insertAdjacentHTML("beforeend", ICONES.ok); });
+      choix.after(essai);
+      oui = [...essai.children].every((b) => { const s = b.firstElementChild; return s.scrollWidth <= s.clientWidth && b.offsetHeight <= 72; });
+      essai.remove();
+    }
+    ex.deuxColonnes[ex.q] = oui;
+  }
+  if (ex.deuxColonnes[ex.q]) choix.classList.add("deux-colonnes");
+  if (racine.querySelector(".bulle") && deborde()) racine.querySelector(".exo").classList.add("serre");
+}
 
 // ---------- séance ----------
 let seance = null, apresDoux = null;

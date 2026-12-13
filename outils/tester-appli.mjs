@@ -3,6 +3,7 @@
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -332,6 +333,58 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
   await page.goto(URL_APPLI); await page.waitForSelector(".carte");
   await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
   verifier((await exercice(page)).niveau === 3, "réglage : niveau de départ");
+  await ctx.close();
+}
+
+// 7. Tout tient sur l'écran d'un iPhone X, sans défiler (CHARTE.md § 3), pour chaque phrase (niveau 2) et chaque texte
+// (niveau 3), dans chaque état. iPhone X installé sur l'écran d'accueil : 375 × 812, moins l'encoche et la barre du bas.
+// Ici sans marges d'encoche : on teste donc à 375 × 754 (812 − 58 px).
+{
+  const contenu = (f) => JSON.parse(readFileSync(join(RACINE, "contenu", f), "utf8"));
+  const phrases = contenu("phrases.json").phrases.map((p) => p.id);
+  const sujets = contenu("sujets.json").sujets.filter((s) => s.questions?.length >= 2 && s.questions.every((q) => q.autres)).map((s) => s.id);
+  const ctx = await navigateur.newContext({ viewport: { width: 375, height: 754 }, serviceWorkers: "block" });
+  await ctx.addInitScript(voixSimulee);
+  const page = await ctx.newPage();
+  const debord = () => page.evaluate(() => Math.max(document.documentElement.scrollHeight - innerHeight, ...[...document.querySelectorAll(".choix-btn, .lu-texte")].map((b) => b.scrollWidth - b.clientWidth)));
+  const valider = async (i) => { await page.locator(".choix-btn").nth(i).click(); await cliquer(page, "Valider"); };
+  const deborde = [];
+  for (const [niveau, ids, cle] of [[2, phrases, "phrase"], [3, sujets, "sujet"]]) for (const id of ids) for (const mode of ["indice", "bien"]) {
+    const vus = { phrase: [], sujet: [] }; vus[cle] = ids.filter((x) => x !== id);
+    await page.goto(URL_APPLI + "?heure=12");
+    await page.evaluate((p) => localStorage.setItem("lcm.progression", JSON.stringify(p)), avecLire({ niveau, vus }));
+    await page.reload(); await page.waitForSelector(".carte"); await page.evaluate(() => document.fonts.ready);
+    await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+    for (;;) {
+      const e = await exercice(page);
+      const autres = [...Array(e.n).keys()].filter((i) => i !== e.bonne);
+      const etats = [["question", null], ...(mode === "indice" ? [["indice", autres[0]], ["réponse", autres[1]]] : [["bonne réponse", e.bonne]])];
+      for (const [nom, i] of etats) {
+        if (i !== null) await valider(i);
+        const d = await debord();
+        if (d > 0) deborde.push(`${id}, question ${e.nq > 1 ? (await page.evaluate(() => window.__lcm.exercice().q)) + 1 : 1}, ${nom} : ${d} px`);
+      }
+      const suite = await page.locator('[data-action="continuer"]').innerText();
+      await page.locator('[data-action="continuer"]').click();
+      if (suite !== "Question suivante") break;
+    }
+  }
+  verifier(deborde.length === 0, `iPhone X : ${phrases.length} phrases et ${sujets.length} textes tiennent sans défiler, dans chaque état ${deborde.join(" | ")}`);
+
+  // Niveau 1 : chaque mot tient dans sa case, même en gras avec la coche (sinon les mots passent sur une colonne).
+  const mots = contenu("mots.json").mots.filter((m) => !/[\s-]/.test(m.mot) && m.mot.length <= 7 && m.niveau <= 2).map((m) => m.id);
+  const pasBien = [];
+  let uneColonne = 0;
+  for (const id of mots) {
+    await page.goto(URL_APPLI + "?heure=12");
+    await page.evaluate((p) => localStorage.setItem("lcm.progression", JSON.stringify(p)), { ...avecLire(), motsVus: mots.filter((x) => x !== id) });
+    await page.reload(); await page.waitForSelector(".carte"); await page.evaluate(() => document.fonts.ready);
+    await cliquer(page, "C'est parti"); await cliquer(page, "Lire");
+    if (!(await page.locator(".choix.deux-colonnes").count())) uneColonne++;
+    await valider((await exercice(page)).bonne);
+    if (await debord() > 0) pasBien.push(id);
+  }
+  verifier(pasBien.length === 0, `iPhone X : les ${mots.length} exercices du niveau 1 tiennent (${uneColonne} sur une colonne) ${pasBien.join(", ")}`);
   await ctx.close();
 }
 

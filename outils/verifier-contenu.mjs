@@ -50,6 +50,8 @@ function verifierQuestion(ou, q, texte, pourLire) {
   if (!q.passage || !texte.some((l) => plat(l).includes(plat(q.passage)))) signaler(ou, `« ${q.question} » : le passage « ${q.passage ?? ""} » n'est pas dans le texte`);
 }
 
+const LIGNE_HAUT = 16, LIGNE_COURTE = 20;
+const pourNiveau3 = (s) => s.questions?.length && s.questions.every((q) => q.autres);
 const sujets = lire("sujets.json").sujets;
 const idsSujets = new Set();
 sujets.forEach((s, i) => {
@@ -60,7 +62,15 @@ sujets.forEach((s, i) => {
   else s.texte.forEach((l) => verifierTexte(ou + " texte", l));
   (s.mots ?? []).forEach((id) => idsMots.has(id) || signaler(ou, `mot inconnu : ${id}`));
   if (!Array.isArray(s.questions) || !s.questions.length) signaler(ou, "au moins une question");
-  (s.questions ?? []).forEach((q) => verifierQuestion(ou, q, s.texte ?? [], (s.questions?.length ?? 0) >= 2));
+  (s.questions ?? []).forEach((q) => verifierQuestion(ou, q, s.texte ?? [], false));
+  // Niveau 3 de « Lire » (toutes les questions ont des « autres ») : lignes courtes, pour tenir sur l'écran d'un iPhone.
+  if (pourNiveau3(s)) {
+    if (s.texte.length > 4) signaler(ou, "niveau 3 de Lire : 4 lignes au plus");
+    // Les 2 premières lignes sont à côté du bouton Écouter : elles sont plus courtes.
+    s.texte.forEach((l, i) => { const max = i < 2 ? LIGNE_HAUT : LIGNE_COURTE;
+      if (l.length > max) signaler(ou, `niveau 3 de Lire : la ligne ${i + 1} a plus de ${max} caractères : « ${l} »`); });
+    if (s.questions.length < 2) signaler(ou, "niveau 3 de Lire : au moins 2 questions");
+  }
   if (s.pays !== undefined && !["maroc", "france"].includes(s.pays)) signaler(ou, "pays doit être maroc ou france");
   if (s.ecrire !== undefined) verifierTexte(ou + " ecrire", s.ecrire);
 });
@@ -110,8 +120,8 @@ const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] 
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);
 console.log(`${sujets.length} sujets (${compte(sujets, "theme")} | niveaux ${compte(sujets, "niveau")} | ${compte(sujets.map((s) => ({ pays: s.pays ?? "maroc" })), "pays")})`);
 // Module « Lire » (LCM-9) : combien d'exercices par niveau.
-const motsNiveau1 = mots.filter((m) => !/[\s-]/.test(m.mot) && m.mot.length <= 9 && m.niveau <= 2).length;
-const sujetsNiveau3 = sujets.filter((s) => s.questions?.length >= 2 && s.questions.every((q) => q.autres)).length;
+const motsNiveau1 = mots.filter((m) => !/[\s-]/.test(m.mot) && m.mot.length <= 7 && m.niveau <= 2).length;
+const sujetsNiveau3 = sujets.filter(pourNiveau3).length;
 console.log(`Lire : niveau 1 ${motsNiveau1} mots, niveau 2 ${phrases.length} phrases, niveau 3 ${sujetsNiveau3} textes`);
 if (problemes.length) {
   console.log(`\n${problemes.length} point(s) à corriger :`);
