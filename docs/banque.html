@@ -24,11 +24,9 @@ th{background:var(--c-sable)} .syl{color:var(--c-texte-2)}
 <div class="filtres" id="filtres"></div>
 <h2>Sujets</h2><div class="grille" id="sujets"></div>
 <h2>Mots</h2><table><thead><tr><th>Mot</th><th>Syllabes</th><th>Niv.</th><th>Thème</th><th>Phrase</th></tr></thead><tbody id="mots"></tbody></table>
-</main><script>
-// Espaces insécables avant ? ! : ; » et les unités, et dans les nombres (règle de CHARTE.md).
-const insecables = (t) => t.replace(/ ([?!:;»])/g, " $1").replace(/« /g, "« ")
-  .replace(/(\d) (?=\d{3}\b)/g, "$1 ").replace(/(\d) (DH|km|h|ch|€)\b/g, "$1 $2");
-const esc = (t) => insecables(String(t)).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+</main><script type="module">
+// Même mise en forme que l'appli (espaces insécables) : js/texte.js
+import { esc } from "../js/texte.js";
 const NOMS = { voiture: "Voiture", mecanique: "Mécanique", foot: "Foot" };
 let filtre = "tout", donnees;
 function afficher() {

@@ -1,0 +1,55 @@
+/* Écrans de l'appli. Couleurs et tailles : css/tokens.css (CHARTE.md). */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--c-fond);color:var(--c-texte);font-family:var(--font);font-size:var(--t-texte);line-height:1.4;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+button{font-family:var(--font);color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--c-accent);outline-offset:3px}
+
+.ecran{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  padding:max(var(--marge),calc(env(safe-area-inset-top) + 16px)) var(--marge) max(var(--marge),calc(env(safe-area-inset-bottom) + 12px));
+  animation:apparition var(--anim) ease-out}
+@keyframes apparition{from{opacity:0}to{opacity:1}}
+
+.tag{font-size:var(--t-petit);color:var(--c-texte-2)}
+h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
+.texte{font-size:var(--t-texte);margin:0 0 20px}
+.petit{font-size:var(--t-petit);color:var(--c-texte-2)}
+
+.ecouter{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:var(--h-bouton-2);padding:0 20px 0 14px;
+  border:0;border-radius:var(--rayon);background:var(--c-sable);font-weight:700;font-size:var(--t-bouton-2);margin-bottom:24px}
+.ecouter svg{width:32px;height:32px}
+
+.carte{background:var(--c-surface);border-radius:20px;padding:20px}
+.km{font-size:var(--t-texte);margin-top:2px}
+.route{height:14px;border-radius:7px;background:var(--c-sable);margin:14px 0 8px;overflow:hidden}
+.route i{display:block;height:100%;background:var(--c-accent);border-radius:7px}
+.ligne-etapes{display:flex;justify-content:space-between;gap:12px;font-size:var(--t-petit);color:var(--c-texte-2)}
+
+.bas{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.principal{min-height:var(--h-bouton);width:100%;border:0;border-radius:var(--rayon-principal);background:var(--c-texte);color:var(--c-accent);
+  font-size:var(--t-bouton);font-weight:700}
+.secondaire{min-height:var(--h-bouton-2);width:100%;border:0;border-radius:var(--rayon);background:var(--c-sable);font-size:var(--t-bouton-2);font-weight:700}
+.lien{min-height:48px;border:0;background:none;font-size:var(--t-petit);color:var(--c-texte-2);text-decoration:underline}
+.principal:active,.secondaire:active,.tuile:active,.ecouter:active{filter:brightness(.92)}
+
+.tuiles{display:flex;flex-direction:column;gap:12px}
+.tuile{display:flex;align-items:center;gap:18px;min-height:88px;padding:0 20px;border:0;border-radius:20px;background:var(--c-surface);
+  font-size:var(--t-bouton);font-weight:700;text-align:left}
+.tuile svg{flex:none;width:44px;height:44px}
+
+.mot{text-align:center;padding:28px 20px}
+.emoji{font-size:56px;line-height:1}
+.grand{font-size:40px;font-weight:700;margin-top:8px}
+.syllabes{font-size:var(--t-texte);color:var(--c-texte-2);margin-top:4px}
+.phrase{font-size:var(--t-texte);margin:16px 0 0}
+
+.gros-km{font-size:56px;font-weight:700;margin:0 0 8px}
+
+.voyages{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.voyage{background:var(--c-surface);border-radius:16px;padding:16px 18px;font-size:var(--t-petit)}
+.voyage b{font-size:var(--t-bouton-2)}
+.voyage .etat{display:flex;align-items:center;gap:8px;margin-top:6px}
+.voyage svg{width:24px;height:24px}
+.voyage.termine .etat{color:var(--c-reussite)}
+.voyage.verrouille{background:none;border:2px solid var(--c-sable);color:var(--c-texte-2)}

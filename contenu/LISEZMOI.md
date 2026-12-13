@@ -44,7 +44,31 @@ Choisir des situations du quotidien, partagées en famille ou entre amis : la vo
 | `pays` | `maroc` (en dirhams) ou `france` (en euros). Le Maroc d'abord : environ 1 sujet sur 10 en France. |
 | `fictif` | Facultatif : `true` si l'histoire est inventée (un transfert, un match). |
 
-Les faits réels (un joueur dans un club, un résultat) sont écrits tels qu'ils sont au moment où on ajoute le sujet. Pas besoin de les mettre à jour ensuite.
+### Règle des faits datés
+
+Les faits d'actualité vieillissent (joueurs, clubs, transferts, classements). Pour que le contenu reste juste sans mise à jour :
+
+- On écrit les faits réels **au passé, avec une date** : « En 2022, le Maroc est allé en demi-finale du Mondial. »
+- On évite les questions dont la réponse peut changer avec le temps (« Dans quel club joue Hakimi ? »).
+- Une histoire inventée (un match à venir, un transfert) est marquée `"fictif": true`.
+- Les prix d'une annonce ou d'une station sont des exemples : ils n'ont pas besoin d'être à jour.
+
+## `reglages.json` : les réglages de l'appli
+
+| Réglage | Ce qu'il change |
+|---|---|
+| `seance.exercices` | Le nombre d'exercices dans une séance (6 par défaut, environ 7 minutes). |
+| `kilometres.parExercice` | Les kilomètres gagnés à chaque exercice terminé. |
+| `kilometres.parSeance` | Les kilomètres en plus à la fin d'une séance. |
+| `messagesDoux.minutesParJour` | Après combien de minutes dans la journée on propose une pause. |
+| `messagesDoux.heureDuSoir` | À partir de quelle heure on dit doucement qu'il est tard (22 = 22 h). |
+| `voyages` | La liste des voyages, dans l'ordre. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. |
+
+Un voyage a un `id` unique, un `nom` et des `etapes`. Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).
+
+Les kilomètres de Mehdi sont un total : ajouter un voyage, changer une étape ou les réglages de kilomètres ne lui fait jamais rien perdre.
+
+Les changements arrivent sur son téléphone la prochaine fois qu'il ouvre l'appli avec du réseau.
 
 ## Vérifier après une modification
 

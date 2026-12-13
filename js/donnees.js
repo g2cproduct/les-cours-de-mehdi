@@ -1,0 +1,29 @@
+// Chargement du contenu et des réglages (dossier contenu/).
+const fichier = (nom) =>
+  fetch(`contenu/${nom}.json`).then((r) => {
+    if (!r.ok) throw new Error(`${nom}.json : ${r.status}`);
+    return r.json();
+  });
+
+export async function chargerDonnees() {
+  const [reglages, mots, sujets] = await Promise.all([fichier("reglages"), fichier("mots"), fichier("sujets")]);
+  return { reglages: completerReglages(reglages), mots: mots.mots, sujets: sujets.sujets };
+}
+
+// Valeurs par défaut si un réglage manque ou est mal écrit : l'appli ne doit jamais planter pour ça.
+const DEFAUT = { seance: { exercices: 6 }, kilometres: { parExercice: 10, parSeance: 20 }, messagesDoux: { minutesParJour: 20, heureDuSoir: 22 } };
+function completerReglages(r) {
+  const entier = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? Math.round(v) : d);
+  return {
+    seance: { exercices: entier(r?.seance?.exercices, DEFAUT.seance.exercices, 1, 30) },
+    kilometres: {
+      parExercice: entier(r?.kilometres?.parExercice, DEFAUT.kilometres.parExercice, 0, 1000),
+      parSeance: entier(r?.kilometres?.parSeance, DEFAUT.kilometres.parSeance, 0, 1000),
+    },
+    messagesDoux: {
+      minutesParJour: entier(r?.messagesDoux?.minutesParJour, DEFAUT.messagesDoux.minutesParJour, 1, 600),
+      heureDuSoir: entier(r?.messagesDoux?.heureDuSoir, DEFAUT.messagesDoux.heureDuSoir, 0, 23),
+    },
+    voyages: (Array.isArray(r?.voyages) ? r.voyages : []).filter((v) => Array.isArray(v.etapes) && v.etapes.length >= 2),
+  };
+}

@@ -54,6 +54,30 @@ sujets.forEach((s, i) => {
   if (s.ecrire !== undefined) verifierTexte(ou + " ecrire", s.ecrire);
 });
 
+// ---- reglages.json ----
+const r = lire("reglages.json");
+const nombreEntre = (ou, v, min, max) => (Number.isInteger(v) && v >= min && v <= max) || signaler("reglages.json", `${ou} doit être un nombre entier entre ${min} et ${max} (actuellement : ${v})`);
+nombreEntre("seance.exercices", r.seance?.exercices, 1, 30);
+nombreEntre("kilometres.parExercice", r.kilometres?.parExercice, 0, 1000);
+nombreEntre("kilometres.parSeance", r.kilometres?.parSeance, 0, 1000);
+nombreEntre("messagesDoux.minutesParJour", r.messagesDoux?.minutesParJour, 1, 600);
+nombreEntre("messagesDoux.heureDuSoir", r.messagesDoux?.heureDuSoir, 0, 23);
+if (!Array.isArray(r.voyages) || !r.voyages.length) signaler("reglages.json", "il faut au moins un voyage");
+const idsVoyages = new Set();
+(r.voyages ?? []).forEach((v, i) => {
+  const ou = `reglages.json voyage n°${i + 1} (${v.nom ?? "?"})`;
+  if (!v.id || idsVoyages.has(v.id)) signaler(ou, "id manquant ou en double");
+  idsVoyages.add(v.id);
+  if (!v.nom) signaler(ou, "nom manquant");
+  if (!Array.isArray(v.etapes) || v.etapes.length < 2) return signaler(ou, "il faut au moins 2 étapes");
+  if (v.etapes[0].km !== 0) signaler(ou, "la première étape doit être à 0 km");
+  v.etapes.forEach((e, j) => {
+    if (!e.nom) signaler(ou, `étape n°${j + 1} sans nom`);
+    if (j > 0 && !(e.km > v.etapes[j - 1].km)) signaler(ou, `l'étape « ${e.nom} » doit avoir plus de km que la précédente`);
+  });
+});
+console.log(`${(r.voyages ?? []).length} voyages, ${r.seance?.exercices} exercices par séance`);
+
 const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] ?? 0) + 1), a), {})).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);
 console.log(`${sujets.length} sujets (${compte(sujets, "theme")} | niveaux ${compte(sujets, "niveau")} | ${compte(sujets.map((s) => ({ pays: s.pays ?? "maroc" })), "pays")})`);
