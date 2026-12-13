@@ -75,7 +75,7 @@ Règles :
 - Le bouton **🔊 Écouter** est un carré de 64 px, toujours **à droite du texte qu'il lit** (consigne, phrase, message, indice).
 - Espacements : multiples de 8 px. Marges latérales 24 px. Coins arrondis : 16 px (boutons secondaires), 22 px (bouton principal).
 - Icônes : un petit jeu d'icônes au trait épais, toutes du même style, en SVG dans l'appli. Les emoji servent seulement à illustrer les mots du vocabulaire (🚗 ⚽ 🔧), jamais comme décoration.
-- Pas de son de réussite ni d'échec. La seule voix est celle qui lit le texte quand il appuie sur « Écouter ».
+- Pas de son de réussite ni d'échec. La seule voix est celle qui lit le texte quand il appuie sur « Écouter ». Rien n'est lu tout seul (validé le 13/12/2026, après le test sur iPhone).
 
 ## 5. Ton des messages
 
@@ -131,7 +131,7 @@ L'appli ne doit jamais fatiguer ni stresser. **Ces règles passent avant tout le
 | Durée d'une séance | **6 exercices courts**, environ 7 minutes. Ensuite : « Belle séance. On fait une pause ? », avec deux boutons : « Pause » (en premier, en grand) et « Encore une séance ». |
 | Trop longtemps | Après **20 minutes au total dans la journée**, un message doux propose d'arrêter. On ne bloque jamais l'appli. Le message s'affiche une seule fois par jour. |
 | Tard le soir | Après **22 h**, un message doux une seule fois par soirée : « Il est tard. La route sera encore là demain. » |
-| Erreur | 1ᵉʳ essai raté : un **indice**, lu à voix haute. 2ᵉ essai raté : la **réponse**, puis on continue. Pas de son d'échec, pas de couleur rouge, pas de secousse. |
+| Erreur | 1ᵉʳ essai raté : un **indice**, avec son bouton Écouter. 2ᵉ essai raté : la **réponse**, puis on continue. Pas de son d'échec, pas de couleur rouge, pas de secousse. |
 | Temps | **Aucun chronomètre, aucun compte à rebours**, aucune limite de temps pour répondre. Le temps passé n'est jamais affiché à Mehdi. |
 | Animations | Seulement des **fondus de moins de 0,3 s**. Rien qui clignote, ne vibre ou ne défile tout seul. Pas de confettis. Si « Réduire les animations » est activé sur l'iPhone : aucune animation. |
 | Résultats | Pas de note, de score, de pourcentage ni de classement. On affiche seulement les kilomètres gagnés. |
