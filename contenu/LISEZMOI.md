@@ -30,6 +30,8 @@ Attention : chaque ligne finit par une virgule, **sauf la dernière**.
 
 Un sujet est un petit texte de la vie réelle (une annonce, un message du garage, un résultat de match) avec des questions.
 
+Choisir des situations du quotidien, partagées en famille ou entre amis : la voiture familiale, les trajets, le foot entre amis. Préférer ces situations aux démarches administratives (remplir un papier, négocier un achat).
+
 | Champ | Ce qu'on y met |
 |---|---|
 | `id`, `theme`, `niveau` | Comme pour les mots. |
@@ -38,7 +40,8 @@ Un sujet est un petit texte de la vie réelle (une annonce, un message du garage
 | `texte` | Les lignes du texte à lire, de 10 mots au plus chacune. 3 lignes pour le niveau 1, 4 au plus ensuite. |
 | `mots` | Les `id` des mots de `mots.json` présents dans le sujet. |
 | `questions` | Pour chaque question : la `question`, la `reponse` et un `indice` (donné au premier essai raté). |
-| `ecrire` | Facultatif : un SMS court que Mehdi peut apprendre à écrire à partir de ce sujet. |
+| `ecrire` | Facultatif : un message WhatsApp court que Mehdi peut apprendre à écrire à partir de ce sujet (à ses parents, sa famille, ses amis). |
+| `pays` | `maroc` (en dirhams) ou `france` (en euros). Le Maroc d'abord : environ 1 sujet sur 10 en France. |
 | `fictif` | Facultatif : `true` si l'histoire est inventée (un transfert, un match). |
 
 ## Vérifier après une modification

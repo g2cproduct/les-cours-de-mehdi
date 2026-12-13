@@ -16,7 +16,8 @@ Couleurs et tailles en code : [`css/tokens.css`](css/tokens.css).
 | Titre dans l'appli | **Les cours de Mehdi** |
 | Ambiance | « En route » : une route claire, de jour. Crème, bleu nuit, jaune des panneaux routiers. |
 | Thèmes des exemples | Voitures, mécanique, foot. Rien d'autre. |
-| Contexte des exemples | Le Maroc : prix en dirhams (DH), villes et clubs marocains. |
+| Contexte des exemples | Le Maroc d'abord : dirhams (DH), villes, Botola, Lions de l'Atlas. La France en second : quelques exercices en euros. |
+| Situations | La vie de tous les jours, partagée en famille ou entre amis : voiture familiale, trajets, foot entre amis. Plutôt que des démarches administratives. |
 
 ## 2. Couleurs
 
@@ -121,10 +122,10 @@ L'appli ne doit jamais fatiguer ni stresser. **Ces règles passent avant tout le
 | Temps | **Aucun chronomètre, aucun compte à rebours**, aucune limite de temps pour répondre. Le temps passé n'est jamais affiché à Mehdi. |
 | Animations | Seulement des **fondus de moins de 0,3 s**. Rien qui clignote, ne vibre ou ne défile tout seul. Pas de confettis. Si « Réduire les animations » est activé sur l'iPhone : aucune animation. |
 | Résultats | Pas de note, de score, de pourcentage ni de classement. On affiche seulement les kilomètres gagnés. |
-| Difficulté | Si un exercice est raté deux fois de suite, le suivant est plus facile, sans le dire. |
+| Difficulté | Si un exercice est raté deux fois de suite, le suivant est plus facile, sans le dire à Mehdi. Ces adaptations sont visibles dans la partie accompagnant et dans le bilan. |
 | Sortie | On peut quitter à tout moment. Rien n'est perdu et rien ne lui est reproché au retour. |
 
-Les valeurs chiffrées (6 exercices, 20 minutes, 22 h, 10 km, 20 km) seront regroupées dans un fichier de réglages, pour que l'accompagnant puisse les ajuster sans toucher au code.
+Les valeurs chiffrées (6 exercices, 20 minutes, 22 h, 10 km, 20 km) sont regroupées dans le fichier de réglages prévu par LCM-6, pour que l'accompagnant puisse les ajuster sans toucher au code.
 
 ---
 
@@ -133,7 +134,7 @@ Les valeurs chiffrées (6 exercices, 20 minutes, 22 h, 10 km, 20 km) seront regr
 - [ ] Une seule action principale, en bas, en gros.
 - [ ] Un bouton 🔊 Écouter pour la consigne et pour chaque texte.
 - [ ] Le texte tient sans défiler, en 24 px minimum.
-- [ ] Les exemples parlent de voitures, de mécanique ou de foot.
+- [ ] Les exemples parlent de voitures, de mécanique ou de foot, dans une situation de la vie de famille ou entre amis.
 - [ ] Aucun mot qui juge (« faux », « erreur », « raté », « nul »), aucun rouge.
 - [ ] Aucun chronomètre, aucune animation de plus de 0,3 s.
 - [ ] Le ton est celui d'un adulte qui parle à un adulte.

@@ -50,12 +50,13 @@ sujets.forEach((s, i) => {
     verifierTexte(ou + " indice", q.indice);
     if (!q.reponse) signaler(ou, "réponse manquante");
   });
+  if (s.pays !== undefined && !["maroc", "france"].includes(s.pays)) signaler(ou, "pays doit être maroc ou france");
   if (s.ecrire !== undefined) verifierTexte(ou + " ecrire", s.ecrire);
 });
 
 const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] ?? 0) + 1), a), {})).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);
-console.log(`${sujets.length} sujets (${compte(sujets, "theme")} | niveaux ${compte(sujets, "niveau")})`);
+console.log(`${sujets.length} sujets (${compte(sujets, "theme")} | niveaux ${compte(sujets, "niveau")} | ${compte(sujets.map((s) => ({ pays: s.pays ?? "maroc" })), "pays")})`);
 if (problemes.length) {
   console.log(`\n${problemes.length} point(s) à corriger :`);
   problemes.forEach((p) => console.log(" - " + p));

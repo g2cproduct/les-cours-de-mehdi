@@ -34,11 +34,11 @@ let filtre = "tout", donnees;
 function afficher() {
   const { mots, sujets } = donnees, ok = (o) => filtre === "tout" || o.theme === filtre;
   document.getElementById("sujets").innerHTML = sujets.filter(ok).map((s) => `<article class="sujet">
-    <h3>${esc(s.titre)}${s.fictif ? '<span class="fictif">inventé</span>' : ""}</h3>
+    <h3>${esc(s.titre)}${s.fictif ? '<span class="fictif">inventé</span>' : ""}${s.pays === "france" ? '<span class="fictif">France · €</span>' : ""}</h3>
     <div class="meta">${NOMS[s.theme]} · ${esc(s.type)} · niveau ${s.niveau}</div>
     <div class="texte">${s.texte.map(esc).join("<br>")}</div>
     ${s.questions.map((q) => `<div class="q"><b>${esc(q.question)}</b>→ ${esc(q.reponse)} <span class="indice">💡 ${esc(q.indice)}</span></div>`).join("")}
-    ${s.ecrire ? `<div class="sms">✍️ À écrire : ${esc(s.ecrire)}</div>` : ""}</article>`).join("");
+    ${s.ecrire ? `<div class="sms">💬 Message à écrire : ${esc(s.ecrire)}</div>` : ""}</article>`).join("");
   document.getElementById("mots").innerHTML = mots.filter(ok).map((m) => `<tr>
     <td>${m.emoji ?? ""} <b>${esc((m.article && !m.article.endsWith("'") ? m.article + " " : m.article) + m.mot)}</b></td>
     <td class="syl">${esc(m.syllabes.replaceAll("/", " · "))}</td><td><span class="niv">${m.niveau}</span></td>

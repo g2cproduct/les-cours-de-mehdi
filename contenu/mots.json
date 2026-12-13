@@ -33,6 +33,8 @@
   {"id": "essence", "mot": "essence", "article": "l'", "syllabes": "es/sen/ce", "theme": "voiture", "categorie": "carburant", "niveau": 2, "emoji": "⛽", "phrase": "Cette voiture roule à l'essence."},
   {"id": "diesel", "mot": "diesel", "article": "le", "syllabes": "die/sel", "theme": "voiture", "categorie": "carburant", "niveau": 2, "emoji": "⛽", "phrase": "Le diesel coûte moins cher."},
   {"id": "plein", "mot": "plein", "article": "le", "syllabes": "plein", "theme": "voiture", "categorie": "carburant", "niveau": 2, "emoji": "⛽", "phrase": "Fais le plein avant l'autoroute."},
+  {"id": "gazole", "mot": "gazole", "article": "le", "syllabes": "ga/zo/le", "theme": "voiture", "categorie": "carburant", "niveau": 1, "emoji": "⛽", "phrase": "En France, on dit gazole pour le diesel."},
+  {"id": "autoroute", "mot": "autoroute", "article": "l'", "syllabes": "au/to/rou/te", "theme": "voiture", "categorie": "conduite", "niveau": 2, "emoji": "🛣️", "phrase": "On prend l'autoroute pour aller à Fès."},
   {"id": "parking", "mot": "parking", "article": "le", "syllabes": "par/king", "theme": "voiture", "categorie": "conduite", "niveau": 2, "emoji": "🅿️", "phrase": "Le parking du stade est plein."},
   {"id": "permis", "mot": "permis", "article": "le", "syllabes": "per/mis", "theme": "voiture", "categorie": "conduite", "niveau": 1, "emoji": "🪪", "phrase": "Il a son permis depuis dix ans."},
   {"id": "garage", "mot": "garage", "article": "le", "syllabes": "ga/ra/ge", "theme": "voiture", "categorie": "conduite", "niveau": 1, "emoji": null, "phrase": "La voiture est au garage."},
