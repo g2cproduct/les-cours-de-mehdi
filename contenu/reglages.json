@@ -26,17 +26,29 @@
   "vitesseLente": 0.65
  },
 
+ "decors": {
+  "plage": "la plage",
+  "orangers": "les orangers",
+  "montagnes": "les montagnes",
+  "medina": "la médina",
+  "ocean": "l'océan",
+  "palmiers": "les palmiers et le circuit",
+  "stade": "le stade",
+  "porte": "la grande porte",
+  "mosquee": "la grande mosquée"
+ },
+
  "voyages": [
   {"id": "saidia-marrakech", "nom": "De Saïdia à Marrakech", "etapes": [
-   {"nom": "Saïdia", "km": 0},
-   {"nom": "Berkane", "km": 25, "detail": "RS Berkane"},
-   {"nom": "Oujda", "km": 85, "detail": "Mouloudia d'Oujda"},
-   {"nom": "Taza", "km": 305},
-   {"nom": "Fès", "km": 425, "detail": "Maghreb de Fès"},
-   {"nom": "Meknès", "km": 485},
-   {"nom": "Rabat", "km": 625, "detail": "stade Prince Moulay Abdellah"},
-   {"nom": "Casablanca", "km": 715, "detail": "Wydad et Raja"},
-   {"nom": "Marrakech", "km": 955, "detail": "circuit Moulay El Hassan"}
+   {"nom": "Saïdia", "km": 0, "decor": "plage"},
+   {"nom": "Berkane", "km": 25, "detail": "RS Berkane", "decor": "orangers", "phrase": "La RS Berkane joue ici."},
+   {"nom": "Oujda", "km": 85, "detail": "Mouloudia d'Oujda", "decor": "stade", "phrase": "Le Mouloudia d'Oujda joue ici."},
+   {"nom": "Taza", "km": 305, "decor": "montagnes", "phrase": "La route monte dans les montagnes."},
+   {"nom": "Fès", "km": 425, "detail": "Maghreb de Fès", "decor": "medina", "phrase": "Le Maghreb de Fès joue ici."},
+   {"nom": "Meknès", "km": 485, "decor": "porte", "phrase": "Meknès, la ville des grandes portes."},
+   {"nom": "Rabat", "km": 625, "detail": "stade Prince Moulay Abdellah", "decor": "ocean", "phrase": "Le stade Prince Moulay Abdellah est ici."},
+   {"nom": "Casablanca", "km": 715, "detail": "Wydad et Raja", "decor": "mosquee", "phrase": "Le Wydad et le Raja jouent ici."},
+   {"nom": "Marrakech", "km": 955, "detail": "circuit Moulay El Hassan", "decor": "palmiers", "phrase": "Le circuit Moulay El Hassan est ici."}
   ]},
   {"id": "nord-mediterranee", "nom": "De Tanger à Saïdia", "etapes": [
    {"nom": "Tanger", "km": 0, "detail": "Ittihad de Tanger"},

@@ -106,11 +106,20 @@ Les faits d'actualité vieillissent (joueurs, clubs, transferts, classements). P
 | `lire.niveauDepart` | Le niveau où commence le module « Lire » (1, 2 ou 3). Monter ce réglage fait passer Mehdi à ce niveau ; il ne redescend jamais. |
 | `lire.reussitesPourNiveau2` | Le nombre d'exercices réussis au niveau 1 pour passer au niveau 2 (8 par défaut). |
 | `lire.reussitesPourNiveau3` | Pareil, du niveau 2 au niveau 3. |
+| `decors` | Les décors d'étape et leur nom affiché à l'arrivée (« Nouveau décor : la médina »). Le dessin de chaque décor est dans `js/decors.js` : on ne peut pas en inventer un nouveau ici. |
 | `voyages` | La liste des voyages, dans l'ordre. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. |
 
 Une réussite, c'est un exercice trouvé du premier coup ou après l'indice. Un exercice rendu plus facile (après une réponse montrée) ne compte pas.
 
 Un voyage a un `id` unique, un `nom` et des `etapes`. Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).
+
+Pour l'accueil en carte de voyage, une étape peut aussi avoir :
+- `decor` : le décor qui commence à cette étape (`plage`, `orangers`, `stade`, `montagnes`, `medina`, `porte`, `ocean`, `mosquee`, `palmiers`). Une étape sans décor garde celui de l'étape d'avant. Un voyage sans aucun décor s'affiche avec une simple route dans la campagne.
+- `phrase` : la phrase de l'écran d'arrivée, 8 mots au plus (« Le Maghreb de Fès joue ici. »).
+
+Exemple : `{"nom": "Fès", "km": 425, "detail": "Maghreb de Fès", "decor": "medina", "phrase": "Le Maghreb de Fès joue ici."}`
+
+L'écran d'arrivée s'affiche une seule fois par étape, à la fin de la séance où elle est passée (ou au retour à l'accueil, s'il a fait une pause entre-temps).
 
 Les kilomètres de Mehdi sont un total : ajouter un voyage, changer une étape ou les réglages de kilomètres ne lui fait jamais rien perdre.
 

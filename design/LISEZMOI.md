@@ -9,6 +9,8 @@ Elles servent pour la **forme** des écrans. Le contenu des exercices vient de [
 | `lire-ecrire.html` | La maquette d'origine, autonome : à ouvrir dans un navigateur, marche hors ligne. |
 | `lire-ecrire.png` | Capture de toute la maquette, pour la consulter sans navigateur. |
 | `lire-ecrire-source.html` | Le balisage lisible des écrans (styles, textes, états). Ne s'ouvre pas seul : sert de référence pour coder. |
+| `accueil-carte.pdf` | Maquette de l'accueil en carte de voyage (LCM-16), validée le 13/12/2026 : accueil, arrivée à une étape, décors. |
+| `accueil-carte-accueil.png`, `accueil-carte-arrivee.png`, `accueil-carte-decors.png` | Les trois planches de ce PDF, en image. |
 
 ## Contenu de la maquette
 
@@ -63,3 +65,19 @@ Validés par l'accompagnant le 13/12/2026. L'iPhone de référence est un **iPho
 | Réponse montrée (niveaux 2 et 3) | Surlignée dans le texte au niveau 3 seulement | Surlignée dans la phrase ou le texte aux deux niveaux | Même règle partout. |
 | Bouton choisi | — (pas d'état sur la maquette) | Bordure bleu nuit épaisse, puis « Valider » | Toucher, puis valider. |
 | Espacements | 10 px | 8 px | Hauteur sur un iPhone X. |
+
+## Écarts dans le code de l'accueil en carte de voyage (LCM-16)
+
+Maquette : `accueil-carte.pdf`. Écran de référence : iPhone X installé (375 × 754 sans l'encoche ni la barre du bas), sans défilement.
+
+| Point | Maquette | Dans le code | Pourquoi |
+|---|---|---|---|
+| Tracé de la route | Zigzag libre, noms placés à la main | Serpentin de rangées de 3 étapes, de bas en haut ; chaque nom au-dessus ou en dessous de sa pastille | Sur un iPhone X, la carte a ~300 px de haut : avec le zigzag, les noms se chevauchaient. Le même tracé sert à tous les voyages. |
+| Bouton Écouter | Absent | Dans le décor, en haut à droite. Il lit « Tu es à Taza. Encore 113 km jusqu'à Fès. » | Chaque texte peut être écouté (CHARTE.md § 4). |
+| Place du décor sur l'accueil | Décor sur toute la largeur | Décor calé à droite, le sol continue sous le nom de l'étape | Le nom de l'étape reste sur le ciel, donc lisible, avec tous les décors (mer, arbres). |
+| Couleur de la mer | Bleu gris (hors charte) | Bleu nuit, vagues blanches | Couleurs de la charte seulement. |
+| Mer et océan sur la carte | Mer à droite, près de Casablanca | Bout de mer sur le bord, à la hauteur de l'étape où le décor commence (Saïdia, Rabat : à gauche) | Règle simple, valable pour tous les voyages. |
+| Oujda, Meknès, Casablanca | Pas de décor propre | Trois décors en plus, dans le même style : le stade (Oujda), la grande porte (Meknès), la grande mosquée au bord de l'océan (Casablanca) | Demandé par l'accompagnant le 13/12/2026 : un décor par ville. |
+| Pastille des kilomètres | « 312 km » | Le total des kilomètres de Mehdi | Le même nombre que pendant les exercices ; il ne baisse jamais. |
+| Voyages sans décors | — | Simple carte, avec un décor « route dans la campagne » | Décision de cadrage : les décors de Tanger → Saïdia viendront avec LCM-13. |
+| Menu « On fait quoi ? » | — | Supprimé : « Rouler » lance une séance de « Lire » | Une seule action principale. « Écrire un message » reviendra avec LCM-10. |

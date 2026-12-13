@@ -5,6 +5,7 @@
 //   lu([{ texte: "Belle séance.", tag: "h1" }, { texte: "+80 km", classe: "gros-km" }], { suite: "À bientôt." })
 //
 // Chaque ligne : texte, tag (div par défaut), classe, attrs (ex. 'tabindex="-1"'), dire: false (affichée, pas lue),
+// colle: true (lue d'un trait avec la ligne d'avant : « Tu es à » puis « Taza »),
 // repere (un passage du texte à surligner en bleu ciel, pour un indice).
 // Options : suite (lue après les lignes, sans être affichée), lent (lecture lente), classe (du bloc),
 // habille (le bouton reste en haut à droite et les lignes du dessous reprennent toute la largeur : pour un texte long).
@@ -29,7 +30,7 @@ export function lu(lignes, { suite = "", lent = false, classe = "", habille = fa
       if (!zone || pos <= zone[0] || a >= zone[1]) return h;
       return (a <= zone[0] ? '<mark class="repere">' : "") + h + (pos >= zone[1] ? "</mark>" : "");
     };
-    const sep = !dit ? "" : finPhrase.test(dit) ? " " : ". ";
+    const sep = !dit ? "" : finPhrase.test(dit) || l.colle ? " " : ". ";
     const decalage = dit.length + sep.length;
     dit += sep + d;
     contenu += ouvre + morceaux.map((m) => entoure(m, m.mot === undefined ? html(m.texte)

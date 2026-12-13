@@ -35,23 +35,12 @@ h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
 .voix span{color:var(--c-texte-2)}
 .voix.choisie{box-shadow:inset 0 0 0 3px var(--c-texte)}
 
-.carte{background:var(--c-surface);border-radius:20px;padding:20px}
-.km{font-size:var(--t-texte);margin-top:2px}
-.route{height:14px;border-radius:7px;background:var(--c-sable);margin:14px 0 8px;overflow:hidden}
-.route i{display:block;height:100%;background:var(--c-accent);border-radius:7px}
-.ligne-etapes{display:flex;justify-content:space-between;gap:12px;font-size:var(--t-petit);color:var(--c-texte-2)}
-
 .bas{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
 .principal{min-height:var(--h-bouton);width:100%;border:0;border-radius:var(--rayon-principal);background:var(--c-texte);color:var(--c-accent);
   font-size:var(--t-bouton);font-weight:700}
 .secondaire{min-height:var(--h-bouton-2);width:100%;border:0;border-radius:var(--rayon);background:var(--c-sable);font-size:var(--t-bouton-2);font-weight:700}
 .lien{min-height:48px;border:0;background:none;font-size:var(--t-petit);color:var(--c-texte-2);text-decoration:underline}
 .principal:active,.secondaire:active,.tuile:active,.ecouter:active{filter:brightness(.92)}
-
-.tuiles{display:flex;flex-direction:column;gap:12px}
-.tuile{display:flex;align-items:center;gap:18px;min-height:88px;padding:0 20px;border:0;border-radius:20px;background:var(--c-surface);
-  font-size:var(--t-bouton);font-weight:700;text-align:left}
-.tuile svg{flex:none;width:44px;height:44px}
 
 .mot{padding:24px 20px}
 .mot .lu{text-align:left}
@@ -119,3 +108,57 @@ mark.repere{background:var(--c-indice);color:inherit;border-radius:4px;box-shado
 .bulle.bien{background:var(--c-reussite-fond);color:var(--c-reussite);font-weight:700}
 .principal:disabled{background:var(--c-sable);color:var(--c-texte-2);font-size:var(--t-bouton-2);cursor:default;filter:none}
 .exo .lien{min-height:32px}
+
+/* ---------- Accueil en carte de voyage et arrivée à une étape (LCM-16), d'après design/accueil-carte.pdf ---------- */
+.entete-carte{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--t-petit);margin-bottom:12px}
+.km-pastille{font-size:var(--t-bouton-2)}
+.km-pastille{flex:none;line-height:1.3;background:var(--c-accent);border-radius:999px;padding:4px 16px;font-weight:700;white-space:nowrap}
+.decor{position:relative;flex:none;background:var(--c-indice);border-radius:24px;overflow:hidden}
+.decor-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.decor.bandeau{height:clamp(120px,19dvh,176px)}
+.decor.grand{flex:1 1 auto;min-height:150px;max-height:330px}
+.decor .ou{position:relative;padding:12px 12px 12px 20px}
+.decor .ou .lu-texte>span{font-size:var(--t-bouton-2)}
+.decor .ou h1{margin:0;line-height:1.1}
+.decor .ecouter{background:var(--c-surface)}
+.reste{margin:8px 0 0;font-size:var(--t-bouton-2)}
+
+.carte-route{position:relative;flex:1 1 auto;min-height:250px;margin:0 calc(-1 * var(--marge));overflow:hidden}
+.plan{position:absolute;inset:34px 44px 30px}
+.trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route-fond{fill:none;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.route-fond.faite{stroke:var(--c-texte)}
+.route-fond.a-venir{stroke:var(--c-sable)}
+.route-tirets{fill:none;stroke-width:3;stroke-dasharray:10 10;stroke-linejoin:round}
+.route-tirets.faite{stroke:var(--c-accent)}
+.route-tirets.a-venir{stroke:var(--c-surface)}
+.mer{position:absolute;width:120px;height:170px;border-radius:50%;background:var(--c-indice);transform:translateY(-50%)}
+.mer.gauche{left:-70px}
+.mer.droite{right:-70px}
+.motif{position:absolute;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));line-height:0}
+.pastille{position:absolute;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%);
+  font-size:var(--t-bouton-2);font-weight:700}
+.pastille svg{width:24px;height:24px}
+.pastille.passee{background:var(--c-reussite);color:var(--c-surface)}
+.pastille.a-venir{background:var(--c-surface);box-shadow:0 0 0 5px var(--c-sable);color:var(--c-texte-2)}
+.pastille.arrivee{width:48px;height:48px;color:var(--c-texte)}
+.pastille.arrivee svg{width:28px;height:28px}
+.pastille.actuelle{z-index:2;width:60px;height:60px;background:var(--c-accent);box-shadow:0 0 0 5px var(--c-texte);color:var(--c-texte)}
+.pastille.actuelle svg{width:34px;height:34px}
+.nom-etape{position:absolute;z-index:1;font-size:var(--t-petit);font-weight:700;line-height:1;white-space:nowrap;color:var(--c-texte-2)}
+.nom-etape.passee{color:var(--c-texte)}
+.nom-etape.actuelle{font-size:var(--t-texte);color:var(--c-texte)}
+.nom-etape.nom-haut{transform:translate(-50%,calc(-100% - 28px))}
+.nom-etape.nom-bas{transform:translate(-50%,28px)}
+
+.nom-etape.actuelle.nom-haut{transform:translate(-50%,calc(-100% - 38px))}
+.nom-etape.actuelle.nom-bas{transform:translate(-50%,38px)}
+
+.principal.fleche{display:flex;align-items:center;justify-content:center;gap:12px}
+.principal.fleche svg{width:34px;height:34px}
+
+.arrive{margin-top:16px}
+.arrive .petit{font-size:var(--t-bouton-2)}
+.arrive h1{margin:0}
+.bulle.nouveau{padding:12px 14px;gap:8px;margin-top:16px;font-size:var(--t-bouton-2)}
+.bulle.nouveau>svg{width:24px;height:24px}
