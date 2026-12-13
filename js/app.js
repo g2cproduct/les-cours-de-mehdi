@@ -151,13 +151,11 @@ function ajusterAEcran(ex) {
 // ---------- séance ----------
 let seance = null, apresDoux = null;
 
-// Un nouvel exercice. Au niveau 1, le mot se fait entendre tout de suite
-// (on vient d'appuyer sur un bouton : l'iPhone accepte alors de parler).
+// Un nouvel exercice. Rien n'est lu tout seul : la voix parle seulement quand il appuie sur Écouter.
 function montrerExercice() {
   seance.ex = nouvelExercice(D);
   sauver(); // l'adaptation éventuelle est gardée tout de suite
   ECRANS.exercice();
-  if (seance.ex.mot) parler(seance.ex.mot, { bouton: racine.querySelector(".ecouter-mot") });
 }
 
 function demarrerSeance() {
@@ -172,14 +170,12 @@ function compterTemps() {
   seance.derniereAction = maintenant;
 }
 
-// Après « Valider » : l'écran montre l'indice, la réponse ou la confirmation, lus à voix haute.
+// Après « Valider » : l'écran montre l'indice, la réponse ou la confirmation, avec leur bouton Écouter.
 function validerReponse() {
   const ex = seance.ex;
   valider(ex);
   if (fini(ex) && derniereQuestion(ex)) exerciceFini();
   ECRANS.exercice({ memeEcran: true });
-  const b = racine.querySelector(".bulle .ecouter");
-  if (b) lireBloc(b);
 }
 
 // L'exercice est fini (trouvé, ou réponse montrée) : les km sont gagnés tout de suite, rien n'est perdu s'il quitte.
