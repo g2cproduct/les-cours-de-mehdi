@@ -55,6 +55,8 @@ const ECRANS = {
     const v = voyageActuel(D.reglages);
     const ex = seance.ex;
     afficher(ecranLire(ex, { km: progression().km, fraction: v ? v.kmDansVoyage / v.longueur : 0, gain: ex.gain }), options);
+    // Petit écran (iPhone X…) : si tout ne tient pas, la bulle remplace la consigne. Rien ne doit défiler.
+    if (racine.querySelector(".bulle") && document.documentElement.scrollHeight > innerHeight) racine.querySelector(".exo").classList.add("serre");
   },
 
   fin() {

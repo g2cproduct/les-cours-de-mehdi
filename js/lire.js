@@ -174,7 +174,7 @@ export function ecranLire(ex, ctx) {
   // La consigne, ou à défaut la question, est le titre de l'écran.
   const titre = ex.consigne ?? Q.question;
   const consigne = lu([{ texte: titre, tag: "h1", attrs: attrsH1, classe: "consigne" }],
-    { suite: ex.consigne ? "" : listeChoix(Q) });
+    { suite: ex.consigne ? "" : listeChoix(Q), classe: ex.consigne ? "bloc-consigne" : "" });
 
   const ecouterMot = ex.mot === null ? "" : `<div class="carte ecoute-mot">
     <button class="ecouter-mot" data-action="ecouter-mot" aria-pressed="false">${ICONES.ecouter}<span>Écouter le mot</span></button>

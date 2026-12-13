@@ -72,9 +72,10 @@ h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
 
 /* ---------- Module « Lire » (js/lire.js), d'après design/ ---------- */
 .ecran.meme{animation:none}
-.exo{flex:1;display:flex;flex-direction:column;gap:12px}
+.exo{flex:1;display:flex;flex-direction:column;gap:10px}
+.exo.serre .bloc-consigne{display:none}
 .exo>*{margin:0}
-.exo>.bas{margin-top:auto;padding-top:12px;gap:8px}
+.exo>.bas{margin-top:auto;padding-top:6px;gap:8px}
 .entete-lire{display:flex;flex-direction:column;gap:8px}
 .entete-lire .ligne{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .entete-lire .tag{white-space:nowrap}
@@ -89,7 +90,7 @@ h1{font-size:var(--t-titre);line-height:1.15;margin:4px 0 16px;outline:none}
   display:flex;align-items:center;justify-content:center;gap:12px;font-size:var(--t-bouton-2);font-weight:700}
 .ecouter-mot svg{width:32px;height:32px}
 .ecouter-mot.parle{background:var(--c-texte);color:var(--c-accent)}
-.texte-lire{padding:16px 16px 16px 20px}
+.texte-lire{padding:12px 12px 12px 20px}
 .texte-lire .lu{align-items:flex-start}
 mark.repere{background:var(--c-indice);color:inherit;border-radius:4px;box-shadow:0 0 0 3px var(--c-indice);font-weight:700}
 .choix{display:grid;grid-template-columns:1fr;gap:10px}
