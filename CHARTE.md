@@ -16,6 +16,7 @@ Couleurs et tailles en code : [`css/tokens.css`](css/tokens.css).
 | Titre dans l'appli | **Les cours de Mehdi** |
 | Ambiance | « En route » : une route claire, de jour. Crème, bleu nuit, jaune des panneaux routiers. |
 | Thèmes des exemples | Voitures, mécanique, foot. Rien d'autre. |
+| Contexte des exemples | Le Maroc : prix en dirhams (DH), villes et clubs marocains. |
 
 ## 2. Couleurs
 
@@ -52,7 +53,7 @@ Règles :
 
 - Interligne 1,4. Lignes courtes. Jamais de texte en majuscules seules, en italique ou justifié.
 - Un texte d'exercice tient sur l'écran sans faire défiler.
-- Espace **insécable** avant `? ! : ;` et `€`, et dans les nombres (`6 500 €`, `98 000 km`) : un signe ne doit jamais se retrouver seul en début de ligne.
+- Espace **insécable** avant `? ! : ;` et les unités (`DH`, `€`, `km`), et dans les nombres (`65 000 DH`, `98 000 km`) : un signe ne doit jamais se retrouver seul en début de ligne.
 - Les zéros sont barrés (0) : c'est voulu par la police, pour ne pas les confondre avec la lettre O.
 
 ## 4. Mise en page et icônes
@@ -88,19 +89,22 @@ On montre ce qu'il a fait, jamais ce qu'il a raté.
 - Chaque exercice terminé rapporte **10 km**, qu'il ait trouvé seul ou avec la réponse donnée.
 - Une séance terminée rapporte **+20 km** en plus.
 - Les kilomètres **ne baissent jamais**. Aucun objectif quotidien, aucune série de jours à tenir.
-- La route passe par des **étapes** liées aux voitures et au foot. Arriver à une étape affiche un message calme (« Tu arrives au Mans. 210 km parcourus. »).
+- La route passe par des **étapes** au Maroc, liées aux voitures et au foot. Arriver à une étape affiche un message calme (« Tu arrives à Oujda. 85 km parcourus. »).
 - Itinéraire de départ (modifiable dans le contenu, sans toucher au code) :
 
 | Étape | Kilomètres |
 |---|---|
-| Paris (départ) | 0 |
-| Le Mans (circuit des 24 Heures) | 210 |
-| Magny-Cours (circuit) | 540 |
-| Lyon | 770 |
-| Marseille (Vélodrome) | 1 085 |
-| Monaco (Grand Prix) | 1 295 |
+| Saïdia (départ) | 0 |
+| Berkane (RS Berkane) | 25 |
+| Oujda (Mouloudia d'Oujda) | 85 |
+| Taza | 305 |
+| Fès (Maghreb de Fès) | 425 |
+| Meknès | 485 |
+| Rabat (stade Prince Moulay Abdellah) | 625 |
+| Casablanca (Wydad, Raja, stade Mohammed V) | 715 |
+| Marrakech (circuit Moulay El Hassan) | 955 |
 
-À ce rythme (environ 80 km par séance), Monaco est à environ 16 séances. L'accompagnant pourra ajouter un deuxième trajet ensuite.
+Les premières étapes sont proches : il en atteint une dès la première séance. À ce rythme (environ 80 km par séance), Marrakech est à environ 12 séances. L'accompagnant pourra ajouter un deuxième trajet ensuite.
 
 ---
 
