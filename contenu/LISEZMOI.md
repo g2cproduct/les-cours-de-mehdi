@@ -26,6 +26,8 @@ Attention : chaque ligne finit par une virgule, **sauf la dernière**.
 | `emoji` | Un emoji entre guillemets (`"🔋"`) ou `null` s'il n'y en a pas de clair. |
 | `phrase` | Une phrase d'exemple de 10 mots au plus, qui utilise le mot. |
 
+Module « Lire », niveau 1 (écouter un mot, le retrouver écrit) : l'appli prend les mots de niveau `1` ou `2`, d'un seul morceau et de **7 lettres au plus** (pour tenir sur deux colonnes sur un petit iPhone). Les mots proposés à côté sont pris dans la banque, et l'indice redit le mot lentement en montrant ses `syllabes`.
+
 ## `sujets.json` : les sujets
 
 Un sujet est un petit texte de la vie réelle (une annonce, un message du garage, un résultat de match) avec des questions.
@@ -39,10 +41,47 @@ Choisir des situations du quotidien, partagées en famille ou entre amis : la vo
 | `type` | `annonce`, `conseil`, `panne`, `message`, `fiche`, `resultat`, `match`… |
 | `texte` | Les lignes du texte à lire, de 10 mots au plus chacune. 3 lignes pour le niveau 1, 4 au plus ensuite. |
 | `mots` | Les `id` des mots de `mots.json` présents dans le sujet. |
-| `questions` | Pour chaque question : la `question`, la `reponse` et un `indice` (donné au premier essai raté). |
+| `questions` | Pour chaque question : la `question`, la `reponse` et un `indice` (donné au premier essai raté). Pour le module « Lire », aussi `autres` et `passage` (voir plus bas). |
 | `ecrire` | Facultatif : un message WhatsApp court que Mehdi peut apprendre à écrire à partir de ce sujet (à ses parents, sa famille, ses amis). |
 | `pays` | `maroc` (en dirhams) ou `france` (en euros). Le Maroc d'abord : environ 1 sujet sur 10 en France. |
 | `fictif` | Facultatif : `true` si l'histoire est inventée (un transfert, un match). |
+
+### Un sujet pour le niveau 3 de « Lire »
+
+Le niveau 3 (lire un petit texte, une question par écran) prend les sujets dont **toutes** les questions ont ces deux champs en plus :
+
+| Champ | Ce qu'on y met |
+|---|---|
+| `autres` | Les 2 autres réponses proposées, à côté de la bonne. Plausibles, et si possible prises dans le texte (« 150 000 km » à côté du prix). |
+| `passage` | Le morceau du texte surligné en bleu ciel avec l'indice (« Prix »). Il doit être écrit tel quel dans le texte. |
+
+```json
+{"question": "Quel est le prix ?", "reponse": "58 000 DH", "indice": "Cherche le mot « Prix ».", "autres": ["150 000 km", "2016"], "passage": "Prix"}
+```
+
+Pour que tout tienne sur l'écran d'un iPhone X sans faire défiler :
+- 2 ou 3 questions, et le texte en **lignes courtes**, comme une annonce : 4 lignes au plus, **20 caractères** au plus par ligne, et **16** pour les deux premières (elles sont à côté du bouton Écouter) ;
+- des questions, des indices et des réponses de **8 mots au plus**, et le plus court possible.
+
+Une histoire racontée en phrases (une panne sur la route) n'a pas sa place au niveau 3 : ne lui mettez pas d'`autres`.
+
+## `phrases.json` : les phrases du niveau 2 de « Lire »
+
+Une phrase courte et une question simple dessus. Une phrase par ligne, comme pour les mots.
+
+```json
+{"id": "clio-bruit", "theme": "voiture", "phrase": "La Clio de mon père fait du bruit.", "question": "Quelle voiture fait du bruit ?", "reponse": "La Clio", "autres": ["La Dacia", "La Golf"], "indice": "Relis le début de la phrase.", "passage": "La Clio", "pays": "maroc"}
+```
+
+| Champ | Ce qu'on y met |
+|---|---|
+| `id`, `theme`, `pays` | Comme pour les sujets. |
+| `phrase` | Une phrase de 10 mots au plus. |
+| `question`, `reponse`, `indice` | La question (8 mots au plus), la bonne réponse, et l'indice donné au premier essai raté. |
+| `autres` | Les 2 autres réponses proposées. |
+| `passage` | Le morceau de la phrase surligné en bleu ciel avec l'indice. |
+
+Après une modification, `node outils/tester-appli.mjs` vérifie aussi que chaque phrase et chaque texte tiennent sur l'écran d'un iPhone X, à chaque étape de l'exercice.
 
 ### Règle des faits datés
 
@@ -64,7 +103,12 @@ Les faits d'actualité vieillissent (joueurs, clubs, transferts, classements). P
 | `messagesDoux.heureDuSoir` | À partir de quelle heure on dit doucement qu'il est tard (22 = 22 h). |
 | `voix.vitesse` | La vitesse de la voix qui lit les textes : 1 = normal, 0.9 = un peu plus lent (par défaut), 0.8 = lent. Entre 0.5 et 1.5, avec un point. |
 | `voix.vitesseLente` | La vitesse quand un indice redit un mot lentement (0.65 par défaut). |
+| `lire.niveauDepart` | Le niveau où commence le module « Lire » (1, 2 ou 3). Monter ce réglage fait passer Mehdi à ce niveau ; il ne redescend jamais. |
+| `lire.reussitesPourNiveau2` | Le nombre d'exercices réussis au niveau 1 pour passer au niveau 2 (8 par défaut). |
+| `lire.reussitesPourNiveau3` | Pareil, du niveau 2 au niveau 3. |
 | `voyages` | La liste des voyages, dans l'ordre. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. |
+
+Une réussite, c'est un exercice trouvé du premier coup ou après l'indice. Un exercice rendu plus facile (après une réponse montrée) ne compte pas.
 
 Un voyage a un `id` unique, un `nom` et des `etapes`. Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).
 
