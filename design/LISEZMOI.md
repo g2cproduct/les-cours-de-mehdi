@@ -11,6 +11,9 @@ Elles servent pour la **forme** des écrans. Le contenu des exercices vient de [
 | `lire-ecrire-source.html` | Le balisage lisible des écrans (styles, textes, états). Ne s'ouvre pas seul : sert de référence pour coder. |
 | `accueil-carte.pdf` | Maquette de l'accueil en carte de voyage (LCM-16), validée le 13/12/2026 : accueil, arrivée à une étape, décors. |
 | `accueil-carte-accueil.png`, `accueil-carte-arrivee.png`, `accueil-carte-decors.png` | Les trois planches de ce PDF, en image. |
+| `sections-maths.pdf` | Maquette de l'accueil à trois sections (LCM-19 : accueil, carte d'une section, Mes voyages) et du module Maths (LCM-20 : niveaux 1 à 3, dessins), reçue le 14/12/2026. |
+| `sections-maths-accueil.png` | La planche de l'accueil à trois sections, en image. |
+| `sections-maths-niveau1.png`, `-niveau2.png`, `-niveau3.png`, `-dessins.png` | Les planches du module Maths, en image (pour LCM-20). |
 
 ## Contenu de la maquette
 
@@ -81,3 +84,17 @@ Maquette : `accueil-carte.pdf`. Écran de référence : iPhone X installé (375 
 | Pastille des kilomètres | « 312 km » | Le total des kilomètres de Mehdi | Le même nombre que pendant les exercices ; il ne baisse jamais. |
 | Voyages sans décors | — | Simple carte, avec un décor « route dans la campagne » | Décision de cadrage : les décors de Tanger → Saïdia viendront avec LCM-13. |
 | Menu « On fait quoi ? » | — | Supprimé : « Rouler » lance une séance de « Lire » | Une seule action principale. « Écrire un message » reviendra avec LCM-10. |
+
+## Écarts dans le code de l'accueil à trois sections (LCM-19)
+
+Maquette : `sections-maths.pdf`, maquette 1. Écran de référence : iPhone X installé (375 × 754), sans défilement.
+
+| Point | Maquette | Dans le code | Pourquoi |
+|---|---|---|---|
+| « C'est parti » | Pas dit | Ouvre la carte de la section conseillée ; « Rouler » lance la séance. Les petites tuiles ouvrent aussi leur carte. | Même chemin pour toutes les sections, et la carte montre où il en est avant de rouler. À valider. |
+| Place du bouton principal de l'accueil | Dans la grande tuile, au milieu de l'écran | Pareil | Maquette suivie. La charte (§ 4) le dit : sur l'accueil, l'action principale est dans la tuile conseillée. |
+| Tuile Maths | Prête, avec « 40 km » et « Berkane » | « Bientôt », comme Écrire, jusqu'à LCM-20 | Le module Maths n'existe pas encore. Les sections prêtes passent avant les « Bientôt ». |
+| Tuile « Bientôt » | Bord sable, texte gris | Pareil, et elle ne se touche pas | Il n'y a rien derrière. |
+| Hauteur du décor sur la carte | Plus bas qu'avant | 113 px sur un iPhone X (143 px avant) | L'en-tête (« ← Accueil », 64 px) prend de la place : sinon les noms d'étape se chevauchent sur la carte. |
+| Voyage terminé dans Mes voyages | — (pas sur la maquette) | Bord sable, coche verte, « Terminé » | Même style que les voyages à venir. |
+| Pastille de la section | « Lire · 312 km » | Pareil, en 18 px | Place pour les grands nombres sur un iPhone X. |

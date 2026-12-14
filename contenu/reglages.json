@@ -21,6 +21,10 @@
   "reussitesPourNiveau3": 8
  },
 
+ "accueil": {
+  "conseil": "auto"
+ },
+
  "voix": {
   "vitesse": 0.9,
   "vitesseLente": 0.65
@@ -39,7 +43,7 @@
  },
 
  "voyages": [
-  {"id": "saidia-marrakech", "nom": "De Saïdia à Marrakech", "etapes": [
+  {"id": "saidia-marrakech", "nom": "De Saïdia à Marrakech", "pays": "Maroc", "etapes": [
    {"nom": "Saïdia", "km": 0, "decor": "plage"},
    {"nom": "Berkane", "km": 25, "detail": "RS Berkane", "decor": "orangers", "phrase": "La RS Berkane joue ici."},
    {"nom": "Oujda", "km": 85, "detail": "Mouloudia d'Oujda", "decor": "stade", "phrase": "Le Mouloudia d'Oujda joue ici."},
@@ -50,7 +54,7 @@
    {"nom": "Casablanca", "km": 715, "detail": "Wydad et Raja", "decor": "mosquee", "phrase": "Le Wydad et le Raja jouent ici."},
    {"nom": "Marrakech", "km": 955, "detail": "circuit Moulay El Hassan", "decor": "palmiers", "phrase": "Le circuit Moulay El Hassan est ici."}
   ]},
-  {"id": "nord-mediterranee", "nom": "De Tanger à Saïdia", "etapes": [
+  {"id": "nord-mediterranee", "nom": "De Tanger à Saïdia", "pays": "Maroc", "etapes": [
    {"nom": "Tanger", "km": 0, "detail": "Ittihad de Tanger"},
    {"nom": "Tétouan", "km": 60, "detail": "Moghreb de Tétouan"},
    {"nom": "Chefchaouen", "km": 125},
@@ -58,13 +62,14 @@
    {"nom": "Nador", "km": 500},
    {"nom": "Saïdia", "km": 560}
   ]},
-  {"id": "france-circuits", "nom": "La France des circuits", "etapes": [
+  {"id": "france-circuits", "nom": "La France des circuits", "pays": "France", "etapes": [
    {"nom": "Paris", "km": 0, "detail": "Parc des Princes"},
    {"nom": "Le Mans", "km": 210, "detail": "circuit des 24 Heures"},
    {"nom": "Magny-Cours", "km": 540, "detail": "circuit"},
    {"nom": "Lyon", "km": 770},
    {"nom": "Marseille", "km": 1085, "detail": "Vélodrome"},
    {"nom": "Monaco", "km": 1295, "detail": "Grand Prix"}
-  ]}
+  ]},
+  {"id": "espagne-foot", "nom": "L'Espagne du foot", "pays": "Espagne", "etapes": []}
  ]
 }

@@ -60,6 +60,8 @@ async function seanceComplete(page, total = 6) {
   if (await page.locator(".decor.grand").isVisible()) await cliquer(page, "Continuer");
   return page.locator(".gros-km").isVisible();
 }
+// Accueil à trois sections (LCM-19) : « C'est parti » ouvre la carte de la section conseillée.
+const ouvrirSection = async (page) => { await page.waitForSelector(".conseil"); await cliquer(page, "C'est parti"); await page.waitForSelector(".carte-route"); };
 const pastilles = (page) => page.locator(".pastille").evaluateAll((l) => l.map((e) => e.className.replace("pastille ", "")).join(","));
 
 // Voix de l'iPhone simulée : on note ce qui est dit, avec quelle voix et à quelle vitesse.
@@ -95,15 +97,26 @@ function voixSimulee() {
 {
   const { ctx, page } = await nouvellePage();
   await page.goto(URL_APPLI);
-  await page.waitForSelector(".carte-route");
+  await page.waitForSelector(".conseil");
   await page.evaluate(() => document.fonts.ready);
-  // Accueil en carte de voyage (LCM-16)
-  verifier((await titre(page)) === "Saïdia", "accueil au premier lancement : « Tu es à Saïdia »");
+  // Accueil à trois sections (LCM-19)
+  verifier((await titre(page)) === "Lire, Écrire ou Maths ?", "accueil : « Lire, Écrire ou Maths ? »");
+  const conseil = (await page.locator(".conseil").innerText()).replace(/[\u00A0\u202F]/g, " ");
+  verifier(conseil.includes("Aujourd'hui") && conseil.includes("Lire") && conseil.includes("Tu es à Saïdia") && conseil.includes("0 km"), `section conseillée : Lire, avec son étape et ses km : « ${conseil.replace(/\s+/g, " ")} »`);
+  const petites = await page.locator(".tuile-petite").evaluateAll((l) => l.map((e) => `${e.tagName}:${e.innerText.replace(/\s+/g, " ").trim()}`));
+  verifier(petites.join() === "DIV:Écrire Bientôt,DIV:Maths Bientôt", `Écrire et Maths : « Bientôt », pas de bouton : ${petites.join(" / ")}`);
+  verifier(await page.locator(".ecran svg path[d^='M11 21']").count() === 0, "« Bientôt » : pas de cadenas");
+  verifier(await page.getByRole("button").count() === 3 && await page.locator(".principal").count() === 1, "accueil : une seule action principale (C'est parti), Écouter et Faire une pause");
+  await capture(page, "0-accueil-sections");
+  await cliquer(page, "C'est parti");
+  // Carte de la section (LCM-16)
+  verifier((await titre(page)) === "Saïdia", "« C'est parti » ouvre la carte de Lire : « Tu es à Saïdia »");
+  verifier((await page.locator(".entete-carte").innerText()).replace(/[\u00A0\u202F]/g, " ").trim().endsWith("Lire · 0 km"), "carte : la pastille dit la section et ses km");
   const reste = (await page.locator(".reste").innerText()).replace(/[\u00A0\u202F]/g, " ");
   verifier(reste === "Encore 25 km jusqu'à Berkane.", `accueil : « ${reste} »`);
   verifier(await pastilles(page) === "actuelle,a-venir,a-venir,a-venir,a-venir,a-venir,a-venir,a-venir,a-venir arrivee", "carte : 9 étapes, la voiture au départ, le drapeau à l'arrivée");
   verifier(await page.locator(".carte-route .pastille svg").count() === 2 && (await page.locator(".pastille.a-venir").first().innerText()) === "2", "carte : étapes à venir numérotées, pas de cadenas");
-  verifier(await page.getByRole("button").count() === 3, "accueil : un seul gros bouton (Rouler), Mes voyages et Écouter");
+  verifier(await page.getByRole("button").count() === 4 && await page.locator(".principal").count() === 1, "carte : un seul gros bouton (Rouler), Accueil, Mes voyages et Écouter");
   await capture(page, "1-accueil");
   await cliquer(page, "Rouler");
   verifier((await page.locator(".tag").innerText()).includes("Lire · niveau 1"), "« Rouler » lance une séance, au niveau 1 de « Lire »");
@@ -124,19 +137,25 @@ function voixSimulee() {
   await capture(page, "4-fin");
   await cliquer(page, "Pause");
   await cliquer(page, "Retour à l'accueil");
-  verifier((await page.locator(".km-pastille").innerText()).includes("80"), "accueil : 80 km enregistrés");
-  verifier((await titre(page)) === "Berkane" && (await pastilles(page)).startsWith("passee,actuelle,a-venir"), "accueil : la voiture est à Berkane, Saïdia est passée");
-  await page.reload(); await page.waitForSelector(".carte-route");
-  verifier((await page.locator(".km-pastille").innerText()).includes("80"), "progression gardée après rechargement");
+  verifier((await page.locator(".conseil .km-pastille").innerText()).includes("80") && (await page.locator(".ou-tu-es").innerText()).includes("Berkane"), "accueil : Lire a 80 km, tu es à Berkane");
+  await cliquer(page, "C'est parti");
+  verifier((await titre(page)) === "Berkane" && (await pastilles(page)).startsWith("passee,actuelle,a-venir"), "carte : la voiture est à Berkane, Saïdia est passée");
+  await cliquer(page, "Accueil");
+  verifier(await page.locator(".conseil").isVisible(), "carte : « Accueil » ramène aux trois sections");
+  await page.reload(); await page.waitForSelector(".conseil");
+  verifier((await page.locator(".conseil .km-pastille").innerText()).includes("80"), "progression gardée après rechargement");
+  const enregistre = await page.evaluate(() => JSON.parse(localStorage.getItem("lcm.progression")));
+  verifier(enregistre.version === 2 && enregistre.km.lire === 80 && enregistre.km.maths === 0 && enregistre.km.ecrire === 0, `km par section : ${JSON.stringify(enregistre.km)}`);
   verifier(await page.locator(".decor.grand").count() === 0, "l'arrivée à Berkane ne se montre qu'une fois");
   await capture(page, "5-accueil-apres");
 
   // Hors ligne
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload(); await page.waitForSelector(".carte-route"); // la page est maintenant contrôlée par le service worker
+  await page.reload(); await page.waitForSelector(".conseil"); // la page est maintenant contrôlée par le service worker
   await ctx.setOffline(true);
-  await page.reload(); await page.waitForSelector(".carte-route", { timeout: 8000 }).catch(() => {});
-  verifier(await page.locator(".carte-route").isVisible(), "s'ouvre hors ligne");
+  await page.reload(); await page.waitForSelector(".conseil", { timeout: 8000 }).catch(() => {});
+  verifier(await page.locator(".conseil").isVisible(), "s'ouvre hors ligne");
+  await ouvrirSection(page);
   await cliquer(page, "Rouler");
   verifier((await page.locator(".exo .choix-btn").count()) >= 3, "une séance marche hors ligne");
   verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
@@ -146,13 +165,21 @@ function voixSimulee() {
 // 2. Un changement dans reglages.json change le comportement
 {
   const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, seance: { exercices: 3 }, kilometres: { parExercice: 5, parSeance: 0 } }) });
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI); await ouvrirSection(page);
   await cliquer(page, "Rouler");
   await repondre(page); await repondre(page);
   verifier(await page.locator(".exo").isVisible(), "réglage : 2 exercices faits, la séance continue");
   await repondre(page);
   verifier(await page.locator(".gros-km").isVisible(), "réglage : 3 exercices par séance");
   verifier((await page.locator(".gros-km").innerText()).replace(/\s/g, "") === "+15km", "réglage : 5 km par exercice, 0 par séance");
+  await ctx.close();
+}
+
+{
+  // accueil.conseil : une section pas encore prête ne peut pas être conseillée (on reste sur Lire, sans planter).
+  const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, accueil: { conseil: "maths" } }) });
+  await page.goto(URL_APPLI); await page.waitForSelector(".conseil");
+  verifier((await page.locator(".tuile-nom").innerText()).trim() === "Lire" && page.erreurs.length === 0, "réglage : conseil sur une section pas prête, Lire reste conseillée");
   await ctx.close();
 }
 
@@ -163,15 +190,16 @@ function voixSimulee() {
   verifier((await titre(page)) === "Il est tard.", "message doux du soir à l'ouverture (après 22 h)");
   await capture(page, "6-doux-soir");
   await cliquer(page, "Encore un peu");
-  verifier(await page.locator(".carte-route").isVisible(), "on peut continuer : jamais bloquant");
+  verifier(await page.locator(".conseil").isVisible(), "on peut continuer : jamais bloquant");
   await page.reload(); await page.waitForSelector("h1");
   verifier((await titre(page)) !== "Il est tard.", "le message du soir ne s'affiche qu'une fois");
   await ctx.close();
 }
 {
   const { ctx, page } = await nouvellePage({ reglages: (r) => ({ ...r, messagesDoux: { minutesParJour: 20, heureDuSoir: 23 } }) });
-  await page.goto(URL_APPLI + "?heure=22&minutes=25"); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI + "?heure=22&minutes=25"); await page.waitForSelector("h1");
   verifier((await titre(page)) !== "Il est tard.", "réglage : heure du soir passée à 23 h, rien à 22 h");
+  await ouvrirSection(page);
   await cliquer(page, "Rouler");
   verifier((await titre(page)).includes("bien roulé"), "message doux après 20 minutes dans la journée");
   await capture(page, "7-doux-duree");
@@ -183,7 +211,9 @@ function voixSimulee() {
 // 4. Fin d'un voyage et voyage suivant
 {
   const { ctx, page } = await nouvellePage({ progression: { version: 1, km: 900, seances: 11, motsVus: [], jours: {}, doux: {} } });
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI); await ouvrirSection(page);
+  const migre = await page.evaluate(() => JSON.parse(localStorage.getItem("lcm.progression")));
+  verifier(migre.version === 2 && migre.km.lire === 900 && migre.km.ecrire === 0 && migre.km.maths === 0, `ancienne progression : les 900 km vont à Lire, sans rien perdre ${JSON.stringify(migre.km)}`);
   await cliquer(page, "Rouler");
   for (let i = 0; i < 6; i++) await repondre(page);
   verifier((await titre(page)) === "Marrakech" && (await page.locator(".arrive").innerText()).includes("palmiers"), "arrivée à Marrakech, décor palmiers et circuit");
@@ -193,12 +223,21 @@ function voixSimulee() {
   verifier(msg.includes("Marrakech") && msg.includes("Voyage terminé"), `fin du voyage 1 : « ${msg} »`);
   await capture(page, "8-voyage-fini");
   await cliquer(page, "Pause"); await cliquer(page, "Retour à l'accueil");
-  verifier((await page.locator(".entete-carte").innerText()).includes("Tanger") && (await titre(page)) === "Tanger", "l'accueil passe au voyage 2, sans décors : simple carte");
+  verifier((await page.locator(".ou-tu-es").innerText()).includes("Tanger"), "l'accueil passe au voyage 2 : « Tu es à Tanger »");
+  await cliquer(page, "C'est parti");
+  verifier((await titre(page)) === "Tanger" && (await pastilles(page)).startsWith("actuelle,a-venir"), "la carte passe au voyage 2, sans décors : simple carte");
   await capture(page, "8-accueil-voyage-2");
   await cliquer(page, "Mes voyages");
-  const statuts = await page.locator(".voyage").evaluateAll((l) => l.map((e) => e.className));
-  verifier(statuts.join() === "voyage termine,voyage en-cours,voyage verrouille", `voyages : ${statuts.join(" / ")}`);
+  const statuts = await page.locator(".voyage").evaluateAll((l) => l.map((e) => `${e.className.replace("voyage ", "")}:${e.querySelector(".etat, .v-texte > span")?.innerText.replace(/[\u00A0\u202F]/g, " ")}`));
+  verifier(statuts.join() === "termine:Terminé,en-cours:Tu es à Tanger,a-venir:Encore 535 km,a-venir:Bientôt", `Mes voyages : ${statuts.join(" / ")}`);
+  const pays = await page.locator(".pays").allInnerTexts();
+  verifier(pays.join() === "Maroc,France,Espagne", `Mes voyages : regroupés par pays (${pays.join(", ")})`);
+  verifier(await page.locator(".voyages svg path[d^='M11 21'], .cadenas").count() === 0, "Mes voyages : pas de cadenas");
   await capture(page, "9-voyages");
+  await page.locator(".voyage.en-cours").click();
+  verifier(await page.locator(".carte-route").isVisible() && (await titre(page)) === "Tanger", "Mes voyages : toucher le voyage en cours ramène à sa carte");
+  await cliquer(page, "Mes voyages"); await cliquer(page, "Carte");
+  verifier(await page.locator(".carte-route").isVisible(), "Mes voyages : « Carte » ramène à la carte");
   await ctx.close();
 }
 
@@ -211,8 +250,15 @@ function voixSimulee() {
   const ecouterTitre = () => page.locator(".lu:has(h1) .ecouter").click();
   const titreAvecEcouter = async (nom) => verifier(await page.locator(".lu:has(h1) .ecouter").count() === 1, `${nom} : la consigne a son bouton Écouter, à droite`);
 
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI); await page.waitForSelector(".conseil");
   await titreAvecEcouter("accueil");
+  verifier(await page.locator(".ecouter").count() === 1, "accueil : un seul bouton Écouter");
+  await ecouterTitre(); await page.waitForTimeout(1200);
+  const dAccueil = (await dits())[0];
+  verifier(dAccueil?.texte === "Salut. On reprend la route ? Lire, Écrire ou Maths ? Aujourd'hui, je te conseille Lire.", `accueil : les trois sections et le conseil du jour sont lus : « ${dAccueil?.texte} »`);
+  await page.evaluate(() => { window.__dits = []; window.__surlignes = []; });
+  await ouvrirSection(page);
+  verifier(await page.locator(".ecouter").count() === 1, "carte : un seul bouton Écouter, dans le décor");
   await ecouterTitre();
   await page.waitForTimeout(150);
   verifier(await page.locator(".lu-maintenant").count() === 1, "pendant la lecture, un mot est surligné");
@@ -222,7 +268,7 @@ function voixSimulee() {
   const d0 = (await dits())[0];
   verifier(d0?.voix === "Audrey (Premium)", `meilleure voix française choisie : ${d0?.voix}`);
   verifier(d0?.vitesse === 0.9, `vitesse de reglages.json : ${d0?.vitesse}`);
-  verifier(/^Tu es à Saïdia\. Encore 25 kilomètres jusqu'à Berkane\.$/.test(d0?.texte), `accueil : le décor et les kilomètres qui restent sont lus : « ${d0?.texte} »`);
+  verifier(/^Tu es à Saïdia\. Encore 25 kilomètres jusqu'à Berkane\.$/.test(d0?.texte), `carte : le décor et les kilomètres qui restent sont lus : « ${d0?.texte} »`);
   const surlignes = (await page.evaluate(() => window.__surlignes)).filter(Boolean);
   verifier(surlignes.join(" ").replace(/\s+/g, " ") === "Tu es à Saïdia", `les mots sont surlignés dans l'ordre : ${surlignes.join(" / ")}`);
   verifier(await page.locator(".lu-maintenant, .ecouter.parle").count() === 0, "à la fin de la lecture, plus rien n'est surligné");
@@ -246,10 +292,13 @@ function voixSimulee() {
   verifier(dFin.startsWith("plus 80 kilomètres"), `les nombres et unités sont dits en toutes lettres : « ${dFin} »`);
   await cliquer(page, "Pause");
   await titreAvecEcouter("pause");
-  await cliquer(page, "Retour à l'accueil"); await cliquer(page, "Mes voyages");
+  await cliquer(page, "Retour à l'accueil"); await ouvrirSection(page); await cliquer(page, "Mes voyages");
   await titreAvecEcouter("mes voyages");
-  await cliquer(page, "Retour");
-  verifier(await page.locator(".carte-route").isVisible(), "Mes voyages : « Retour » ramène à la carte");
+  await ecouterTitre(); await page.waitForTimeout(50);
+  const dVoyages = (await dits()).at(-1).texte;
+  verifier(dVoyages.startsWith("Mes voyages. Maroc. De Saïdia à Marrakech : tu es à Berkane. De Tanger à Saïdia : encore"), `Mes voyages : la liste est lue, pays par pays : « ${dVoyages} »`);
+  await cliquer(page, "Carte");
+  verifier(await page.locator(".carte-route").isVisible(), "Mes voyages : « Carte » ramène à la carte");
 
   await page.goto(URL_APPLI + "#voix"); await page.waitForSelector("h1");
   const texteVoix = await page.locator(".texte").innerText();
@@ -260,7 +309,7 @@ function voixSimulee() {
   verifier((await dits()).at(-1).voix === "Thomas", "la voix choisie se fait entendre tout de suite");
   await page.reload(); await page.waitForSelector(".voix-liste");
   verifier((await page.locator(".voix.choisie").innerText()).includes("Thomas"), "le choix de voix est gardé");
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route"); await ecouterTitre();
+  await page.goto(URL_APPLI); await page.waitForSelector(".conseil"); await ecouterTitre();
   verifier((await dits()).at(-1).voix === "Thomas", "la voix choisie sert dans toute l'appli");
   await page.goto(URL_APPLI + "#voix"); await page.waitForSelector(".voix-liste");
   await page.locator(".voix", { hasText: "Automatique" }).click();
@@ -286,7 +335,7 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
   const { ctx, page } = await nouvellePage({ progression: avecLire() });
   await ctx.addInitScript(voixSimulee);
   const dits = () => page.evaluate(() => window.__dits.map((d) => d.texte));
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI); await ouvrirSection(page);
   await cliquer(page, "Rouler");
   let e = await exercice(page);
   const mot = await page.evaluate(() => window.__lcm.exercice().mot);
@@ -341,7 +390,7 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
 {
   // Passage au niveau 2 selon les réussites (seuil réglable dans reglages.json)
   const { ctx, page } = await nouvellePage({ progression: avecLire(), reglages: (r) => ({ ...r, lire: { ...r.lire, reussitesPourNiveau2: 2 } }) });
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI); await ouvrirSection(page);
   await cliquer(page, "Rouler");
   await repondre(page, "reponse");
   await repondre(page, "bien"); // version facile : ne compte pas
@@ -354,7 +403,7 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
 }
 {
   const { ctx, page } = await nouvellePage({ progression: avecLire(), reglages: (r) => ({ ...r, lire: { ...r.lire, niveauDepart: 3 } }) });
-  await page.goto(URL_APPLI); await page.waitForSelector(".carte-route");
+  await page.goto(URL_APPLI); await ouvrirSection(page);
   await cliquer(page, "Rouler");
   verifier((await exercice(page)).niveau === 3, "réglage : niveau de départ");
   await ctx.close();
@@ -377,7 +426,7 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
     const vus = { phrase: [], sujet: [] }; vus[cle] = ids.filter((x) => x !== id);
     await page.goto(URL_APPLI + "?heure=12");
     await page.evaluate((p) => localStorage.setItem("lcm.progression", JSON.stringify(p)), avecLire({ niveau, vus }));
-    await page.reload(); await page.waitForSelector(".carte-route"); await page.evaluate(() => document.fonts.ready);
+    await page.reload(); await ouvrirSection(page); await page.evaluate(() => document.fonts.ready);
     await cliquer(page, "Rouler");
     for (;;) {
       const e = await exercice(page);
@@ -402,7 +451,7 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
   for (const id of mots) {
     await page.goto(URL_APPLI + "?heure=12");
     await page.evaluate((p) => localStorage.setItem("lcm.progression", JSON.stringify(p)), { ...avecLire(), motsVus: mots.filter((x) => x !== id) });
-    await page.reload(); await page.waitForSelector(".carte-route"); await page.evaluate(() => document.fonts.ready);
+    await page.reload(); await ouvrirSection(page); await page.evaluate(() => document.fonts.ready);
     await cliquer(page, "Rouler");
     if (!(await page.locator(".choix.deux-colonnes").count())) uneColonne++;
     await valider((await exercice(page)).bonne);
@@ -439,14 +488,21 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
   const pbs = [];
   let avant = 0;
   for (const v of voyagesR) {
+    if (!v.etapes.length) continue; // voyage annoncé, pas encore prêt (« Bientôt »)
     for (const [i, e] of v.etapes.entries()) {
       const km = avant + e.km;
       // L'accueil à cette étape, puis l'écran d'arrivée (qui vient de la passer).
+      // L'accueil à trois sections, puis la carte de Lire à cette étape ; et l'écran d'arrivée (qui vient de la passer).
       for (const [ecran, kmVus] of [["accueil", km], ["arrivée", km - 1]]) {
         if (ecran === "arrivée" && i === 0) continue;
         await page.goto(URL_APPLI + "?heure=12");
         await page.evaluate((p) => localStorage.setItem("lcm.progression", JSON.stringify(p)), { version: 1, km, kmVus, jours: {}, doux: {} });
         await page.reload(); await page.waitForSelector("h1"); await page.evaluate(() => document.fonts.ready);
+        if (ecran === "accueil") {
+          const pb = await probleme();
+          if (pb) pbs.push(`accueil à trois sections, ${e.nom} : ${pb}`);
+          await cliquer(page, "C'est parti");
+        }
         const t = (await titre(page)).replace(/^Mans$/, "Le Mans");
         if (t !== e.nom && !(i === v.etapes.length - 1 && ecran === "accueil")) pbs.push(`${ecran} ${e.nom} : titre « ${t} »`);
         const pb = await probleme();
@@ -455,7 +511,7 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
     }
     avant += v.etapes.at(-1).km;
   }
-  verifier(pbs.length === 0, `iPhone X : accueil et arrivée tiennent à chaque étape des ${voyagesR.length} voyages ${pbs.join(" | ")}`);
+  verifier(pbs.length === 0, `iPhone X : accueil, carte et arrivée tiennent à chaque étape des ${voyagesR.filter((v) => v.etapes.length).length} voyages ${pbs.join(" | ")}`);
   verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
   await ctx.close();
 }

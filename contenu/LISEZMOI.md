@@ -101,17 +101,24 @@ Les faits d'actualité vieillissent (joueurs, clubs, transferts, classements). P
 | `kilometres.parSeance` | Les kilomètres en plus à la fin d'une séance. |
 | `messagesDoux.minutesParJour` | Après combien de minutes dans la journée on propose une pause. |
 | `messagesDoux.heureDuSoir` | À partir de quelle heure on dit doucement qu'il est tard (22 = 22 h). |
+| `accueil.conseil` | La section mise en avant sur l'accueil (« Aujourd'hui »). `"auto"` (par défaut) : parmi les sections prêtes, celle qu'il a faite le moins récemment. Ou bien `"lire"`, `"ecrire"`, `"maths"` pour la fixer ; une section pas encore prête n'est jamais conseillée. |
 | `voix.vitesse` | La vitesse de la voix qui lit les textes : 1 = normal, 0.9 = un peu plus lent (par défaut), 0.8 = lent. Entre 0.5 et 1.5, avec un point. |
 | `voix.vitesseLente` | La vitesse quand un indice redit un mot lentement (0.65 par défaut). |
 | `lire.niveauDepart` | Le niveau où commence le module « Lire » (1, 2 ou 3). Monter ce réglage fait passer Mehdi à ce niveau ; il ne redescend jamais. |
 | `lire.reussitesPourNiveau2` | Le nombre d'exercices réussis au niveau 1 pour passer au niveau 2 (8 par défaut). |
 | `lire.reussitesPourNiveau3` | Pareil, du niveau 2 au niveau 3. |
 | `decors` | Les décors d'étape et leur nom affiché à l'arrivée (« Nouveau décor : la médina »). Le dessin de chaque décor est dans `js/decors.js` : on ne peut pas en inventer un nouveau ici. |
-| `voyages` | La liste des voyages, dans l'ordre. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. |
+| `voyages` | La liste des voyages, dans l'ordre, regroupés par pays. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. Les trois sections (Lire, Écrire, Maths) roulent sur ces mêmes voyages, chacune avec ses kilomètres. |
 
 Une réussite, c'est un exercice trouvé du premier coup ou après l'indice. Un exercice rendu plus facile (après une réponse montrée) ne compte pas.
 
-Un voyage a un `id` unique, un `nom` et des `etapes`. Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).
+Un voyage a un `id` unique, un `nom`, un `pays` et des `etapes`.
+
+Le `pays` (`"Maroc"`, `"France"`, `"Espagne"`…) s'affiche comme titre dans « Mes voyages ». Les voyages d'un même pays doivent se suivre dans la liste : le Maroc d'abord, puis la France, puis l'Espagne.
+
+Pour annoncer un voyage pas encore prêt, mettez `"etapes": []` : il s'affiche « Bientôt » dans « Mes voyages », et on ne peut pas encore y rouler. Exemple : `{"id": "espagne-foot", "nom": "L'Espagne du foot", "pays": "Espagne", "etapes": []}`.
+
+Chaque étape a un `nom`, un nombre de `km` depuis le départ (la première à `0`, puis toujours plus), et un `detail` facultatif (un club, un circuit).
 
 Pour l'accueil en carte de voyage, une étape peut aussi avoir :
 - `decor` : le décor qui commence à cette étape (`plage`, `orangers`, `stade`, `montagnes`, `medina`, `porte`, `ocean`, `mosquee`, `palmiers`). Une étape sans décor garde celui de l'étape d'avant. Un voyage sans aucun décor s'affiche avec une simple route dans la campagne.
@@ -121,7 +128,7 @@ Exemple : `{"nom": "Fès", "km": 425, "detail": "Maghreb de Fès", "decor": "med
 
 L'écran d'arrivée s'affiche une seule fois par étape, à la fin de la séance où elle est passée (ou au retour à l'accueil, s'il a fait une pause entre-temps).
 
-Les kilomètres de Mehdi sont un total : ajouter un voyage, changer une étape ou les réglages de kilomètres ne lui fait jamais rien perdre.
+Les kilomètres de Mehdi sont un total, un par section : ajouter un voyage, changer une étape ou les réglages de kilomètres ne lui fait jamais rien perdre.
 
 Les changements arrivent sur son téléphone la prochaine fois qu'il ouvre l'appli avec du réseau.
 

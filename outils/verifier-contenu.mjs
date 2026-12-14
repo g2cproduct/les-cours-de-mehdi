@@ -101,14 +101,23 @@ for (const cle of ["vitesse", "vitesseLente"]) {
   const v = r.voix?.[cle];
   if (!(typeof v === "number" && v >= 0.5 && v <= 1.5)) signaler("reglages.json", `voix.${cle} doit être un nombre entre 0.5 et 1.5, avec un point (actuellement : ${v})`);
 }
-if (!Array.isArray(r.voyages) || !r.voyages.length) signaler("reglages.json", "il faut au moins un voyage");
-const idsVoyages = new Set();
+// Accueil à trois sections (LCM-19) : la section conseillée.
+const CONSEILS = ["auto", "lire", "ecrire", "maths"];
+if (!CONSEILS.includes(r.accueil?.conseil)) signaler("reglages.json", `accueil.conseil doit valoir ${CONSEILS.map((c) => `"${c}"`).join(", ")} (actuellement : ${r.accueil?.conseil})`);
+if (!(r.voyages ?? []).some((v) => v.etapes?.length >= 2)) signaler("reglages.json", "il faut au moins un voyage avec des étapes");
+const idsVoyages = new Set(), paysVus = [];
 (r.voyages ?? []).forEach((v, i) => {
   const ou = `reglages.json voyage n°${i + 1} (${v.nom ?? "?"})`;
   if (!v.id || idsVoyages.has(v.id)) signaler(ou, "id manquant ou en double");
   idsVoyages.add(v.id);
   if (!v.nom) signaler(ou, "nom manquant");
-  if (!Array.isArray(v.etapes) || v.etapes.length < 2) return signaler(ou, "il faut au moins 2 étapes");
+  // Les voyages se regroupent par pays (LCM-19) : tous ceux d'un pays se suivent dans la liste.
+  if (typeof v.pays !== "string" || !v.pays) signaler(ou, "pays manquant (\"pays\": \"Maroc\")");
+  else if (paysVus.includes(v.pays) && paysVus.at(-1) !== v.pays) signaler(ou, `les voyages du pays « ${v.pays} » doivent se suivre dans la liste`);
+  else if (paysVus.at(-1) !== v.pays) paysVus.push(v.pays);
+  // Un voyage annoncé, pas encore prêt : "etapes": [] (affiché « Bientôt » dans Mes voyages).
+  if (Array.isArray(v.etapes) && v.etapes.length === 0) return;
+  if (!Array.isArray(v.etapes) || v.etapes.length < 2) return signaler(ou, "il faut au moins 2 étapes (ou aucune, pour un voyage « Bientôt »)");
   if (v.etapes[0].km !== 0) signaler(ou, "la première étape doit être à 0 km");
   v.etapes.forEach((e, j) => {
     if (!e.nom) signaler(ou, `étape n°${j + 1} sans nom`);
@@ -123,7 +132,7 @@ Object.entries(r.decors ?? {}).forEach(([cle, nom]) => {
   if (!DECORS[cle]) signaler("reglages.json decors", `« ${cle} » n'a pas de dessin dans js/decors.js`);
   if (typeof nom !== "string" || !nom) signaler("reglages.json decors", `« ${cle} » : le nom affiché manque`);
 });
-console.log(`${(r.voyages ?? []).length} voyages, ${r.seance?.exercices} exercices par séance, ${Object.keys(r.decors ?? {}).length} décors d'étape`);
+console.log(`${(r.voyages ?? []).length} voyages (${paysVus.join(", ")}), ${r.seance?.exercices} exercices par séance, ${Object.keys(r.decors ?? {}).length} décors d'étape`);
 
 const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] ?? 0) + 1), a), {})).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);

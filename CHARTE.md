@@ -72,6 +72,7 @@ Règles :
 ## 4. Mise en page et icônes
 
 - **Une action par écran.** Le bouton principal est toujours en bas, à portée du pouce.
+- **L'accueil propose trois sections** : Lire, Écrire, Maths (LCM-19, validé le 14/12/2026). Trois choix peuvent bloquer un lecteur débutant : l'accueil reste très simple. Une seule section est mise en avant, la section conseillée : grande tuile, panneau jaune « Aujourd'hui », et le seul bouton principal (« C'est parti »). Les deux autres sont en petit, sous « Ou bien ». Une section pas encore prête affiche « Bientôt » (bord sable, texte gris, sans cadenas). Un seul bouton Écouter sur l'accueil : « Lire, Écrire ou Maths ? Aujourd'hui, je te conseille Lire. »
 - Le bouton **🔊 Écouter** est un carré de 64 px, toujours **à droite du texte qu'il lit** (consigne, phrase, message, indice).
 - Espacements : multiples de 8 px. Marges latérales 24 px. Coins arrondis : 16 px (boutons secondaires), 22 px (bouton principal).
 - Icônes : un petit jeu d'icônes au trait épais, toutes du même style, en SVG dans l'appli. Les emoji servent seulement à illustrer les mots du vocabulaire (🚗 ⚽ 🔧), jamais comme décoration.
@@ -99,11 +100,13 @@ On parle à un adulte, comme un pote mécano bienveillant.
 
 On montre ce qu'il a fait, jamais ce qu'il a raté.
 
+- **Chaque section a ses kilomètres** (Lire, Écrire, Maths), sur les mêmes voyages. On ne montre pas de total général : deux nombres se mélangeraient. Les kilomètres gagnés avant les sections sont allés à Lire.
 - Chaque exercice terminé rapporte **10 km**, qu'il ait trouvé seul ou avec la réponse donnée.
 - Une séance terminée rapporte **+20 km** en plus.
 - Les kilomètres **ne baissent jamais**. Aucun objectif quotidien, aucune série de jours à tenir.
 - La route passe par des **étapes** au Maroc, liées aux voitures et au foot. Arriver à une étape affiche un message calme (« Tu arrives à Oujda. 85 km parcourus. »).
-- Plusieurs voyages se suivent : le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. La liste fait foi dans [`contenu/reglages.json`](contenu/reglages.json) (voyage 1 : Saïdia → Marrakech, voyage 2 : Tanger → Saïdia, voyage 3 : la France des circuits).
+- Plusieurs voyages se suivent : le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. Ils se regroupent **pays par pays** : le Maroc, puis la France, puis l'Espagne, puis d'autres pays d'Europe et d'Afrique. Mehdi apprend un peu de géographie au passage. La liste fait foi dans [`contenu/reglages.json`](contenu/reglages.json) (Maroc : Saïdia → Marrakech, puis Tanger → Saïdia ; France : la France des circuits ; Espagne : bientôt).
+- « Mes voyages » ne montre pas de cadenas : il dit ce qui reste à rouler (« Encore 643 km ») ou « Bientôt ».
 - Itinéraire du premier voyage :
 
 | Étape | Kilomètres |

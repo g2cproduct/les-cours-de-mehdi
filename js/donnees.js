@@ -16,6 +16,7 @@ const DEFAUT = { seance: { exercices: 6 }, kilometres: { parExercice: 10, parSea
 function completerReglages(r) {
   const nombreEntre = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? v : d);
   const entier = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? Math.round(v) : d);
+  const tous = tousVoyages(r);
   return {
     seance: { exercices: entier(r?.seance?.exercices, DEFAUT.seance.exercices, 1, 30) },
     kilometres: {
@@ -37,6 +38,14 @@ function completerReglages(r) {
     },
     // Noms des décors d'étape (« la médina ») : seulement des textes.
     decors: Object.fromEntries(Object.entries(r?.decors ?? {}).filter(([, v]) => typeof v === "string")),
-    voyages: (Array.isArray(r?.voyages) ? r.voyages : []).filter((v) => Array.isArray(v.etapes) && v.etapes.length >= 2),
+    // Section conseillée sur l'accueil (LCM-19) : "auto" (la moins travaillée récemment) ou "lire", "ecrire", "maths".
+    accueil: { conseil: typeof r?.accueil?.conseil === "string" ? r.accueil.conseil : "auto" },
+    // voyages : ceux qu'on peut rouler (au moins 2 étapes). tousVoyages : aussi ceux annoncés sans étapes (« Bientôt »),
+    // dans l'ordre de reglages.json, avec leur pays (pour « Mes voyages »).
+    voyages: tous.filter((v) => !v.bientot),
+    tousVoyages: tous,
   };
 }
+const tousVoyages = (r) => (Array.isArray(r?.voyages) ? r.voyages : [])
+  .filter((v) => v && typeof v.nom === "string" && Array.isArray(v.etapes) && (v.etapes.length >= 2 || v.etapes.length === 0))
+  .map((v) => ({ ...v, pays: typeof v.pays === "string" ? v.pays : "", bientot: v.etapes.length === 0 }));

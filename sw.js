@@ -3,11 +3,11 @@
 //   Ainsi, une modification des réglages arrive dès que le téléphone a du réseau.
 // - Le reste (pages, styles, code, police, icônes) : on sert la version gardée tout de suite,
 //   et on la met à jour en arrière-plan pour la prochaine ouverture.
-const CACHE = "en-route-v4";
+const CACHE = "en-route-v5";
 const FICHIERS = [
   "./", "index.html", "manifest.webmanifest",
   "css/tokens.css", "css/app.css",
-  "js/app.js", "js/donnees.js", "js/progression.js", "js/doux.js", "js/voix.js", "js/lu.js", "js/texte.js", "js/icones.js", "js/lire.js", "js/carte.js", "js/decors.js",
+  "js/app.js", "js/donnees.js", "js/progression.js", "js/doux.js", "js/voix.js", "js/lu.js", "js/texte.js", "js/icones.js", "js/lire.js", "js/carte.js", "js/decors.js", "js/sections.js",
   "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2",
   "icones/icone-180.png", "icones/icone-192.png", "icones/icone-512.png",
   "contenu/reglages.json", "contenu/mots.json", "contenu/sujets.json", "contenu/phrases.json",
