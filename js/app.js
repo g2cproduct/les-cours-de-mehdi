@@ -1,6 +1,7 @@
 // Les cours de Mehdi : navigation et écrans.
 import { chargerDonnees } from "./donnees.js";
-import { chargerProgression, progression, sauver, gagnerKm, ajouterMinutes, aujourdhui, voyages, voyageActuel, evenementsRoute, arriveeAMontrer, arriveeVue } from "./progression.js";
+import { chargerProgression, progression, sauver, kmDe, gagnerKm, debutSeance, ajouterMinutes, aujourdhui, voyages, voyageActuel, longueur, evenementsRoute, arriveeAMontrer, arriveeVue } from "./progression.js";
+import { SECTIONS, section, sectionConseillee } from "./sections.js";
 import { messageDoux, marquerVu } from "./doux.js";
 import { parler, taire, lireBloc, reglerVoix, voixDisponible, voixFrancaises, voixChoisie, voixAutomatique, imposerVoix, noteVoix } from "./voix.js";
 import { lu } from "./lu.js";
@@ -17,7 +18,14 @@ const racine = document.getElementById("app");
 const H1 = 'tabindex="-1"';
 const titreLu = (texte, options) => lu([{ texte, tag: "h1", attrs: H1 }], options);
 const bouton = (action, texte, classe = "principal") => `<button class="${classe}" data-action="${action}">${esc(texte)}</button>`;
-const boutonFleche = (action, texte) => `<button class="principal fleche" data-action="${action}">${esc(texte)}${ICONES.reponse}</button>`;
+const boutonFleche = (action, texte, attrs = "") => `<button class="principal fleche" data-action="${action}"${attrs}>${esc(texte)}${ICONES.reponse}</button>`;
+// En haut des écrans d'une section : retour (bouton sable, à gauche) et pastille jaune « Lire · 312 km ».
+const retour = (action, texte) => `<button class="secondaire retour" data-action="${action}">${ICONES.retour}${esc(texte)}</button>`;
+const pastilleSection = (s) => `<span class="km-pastille section">${ICONES[s.id]}${esc(`${s.nom} · ${nombre(kmDe(s.id))} km`)}</span>`;
+// « Tu es à Taza » : le dernier lieu atteint dans le voyage en cours de la section.
+const ouEstIl = (id) => voyageActuel(D.reglages, kmDe(id));
+const minuscule = (t) => t[0].toLowerCase() + t.slice(1);
+const aEtNom = (nomVille) => { const [a, ...nom] = aVille(nomVille).split(" "); return [a, nom.join(" ")]; };
 
 // memeEcran : on redessine l'écran en cours (après « Valider »), sans fondu ni retour en haut.
 function afficher(html, { memeEcran = false } = {}) {
@@ -30,16 +38,40 @@ function afficher(html, { memeEcran = false } = {}) {
 
 // ---------- écrans ----------
 const ECRANS = {
-  // La carte du voyage en cours (LCM-16, design/accueil-carte.pdf). Une étape pas encore fêtée passe avant.
+  // Accueil à trois sections (LCM-19, design/sections-maths.pdf, maquette 1). Une seule action principale :
+  // la section conseillée, en grand, avec « C'est parti ». Les autres sont à un toucher, sous « Ou bien ».
+  // Une étape pas encore fêtée (dans une section) passe avant.
   accueil() {
-    if (montrerArrivee("accueil")) return;
-    const v = voyageActuel(D.reglages);
-    const ici = v.precedente, [a, ...nom] = aVille(ici.nom).split(" ");
+    if (SECTIONS.some((s) => s.pret && montrerArrivee(s.id, "accueil"))) return;
+    const c = sectionConseillee(D.reglages);
+    const v = ouEstIl(c.id), [a, nom] = aEtNom(v.precedente.nom);
+    const { nom: dec } = decorEtape(v.voyage, v.voyage.etapes.indexOf(v.precedente));
+    const autres = SECTIONS.filter((s) => s !== c).sort((x, y) => y.pret - x.pret);
+    const petite = (s) => s.pret
+      ? `<button class="tuile-petite" data-action="section" data-section="${s.id}"><span class="haut">${ICONES[s.id]}<span class="km-pastille">${nombre(kmDe(s.id))} km</span></span>
+          <b>${esc(s.nom)}</b><span class="etape">${esc(ouEstIl(s.id).precedente.nom)}</span></button>`
+      : `<div class="tuile-petite bientot"><span class="haut">${ICONES[s.id]}</span><b>${esc(s.nom)}</b><span class="etape">Bientôt</span></div>`;
+    afficher(`${lu([{ texte: "Salut. On reprend la route ?", classe: "salut" }, { texte: "Lire, Écrire ou Maths ?", tag: "h1", attrs: H1 }],
+        { suite: `Aujourd'hui, je te conseille ${c.nom}.` })}
+      <div class="conseil"><span class="panneau">Aujourd'hui</span>
+        <div class="decor tuile-decor">${decor(dec, "bandeau")}<div class="tuile-nom"><span class="rond">${ICONES[c.id]}</span>${esc(c.nom)}</div></div>
+        <div class="ou-tu-es"><span>Tu es ${esc(a)} <b>${esc(nom)}</b></span><span class="km-pastille">${nombre(kmDe(c.id))} km</span></div>
+        ${boutonFleche("section", "C'est parti", ` data-section="${c.id}"`)}</div>
+      <div class="ou-bien"><span class="petit">Ou bien</span><div class="tuiles-petites">${autres.map(petite).join("")}</div></div>
+      <div class="bas">${bouton("pause", "Faire une pause", "lien")}</div>`);
+  },
+
+  // La carte du voyage en cours d'une section (LCM-16, design/accueil-carte.pdf ; en-tête : design/sections-maths.pdf).
+  carte(id = sectionId) {
+    sectionId = id;
+    if (montrerArrivee(id, "carte")) return;
+    const s = section(id), v = ouEstIl(id);
+    const ici = v.precedente, [a, nom] = aEtNom(ici.nom);
     const reste = v.suivante ? `Encore ${nombre(v.suivante.km - v.kmDansVoyage)} km jusqu'${aVille(v.suivante.nom)}.` : "Voyage terminé.";
     const { nom: dec } = decorEtape(v.voyage, v.voyage.etapes.indexOf(ici));
     // Le bouton Écouter du décor lit aussi la ligne du dessous (« Encore 113 km jusqu'à Fès. »).
-    afficher(`<div class="entete-carte"><b>${esc(v.voyage.nom)}</b><span class="km-pastille">${nombre(progression().km)} km</span></div>
-      <div class="decor bandeau">${decor(dec, "bandeau")}${lu([{ texte: `Tu es ${a}`, tag: "span" }, { texte: nom.join(" "), tag: "h1", attrs: H1, colle: true }],
+    afficher(`<div class="entete-carte">${retour("accueil", "Accueil")}${pastilleSection(s)}</div>
+      <div class="decor bandeau">${decor(dec, "bandeau")}${lu([{ texte: `Tu es ${a}`, tag: "span" }, { texte: nom, tag: "h1", attrs: H1, colle: true }],
         { suite: reste, classe: "ou" })}</div>
       <p class="reste">${esc(reste)}</p>
       ${carteVoyage(v)}
@@ -62,9 +94,9 @@ const ECRANS = {
 
   // Module « Lire » (js/lire.js).
   exercice(options) {
-    const v = voyageActuel(D.reglages);
+    const km = kmDe(seance.section), v = voyageActuel(D.reglages, km);
     const ex = seance.ex;
-    afficher(ecranLire(ex, { km: progression().km, fraction: v ? v.kmDansVoyage / v.longueur : 0, gain: ex.gain }), options);
+    afficher(ecranLire(ex, { km, fraction: v ? v.kmDansVoyage / v.longueur : 0, gain: ex.gain }), options);
     ajusterAEcran(ex);
   },
 
@@ -90,21 +122,33 @@ const ECRANS = {
       <div class="bas">${bouton("accueil", "Retour à l'accueil", "secondaire")}</div>`);
   },
 
-  // Version simple de « Mes voyages ». L'écran complet arrive avec LCM-11.
-  progression() {
-    const ligne = (x) => {
-      const etat = x.statut === "termine" ? `${ICONES.ok}<span>Terminé</span>`
-        : x.statut === "en-cours" ? `<span>${nombre(x.kmDansVoyage)} km sur ${nombre(x.longueur)}</span>`
-        : `${ICONES.cadenas}<span>Après le voyage précédent</span>`;
-      return `<li class="voyage ${x.statut}"><b>${esc(x.voyage.nom)}</b><div class="etat">${etat}</div></li>`;
-    };
-    const dire = (x) => `${x.voyage.nom} : ${x.statut === "termine" ? "terminé"
-      : x.statut === "en-cours" ? `${nombre(x.kmDansVoyage)} km sur ${nombre(x.longueur)}` : "après le voyage précédent"}.`;
-    const liste = voyages(D.reglages);
-    afficher(`<div class="tag">Ma progression</div>${lu([{ texte: "Mes voyages", tag: "h1", attrs: H1 },
-        { texte: `En tout : ${nombre(progression().km)} km.`, tag: "p", classe: "texte" }], { suite: liste.map(dire).join(" ") })}
-      <ul class="voyages">${liste.map(ligne).join("")}</ul>
-      <div class="bas">${bouton("accueil", "Retour", "secondaire")}</div>`);
+  // « Mes voyages » d'une section (design/sections-maths.pdf, maquette 1) : les voyages regroupés par pays.
+  // Le voyage en cours se touche pour revenir à sa carte. Les suivants disent ce qui reste à rouler, sans cadenas.
+  // L'écran complet (progression et bilan) arrive avec LCM-11.
+  mesVoyages(id = sectionId) {
+    const s = section(id), km = kmDe(id);
+    const actuel = ouEstIl(id), debut = new Map();
+    voyages(D.reglages, km).reduce((avant, x) => (debut.set(x.voyage, avant), avant + x.longueur), 0);
+    let pays = null, html = "";
+    const dits = [];
+    for (const v of D.reglages.tousVoyages) {
+      if (v.pays !== pays) { pays = v.pays; if (pays) { html += `<h2 class="pays">${esc(pays)}</h2>`; dits.push(`${pays}.`); } }
+      if (v === actuel.voyage) {
+        const ici = actuel.toutFini ? "Voyage terminé" : `Tu es ${aVille(actuel.precedente.nom)}`;
+        html += `<button class="voyage en-cours" data-action="carte"><span class="rond">${ICONES.voiture}</span>
+          <span class="v-texte"><b>${esc(v.nom)}</b><span>${esc(ici)}</span></span><span class="aller">${ICONES.reponse}</span></button>`;
+        dits.push(`${v.nom} : ${minuscule(ici)}.`);
+        continue;
+      }
+      const fait = debut.has(v) && debut.get(v) + longueur(v) <= km;
+      const etat = fait ? "Terminé" : v.bientot ? "Bientôt" : `Encore ${nombre(debut.get(v) - km)} km`;
+      html += `<div class="voyage ${fait ? "termine" : "a-venir"}"><b>${esc(v.nom)}</b><span class="etat">${fait ? ICONES.ok : ICONES.route}${esc(etat)}</span></div>`;
+      dits.push(`${v.nom} : ${minuscule(etat)}.`);
+    }
+    afficher(`<div class="entete-carte">${retour("carte", "Carte")}${pastilleSection(s)}</div>
+      ${lu([{ texte: "Mes voyages", tag: "h1", attrs: H1 }], { suite: dits.join(" ") })}
+      <div class="voyages">${html}</div>
+      <div class="bas">${bouton("pause", "Faire une pause", "lien")}</div>`);
   },
 
   // Écran pour l'accompagnant (adresse de l'appli suivie de #voix) : la voix utilisée et celles présentes.
@@ -155,6 +199,7 @@ function ajusterAEcran(ex) {
 
 // ---------- séance ----------
 let seance = null, apresDoux = null;
+let sectionId = "lire"; // la section ouverte (carte, Mes voyages, séance)
 
 // Un nouvel exercice. Rien n'est lu tout seul : la voix parle seulement quand il appuie sur Écouter.
 function montrerExercice() {
@@ -163,8 +208,9 @@ function montrerExercice() {
   ECRANS.exercice();
 }
 
-function demarrerSeance() {
-  seance = { total: D.reglages.seance.exercices, n: 0, kmDebut: progression().km, derniereAction: Date.now() };
+function demarrerSeance(id) {
+  seance = { section: id, total: D.reglages.seance.exercices, n: 0, kmDebut: kmDe(id), derniereAction: Date.now() };
+  debutSeance(id);
   montrerExercice();
 }
 
@@ -189,7 +235,7 @@ function exerciceFini() {
   enregistrer(D, seance.ex);
   aujourdhui().exercices++;
   seance.ex.gain = D.reglages.kilometres.parExercice;
-  gagnerKm(seance.ex.gain);
+  gagnerKm(seance.section, seance.ex.gain);
   sauver();
 }
 
@@ -198,20 +244,21 @@ function continuer() {
   if (!derniereQuestion(ex)) { questionSuivante(ex); return ECRANS.exercice(); }
   seance.n++;
   if (seance.n < seance.total) return montrerExercice();
-  const p = progression();
-  gagnerKm(D.reglages.kilometres.parSeance);
+  const p = progression(), id = seance.section;
+  gagnerKm(id, D.reglages.kilometres.parSeance);
   p.seances++; aujourdhui().seances++;
   sauver();
-  seance.resultat = { km: p.km - seance.kmDebut, message: messageRoute(seance.kmDebut, p.km) };
-  if (!montrerArrivee("fin")) ECRANS.fin();
+  seance.resultat = { km: kmDe(id) - seance.kmDebut, message: messageRoute(seance.kmDebut, kmDe(id)) };
+  if (!montrerArrivee(id, "fin")) ECRANS.fin();
 }
 
-// L'arrivée à la dernière étape passée, une seule fois. ensuite : l'écran qui suit « Continuer ».
+// Dans une section, l'arrivée à la dernière étape passée, une seule fois. ensuite : l'écran qui suit « Continuer ».
 let apresArrivee = "accueil";
-function montrerArrivee(ensuite) {
-  const a = arriveeAMontrer(D.reglages);
+function montrerArrivee(id, ensuite) {
+  const a = arriveeAMontrer(D.reglages, id);
   if (!a) return false;
-  arriveeVue();
+  arriveeVue(id);
+  sectionId = id;
   apresArrivee = ensuite;
   ECRANS.arrivee(a);
   return true;
@@ -231,18 +278,20 @@ function messageRoute(avant, apres) {
 }
 
 // Avant de commencer une séance : un message doux si besoin, une seule fois.
-function avantSeance() {
+function avantSeance(id = sectionId) {
   const type = messageDoux(D.reglages);
-  if (type) { marquerVu(type); apresDoux = demarrerSeance; return ECRANS.doux(type); }
-  demarrerSeance();
+  if (type) { marquerVu(type); apresDoux = () => demarrerSeance(id); return ECRANS.doux(type); }
+  demarrerSeance(id);
 }
 
 // ---------- actions ----------
 const ACTIONS = {
   accueil: () => ECRANS.accueil(),
-  rouler: avantSeance,
-  encore: avantSeance,
-  voyages: () => ECRANS.progression(),
+  rouler: () => avantSeance(),
+  encore: () => avantSeance(),
+  section: (b) => ECRANS.carte(b.dataset.section),
+  carte: () => ECRANS.carte(),
+  voyages: () => ECRANS.mesVoyages(),
   "apres-arrivee": () => ECRANS[apresArrivee](),
   choisir: (b) => {
     if (!choisir(seance.ex, +b.dataset.i)) return;
