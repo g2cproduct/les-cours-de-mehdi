@@ -1,0 +1,153 @@
+/* Maquette design/sections-maths.html : styles en plus de css/app.css. Couleurs et tailles : css/tokens.css. */
+
+/* ---------- la page de présentation (hors appli) ---------- */
+body.maquette{background:#E9E4D8;padding:56px 56px 80px;font-size:var(--t-petit);min-width:1760px}
+.page-tete{max-width:1200px;display:flex;flex-direction:column;gap:12px;margin-bottom:56px}
+.page-titre{font-size:48px;margin:0}
+.page-intro{font-size:21px;margin:0;max-width:960px}
+.regles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.regles>div,.questions li{background:var(--c-surface);border-radius:var(--rayon);padding:16px 20px;line-height:1.45}
+.planche{padding-top:40px;break-before:page}
+.planche-tete{display:flex;align-items:baseline;gap:14px}
+.planche-tete h2{margin:0;font-size:36px}
+.numero{background:var(--c-texte);color:var(--c-accent);font-weight:700;padding:4px 12px;border-radius:8px}
+.sous{font-size:21px;color:var(--c-texte-2);margin:8px 0 28px}
+.rangee{display:flex;gap:40px;align-items:flex-start}
+.bloc{margin:0;width:395px;flex:none;display:flex;flex-direction:column;gap:14px}
+.bloc figcaption{font-weight:700}
+.note{margin:0;padding:14px 18px 14px 36px;background:var(--c-surface);border-radius:var(--rayon);line-height:1.4;display:flex;flex-direction:column;gap:6px}
+.questions{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1400px}
+
+/* ---------- le cadre de l'iPhone X ---------- */
+.tel{width:395px;height:832px;border-radius:58px;background:#1D2433;padding:10px;box-shadow:0 24px 48px rgba(27,42,65,.18)}
+.ecran-tel{width:375px;height:812px;border-radius:48px;overflow:hidden;background:var(--c-fond);display:flex;flex-direction:column;position:relative}
+.statut{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 34px;font-size:15px;font-weight:700}
+.encoche{position:absolute;left:83px;top:0;width:209px;height:30px;background:#1D2433;border-radius:0 0 20px 20px}
+.batterie{width:25px;height:12px;border:1.5px solid var(--c-texte);border-radius:4px;padding:1.5px;display:flex}
+.batterie i{flex:1;background:var(--c-texte);border-radius:1.5px}
+.maison{height:34px;flex:none;display:grid;place-items:center}
+.maison i{width:134px;height:5px;border-radius:3px;background:var(--c-texte)}
+.tel .ecran{flex:1;min-height:0;height:auto;padding:8px var(--marge) 0;animation:none;overflow:hidden}
+.tel .bas{padding-top:12px;gap:4px}
+.tel .lien{min-height:44px}
+
+/* ---------- Maquette 1 : accueil à trois sections ---------- */
+.titre-accueil h1{margin:2px 0 0}
+.titre-accueil .tag{font-size:var(--t-bouton-2);color:var(--c-texte)}
+.tuile-jour{position:relative;margin-top:28px;background:var(--c-surface);border-radius:24px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.panneau{position:absolute;z-index:2;top:-18px;left:20px;background:var(--c-accent);color:var(--c-texte);font-weight:700;font-size:var(--t-bouton-2);
+  line-height:1.3;padding:4px 16px;border-radius:10px;box-shadow:0 0 0 3px var(--c-texte)}
+.tuile-decor{height:132px;border-radius:18px}
+.tuile-nom{position:absolute;left:16px;top:28px;display:flex;align-items:center;gap:12px}
+.tuile-nom b{font-size:var(--t-titre);line-height:1}
+.rond{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c-surface);color:var(--c-texte)}
+.rond svg{width:34px;height:34px}
+.tuile-info{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 12px;font-size:var(--t-texte)}
+.tuile-jour .principal{border-radius:18px}
+.ou-bien{margin:20px 0 8px;font-size:var(--t-petit);color:var(--c-texte-2);font-weight:700}
+.petites{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tuile-petite{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:128px;padding:12px 14px;text-align:left;
+  background:var(--c-surface);border:2px solid var(--c-surface);border-radius:var(--rayon);font-size:var(--t-petit)}
+.tuile-petite .haut{display:flex;width:100%;justify-content:space-between;align-items:center;margin-bottom:4px}
+.tuile-petite svg{width:40px;height:40px}
+.tuile-petite b{font-size:var(--t-texte);line-height:1.2}
+.km-mini{background:var(--c-accent);border-radius:999px;padding:2px 10px;font-weight:700;line-height:1.3}
+.tuile-petite.bientot{background:none;border-color:var(--c-sable);color:var(--c-texte-2)}
+
+/* Carte d'une section : bouton retour et pastille de la section. */
+.retour{display:flex;align-items:center;gap:6px;min-height:var(--h-bouton-2);padding:0 16px 0 10px;border:0;border-radius:var(--rayon);
+  background:var(--c-sable);font-size:var(--t-bouton-2);font-weight:700}
+.retour svg{width:30px;height:30px}
+.tel .entete-carte{margin-bottom:10px}
+.km-pastille.avec-icone{display:flex;align-items:center;gap:6px;padding-left:10px}
+.km-pastille svg{width:26px;height:26px}
+
+/* Mes voyages */
+.pays{margin:14px 0 8px;font-size:var(--t-petit);font-weight:700;color:var(--c-texte-2)}
+.lu+.pays{margin-top:8px}
+.voyage.en-cours{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:3px solid var(--c-texte);padding:12px 12px 12px 14px;font-size:var(--t-petit)}
+.voyage.en-cours .txt{flex:1;display:flex;flex-direction:column}
+.pastille-mini{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 4px var(--c-texte)}
+.voyage .pastille-mini svg{width:30px;height:30px}
+.aller{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--c-texte);color:var(--c-accent)}
+.voyage .aller svg{width:28px;height:28px}
+.voyage.verrouille{padding:12px 16px}
+
+/* ---------- Maquette 2 : module Maths ---------- */
+.exo .lu.habille h1.consigne{font-size:var(--t-texte);line-height:1.35}
+.exo .lu.habille .ecouter{margin:0 0 4px 12px}
+.dessin{background:var(--c-surface);border-radius:var(--rayon);padding:10px 14px}
+.dessin.plein{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end}
+.dessin .col{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.dessin .col:last-child{align-items:flex-end;padding-left:16px;border-left:2px solid var(--c-sable)}
+.dessin .col>svg{width:40px;height:40px}
+.leg{font-size:var(--t-petit);color:var(--c-texte-2)}
+.gros{font-size:var(--t-titre);font-weight:700;line-height:1}
+.billets{display:flex;gap:6px;margin:4px 0}
+.billet{display:grid;place-items:center;width:50px;height:30px;border-radius:5px;background:var(--c-sable);box-shadow:inset 0 0 0 2px var(--c-texte);font-size:var(--t-petit);font-weight:700}
+.dessin.pneus{display:flex;justify-content:space-between}
+.pneu{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pneu b{font-size:var(--t-petit);background:var(--c-accent);border-radius:6px;padding:0 6px;line-height:1.4;white-space:nowrap}
+.choix-btn.nombre{min-height:var(--h-bouton-2);padding:4px 16px 4px 20px}
+.nombre .nb,.champ .nb{font-size:var(--t-titre);font-weight:700;line-height:1}
+.unite{font-size:var(--t-texte);font-weight:400}
+.choix-btn.bonne .unite,.choix-btn.montre .unite{font-weight:700}
+.tel .exo .bulle .lu-texte{font-size:var(--t-texte);line-height:1.3}
+
+/* Niveau 3 : ticket du garage et pavé numérique géant */
+.ticket{background:var(--c-surface);border-radius:var(--rayon);padding:6px 14px 10px;display:flex;flex-direction:column}
+.rang{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;font-size:var(--t-texte)}
+.rang b{white-space:nowrap}
+.rang.total{border-top:2px dashed var(--c-sable);margin-top:4px;padding-top:6px;font-weight:700}
+.rang.total>span:first-child{flex:1}
+.champ{display:inline-flex;align-items:baseline;justify-content:center;gap:2px;min-width:138px;min-height:56px;padding:10px 12px 0;border-radius:12px;
+  background:var(--c-fond);box-shadow:inset 0 0 0 3px var(--c-texte);white-space:nowrap}
+.champ.vide .nb{color:var(--c-texte-2)}
+.champ.montre{background:var(--c-indice)}
+.champ.bonne{background:var(--c-reussite-fond);color:var(--c-reussite);box-shadow:inset 0 0 0 3px var(--c-reussite)}
+.essai-tape{display:grid;place-items:center;min-height:44px;padding:0 10px;border:2px dashed var(--c-texte-2);border-radius:10px;color:var(--c-texte-2);font-size:var(--t-texte);font-weight:700}
+.pave{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.touche{min-height:var(--h-bouton-2);border:2px solid var(--c-sable);border-radius:var(--rayon);background:var(--c-surface);font-size:var(--t-titre);font-weight:700;
+  display:grid;place-items:center;padding:0}
+.touche.zero{grid-column:span 2}
+.touche svg{width:36px;height:36px}
+.calcul{background:var(--c-surface);border-radius:var(--rayon);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.ligne-calc{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700}
+.pas{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c-texte);color:var(--c-accent);font-size:var(--t-petit)}
+
+/* Planche des dessins */
+.dessins{display:grid;grid-template-columns:repeat(3,375px);gap:28px 40px}
+.d-carte{margin:0;display:flex;flex-direction:column;gap:10px}
+.d-zone{background:var(--c-indice);border-radius:24px;padding:20px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.d-carte figcaption{display:flex;flex-direction:column;gap:2px}
+.d-carte figcaption b{font-size:21px}
+.d-carte figcaption span{color:var(--c-texte-2)}
+.dessin.centre{display:grid;place-items:center}
+.svg-t{font-size:16px;font-weight:700;fill:var(--c-texte-2);font-family:var(--font)}
+.tableau{display:flex;align-items:center;gap:10px;background:var(--c-texte);color:var(--c-surface);border-radius:12px;padding:12px 16px;font-weight:700}
+.tableau .eq{font-size:var(--t-petit)}
+.tableau .sc{display:grid;place-items:center;width:48px;height:56px;border-radius:8px;background:var(--c-accent);color:var(--c-texte);font-size:var(--t-titre)}
+.tableau .tiret{color:var(--c-accent);font-size:var(--t-titre)}
+.compteur{display:flex;align-items:center;gap:4px}
+.compteur i{font-style:normal;display:grid;place-items:center;width:36px;height:52px;border-radius:6px;background:var(--c-texte);color:var(--c-surface);font-size:30px;font-weight:700}
+.compteur .unite{margin-left:8px;font-weight:700}
+
+/* Ajustements iPhone X (375 × 812) */
+.tel .decor.bandeau{height:143px} /* 19 % de la hauteur de l'iPhone X, comme dans l'appli */
+.retour{white-space:nowrap}
+.tel .km-total svg{width:36px;height:36px}
+.choix.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choix.trois .choix-btn.nombre{position:relative;flex-direction:column;justify-content:center;gap:2px;min-height:88px;padding:8px 4px;text-align:center}
+.choix.trois .nb{font-size:var(--t-titre)}
+.choix.trois .unite{font-size:var(--t-petit)}
+.choix.trois .choix-btn svg{position:absolute;top:4px;right:4px;width:24px;height:24px}
+.calc{white-space:nowrap}
+.rang.total>span:first-child{white-space:nowrap}
+.pave{gap:6px}
+.ligne-calc{font-size:26px;white-space:nowrap}
+.choix.trois .nb{font-size:30px}
+.choix.trois .choix-btn svg{top:auto;bottom:6px;right:6px}
+.dessin.pneus{padding:10px 6px}
+.pneu svg{width:60px;height:60px}
+.pneu b{padding:0 4px}
+.d-zone{padding:20px 12px}

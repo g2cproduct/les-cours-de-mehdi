@@ -11,6 +11,9 @@ Elles servent pour la **forme** des écrans. Le contenu des exercices vient de [
 | `lire-ecrire-source.html` | Le balisage lisible des écrans (styles, textes, états). Ne s'ouvre pas seul : sert de référence pour coder. |
 | `accueil-carte.pdf` | Maquette de l'accueil en carte de voyage (LCM-16), validée le 13/12/2026 : accueil, arrivée à une étape, décors. |
 | `accueil-carte-accueil.png`, `accueil-carte-arrivee.png`, `accueil-carte-decors.png` | Les trois planches de ce PDF, en image. |
+| `sections-maths.html` | Maquette **à valider** : accueil à trois sections (Lire, Écrire, Maths), carte d'une section, « Mes voyages » par pays, et module Maths (3 niveaux × 4 états). iPhone X, 375 × 812, sans défilement. Autonome, marche hors ligne. |
+| `sections-maths.pdf`, `sections-maths-*.png` | La même maquette en PDF et en images, une planche par page. |
+| `sections-maths.mjs`, `sections-maths.css` | Ce qui fabrique la maquette, avec le code de l'appli (tokens, carte, décors). Après un changement : `node design/sections-maths.mjs` (vérifie aussi qu'aucun écran ne déborde). |
 
 ## Contenu de la maquette
 
