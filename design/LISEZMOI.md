@@ -91,7 +91,7 @@ Maquette : `sections-maths.pdf`, maquette 1. Écran de référence : iPhone X in
 
 | Point | Maquette | Dans le code | Pourquoi |
 |---|---|---|---|
-| « C'est parti » | Pas dit | Ouvre la carte de la section conseillée ; « Rouler » lance la séance. Les petites tuiles ouvrent aussi leur carte. | Même chemin pour toutes les sections, et la carte montre où il en est avant de rouler. À valider. |
+| « C'est parti » | Pas dit | Ouvre la carte de la section conseillée ; « Rouler » lance la séance. Les petites tuiles ouvrent aussi leur carte. | Une seule action par écran : la carte montre où il en est avant de rouler. Validé par l'accompagnant le 14/12/2026 (deux touchers avant le premier exercice). |
 | Place du bouton principal de l'accueil | Dans la grande tuile, au milieu de l'écran | Pareil | Maquette suivie. La charte (§ 4) le dit : sur l'accueil, l'action principale est dans la tuile conseillée. |
 | Tuile Maths | Prête, avec « 40 km » et « Berkane » | « Bientôt », comme Écrire, jusqu'à LCM-20 | Le module Maths n'existe pas encore. Les sections prêtes passent avant les « Bientôt ». |
 | Tuile « Bientôt » | Bord sable, texte gris | Pareil, et elle ne se touche pas | Il n'y a rien derrière. |
