@@ -4,13 +4,13 @@
 //   Niveau 2 : lire une phrase, répondre à une question (3 réponses, 2 en version facile).
 //   Niveau 3 : lire un petit texte, une question par écran (3 réponses, 2 en version facile).
 // Pour chaque question : 1er essai non retenu → indice ; 2e → la réponse est montrée (CHARTE.md § 7).
+// Après une bonne réponse, un mot tiré au hasard dans contenu/reglages.json (messages.bonneReponse).
 // Un exercice où la réponse a été montrée rend le suivant plus facile, sans le dire.
 import { progression } from "./progression.js";
 import { lu } from "./lu.js";
 import { esc, nombre } from "./texte.js";
 import { ICONES } from "./icones.js";
 
-const CONFIRMATIONS = ["Bien vu.", "C'est ça.", "Propre."];
 const CONSIGNES = { 1: "Écoute le mot. Trouve-le écrit.", 2: "Lis la phrase, puis réponds." };
 const HISTORIQUE_MAX = 3000;
 
@@ -124,13 +124,13 @@ export function choisir(ex, i) {
   return true;
 }
 
-export function valider(ex) {
+export function valider(ex, bonneReponse) {
   const Q = ex.questions[ex.q];
   if (ex.choisi === null || fini(ex)) return;
   if (ex.choisi === Q.bonne) {
     ex.etat = "bien";
     ex.resultats[ex.q] = ex.essais.length ? "indice" : "premier-coup";
-    ex.message = CONFIRMATIONS[Math.floor(Math.random() * CONFIRMATIONS.length)];
+    ex.message = bonneReponse[Math.floor(Math.random() * bonneReponse.length)];
   } else {
     ex.essais.push(ex.choisi);
     ex.etat = ex.essais.length >= 2 ? "reponse" : "indice";
@@ -160,16 +160,23 @@ export function enregistrer(D, ex, maintenant = new Date()) {
   }
 }
 
+// La part de la séance déjà faite, de 0 à 1 : la barre avance à chaque question répondue,
+// d'un exercice entier divisé par le nombre de ses questions (LCM-21).
+export function avanceeSeance(ex, faits, total) {
+  const repondues = ex.q + (fini(ex) ? 1 : 0);
+  return Math.min(1, (faits + repondues / ex.questions.length) / total);
+}
+
 // ---------- écran ----------
 // Au niveau 3, la bulle de réponse dit seulement « C'était : … » : la place manque sur un petit écran,
 // et le bouton dit déjà « Question suivante » ou « Continuer ».
 const attrsH1 = 'tabindex="-1"';
 
-// ctx : { km (total), fraction (de la route jusqu'à la prochaine étape), gain (km gagnés à cet exercice) }
+// ctx : { km (total de la section), fraction (de la séance déjà faite, voir avanceeSeance), gain (km gagnés à cet exercice) }
+// En haut, le même repère à tous les niveaux : « Lire · niveau 3 ». La barre est le seul repère de progression (LCM-21).
 export function ecranLire(ex, ctx) {
   const Q = ex.questions[ex.q], final = fini(ex);
-  // Niveau 3 : « Question 1 sur 2 » seulement, pour garder la place des kilomètres sur un petit écran.
-  const niveau = ex.questions.length > 1 ? `Question ${ex.q + 1} sur ${ex.questions.length}` : `Lire · niveau ${ex.niveau}`;
+  const niveau = `Lire · niveau ${ex.niveau}`;
   const gain = final && derniereQuestion(ex) && ctx.gain ? `<span class="gain">+${nombre(ctx.gain)} km</span>` : "";
   const entete = `<div class="entete-lire"><div class="ligne"><span class="tag">${esc(niveau)}</span><span class="km-total">${gain}<b>${esc(nombre(ctx.km) + " km")}</b></span></div>
     <div class="barre" aria-hidden="true"><i style="width:${(ctx.fraction * 100).toFixed(1)}%"></i></div></div>`;

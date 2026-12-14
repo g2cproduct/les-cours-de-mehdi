@@ -30,7 +30,7 @@ Couleurs et tailles en code : [`css/tokens.css`](css/tokens.css).
 | Accent | Jaune panneau | `#FFC83D` | Texte du bouton principal, barre des kilomètres |
 | Bouton secondaire | Sable | `#E6E0D2` | Bouton « Écouter », boutons secondaires |
 | Indice | Bleu ciel | `#DCE8F5` | Fond d'une bulle d'indice |
-| Réussite | Vert pelouse | `#1F6E4E` (texte) / `#D9EFE3` (fond) | « Bien vu » |
+| Réussite | Vert pelouse | `#1F6E4E` (texte) / `#D9EFE3` (fond) | « C'est ça. » |
 
 Couleurs réservées à l'écran de conversation (module « Écrire un message », variante proche de WhatsApp, validée le 13/12/2026) :
 
@@ -72,6 +72,7 @@ Règles :
 ## 4. Mise en page et icônes
 
 - **Une action par écran.** Le bouton principal est toujours en bas, à portée du pouce.
+- **Dans une séance, un seul repère de progression** : la barre jaune sous l'en-tête. Elle avance à chaque question répondue, jusqu'à la fin des exercices de la séance. Pas de compteur « Question 1 sur 3 » en plus (LCM-21, validé le 14/12/2026).
 - **L'accueil propose trois sections** : Lire, Écrire, Maths (LCM-19, validé le 14/12/2026). Trois choix peuvent bloquer un lecteur débutant : l'accueil reste très simple. Une seule section est mise en avant, la section conseillée : grande tuile, panneau jaune « Aujourd'hui », et le seul bouton principal (« C'est parti »). Les deux autres sont en petit, sous « Ou bien ». Une section pas encore prête affiche « Bientôt » (bord sable, texte gris, sans cadenas). Un seul bouton Écouter sur l'accueil : « Lire, Écrire ou Maths ? Aujourd'hui, je te conseille Lire. »
 - Le bouton **🔊 Écouter** est un carré de 64 px, toujours **à droite du texte qu'il lit** (consigne, phrase, message, indice).
 - Espacements : multiples de 8 px. Marges latérales 24 px. Coins arrondis : 16 px (boutons secondaires), 22 px (bouton principal).
@@ -90,7 +91,7 @@ On parle à un adulte, comme un pote mécano bienveillant.
 |---|---|---|
 | Accueil | « Salut Mehdi. On reprend la route ? » | « Coucou champion ! » |
 | Consigne | « Lis l'annonce. Appuie sur le prix. » | Une consigne de plus d'une phrase |
-| Bonne réponse | « Bien vu. » / « C'est ça. » / « Propre. » | « Bravo, super, génial !!! » |
+| Bonne réponse | « C'est ça. » / « Bonne réponse. » / « Exact. » / « Bien joué. » (liste réglable : `messages.bonneReponse` dans [`contenu/reglages.json`](contenu/reglages.json), LCM-21) | « Bravo, super, génial !!! », ou un mot pas assez clair comme « Propre. » |
 | 1ʳᵉ erreur | « Regarde la première lettre. » (un indice) | « Faux », « Erreur », « Dommage » |
 | 2ᵉ erreur | « C'était : **vidange**. On continue. » | Toute remarque sur l'erreur |
 | Fin de séance | « Belle séance. +80 km. » | Un résultat, un pourcentage, une note |
@@ -105,7 +106,7 @@ On montre ce qu'il a fait, jamais ce qu'il a raté.
 - Une séance terminée rapporte **+20 km** en plus.
 - Les kilomètres **ne baissent jamais**. Aucun objectif quotidien, aucune série de jours à tenir.
 - La route passe par des **étapes** au Maroc, liées aux voitures et au foot. Arriver à une étape affiche un message calme (« Tu arrives à Oujda. 85 km parcourus. »).
-- Plusieurs voyages se suivent : le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. Ils se regroupent **pays par pays** : le Maroc, puis la France, puis l'Espagne, puis d'autres pays d'Europe et d'Afrique. Mehdi apprend un peu de géographie au passage. La liste fait foi dans [`contenu/reglages.json`](contenu/reglages.json) (Maroc : Saïdia → Marrakech, puis Tanger → Saïdia ; France : la France des circuits ; Espagne : bientôt).
+- Plusieurs voyages se suivent : le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. Ils se regroupent **pays par pays** : le Maroc, puis la France, puis l'Espagne, puis d'autres pays d'Europe et d'Afrique. Mehdi apprend un peu de géographie au passage. La liste fait foi dans [`contenu/reglages.json`](contenu/reglages.json) (un seul voyage par pays : Maroc : Saïdia → Marrakech ; France : la France des circuits ; Espagne : bientôt).
 - « Mes voyages » ne montre pas de cadenas : il dit ce qui reste à rouler (« Encore 643 km ») ou « Bientôt ».
 - Itinéraire du premier voyage :
 

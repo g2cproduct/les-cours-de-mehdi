@@ -9,7 +9,7 @@ import { esc, nombre, aVille } from "./texte.js";
 import { ICONES } from "./icones.js";
 import { decor } from "./decors.js";
 import { carteVoyage, decorEtape, recadrerNoms } from "./carte.js";
-import { nouvelExercice, ecranLire, choisir, valider, fini, derniereQuestion, questionSuivante, enregistrer, texteAttente } from "./lire.js";
+import { nouvelExercice, ecranLire, choisir, valider, fini, derniereQuestion, questionSuivante, enregistrer, texteAttente, avanceeSeance } from "./lire.js";
 
 let D; // { reglages, mots, sujets }
 const racine = document.getElementById("app");
@@ -94,9 +94,8 @@ const ECRANS = {
 
   // Module « Lire » (js/lire.js).
   exercice(options) {
-    const km = kmDe(seance.section), v = voyageActuel(D.reglages, km);
     const ex = seance.ex;
-    afficher(ecranLire(ex, { km, fraction: v ? v.kmDansVoyage / v.longueur : 0, gain: ex.gain }), options);
+    afficher(ecranLire(ex, { km: kmDe(seance.section), fraction: avanceeSeance(ex, seance.n, seance.total), gain: ex.gain }), options);
     ajusterAEcran(ex);
   },
 
@@ -224,7 +223,7 @@ function compterTemps() {
 // Après « Valider » : l'écran montre l'indice, la réponse ou la confirmation, avec leur bouton Écouter.
 function validerReponse() {
   const ex = seance.ex;
-  valider(ex);
+  valider(ex, D.reglages.messages.bonneReponse);
   if (fini(ex) && derniereQuestion(ex)) exerciceFini();
   ECRANS.exercice({ memeEcran: true });
 }

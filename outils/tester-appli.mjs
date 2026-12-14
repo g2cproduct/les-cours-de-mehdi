@@ -223,19 +223,21 @@ function voixSimulee() {
   verifier(msg.includes("Marrakech") && msg.includes("Voyage terminé"), `fin du voyage 1 : « ${msg} »`);
   await capture(page, "8-voyage-fini");
   await cliquer(page, "Pause"); await cliquer(page, "Retour à l'accueil");
-  verifier((await page.locator(".ou-tu-es").innerText()).includes("Tanger"), "l'accueil passe au voyage 2 : « Tu es à Tanger »");
+  verifier((await page.locator(".ou-tu-es").innerText()).includes("Paris"), "un seul voyage au Maroc : l'accueil passe à la France, « Tu es à Paris »");
   await cliquer(page, "C'est parti");
-  verifier((await titre(page)) === "Tanger" && (await pastilles(page)).startsWith("actuelle,a-venir"), "la carte passe au voyage 2, sans décors : simple carte");
+  verifier((await titre(page)) === "Paris" && (await pastilles(page)).startsWith("actuelle,a-venir"), "la carte passe au voyage 2 (La France des circuits), sans décors : simple carte");
   await capture(page, "8-accueil-voyage-2");
   await cliquer(page, "Mes voyages");
   const statuts = await page.locator(".voyage").evaluateAll((l) => l.map((e) => `${e.className.replace("voyage ", "")}:${e.querySelector(".etat, .v-texte > span")?.innerText.replace(/[\u00A0\u202F]/g, " ")}`));
-  verifier(statuts.join() === "termine:Terminé,en-cours:Tu es à Tanger,a-venir:Encore 535 km,a-venir:Bientôt", `Mes voyages : ${statuts.join(" / ")}`);
+  verifier(statuts.join() === "termine:Terminé,en-cours:Tu es à Paris,a-venir:Bientôt", `Mes voyages : ${statuts.join(" / ")}`);
+  const kmApres = await page.evaluate(() => JSON.parse(localStorage.getItem("lcm.progression")).km.lire);
+  verifier(kmApres === 900 + 80, `les kilomètres gagnés ne changent pas : ${kmApres} km (900 + 80)`);
   const pays = await page.locator(".pays").allInnerTexts();
   verifier(pays.join() === "Maroc,France,Espagne", `Mes voyages : regroupés par pays (${pays.join(", ")})`);
   verifier(await page.locator(".voyages svg path[d^='M11 21'], .cadenas").count() === 0, "Mes voyages : pas de cadenas");
   await capture(page, "9-voyages");
   await page.locator(".voyage.en-cours").click();
-  verifier(await page.locator(".carte-route").isVisible() && (await titre(page)) === "Tanger", "Mes voyages : toucher le voyage en cours ramène à sa carte");
+  verifier(await page.locator(".carte-route").isVisible() && (await titre(page)) === "Paris", "Mes voyages : toucher le voyage en cours ramène à sa carte");
   await cliquer(page, "Mes voyages"); await cliquer(page, "Carte");
   verifier(await page.locator(".carte-route").isVisible(), "Mes voyages : « Carte » ramène à la carte");
   await ctx.close();
@@ -296,7 +298,7 @@ function voixSimulee() {
   await titreAvecEcouter("mes voyages");
   await ecouterTitre(); await page.waitForTimeout(50);
   const dVoyages = (await dits()).at(-1).texte;
-  verifier(dVoyages.startsWith("Mes voyages. Maroc. De Saïdia à Marrakech : tu es à Berkane. De Tanger à Saïdia : encore"), `Mes voyages : la liste est lue, pays par pays : « ${dVoyages} »`);
+  verifier(dVoyages.startsWith("Mes voyages. Maroc. De Saïdia à Marrakech : tu es à Berkane. France. La France des circuits : encore"), `Mes voyages : la liste est lue, pays par pays : « ${dVoyages} »`);
   await cliquer(page, "Carte");
   verifier(await page.locator(".carte-route").isVisible(), "Mes voyages : « Carte » ramène à la carte");
 
@@ -406,6 +408,68 @@ const MOTS_QUI_JUGENT = /\b(faux|fausse|erreur|raté|nul|dommage|perdu)\b/i;
   await page.goto(URL_APPLI); await ouvrirSection(page);
   await cliquer(page, "Rouler");
   verifier((await exercice(page)).niveau === 3, "réglage : niveau de départ");
+  await ctx.close();
+}
+
+// 6 bis. Retouches après le test sur iPhone (LCM-21)
+const largeurBarre = (page) => page.locator(".barre i").evaluate((e) => parseFloat(e.style.width));
+{
+  // Les mots de bonne réponse viennent de reglages.json.
+  const { ctx, page } = await nouvellePage({ progression: avecLire() });
+  await page.goto(URL_APPLI); await ouvrirSection(page);
+  await cliquer(page, "Rouler");
+  const liste = JSON.parse(readFileSync(join(RACINE, "contenu/reglages.json"), "utf8")).messages.bonneReponse;
+  const vus = new Set();
+  for (let i = 0; i < 6; i++) {
+    const e = await exercice(page);
+    await page.locator(".choix-btn").nth(e.bonne).click(); await cliquer(page, "Valider");
+    vus.add((await page.locator(".bulle.bien").innerText()).replace(/[\u00A0\u202F]/g, " ").trim());
+    await page.locator('[data-action="continuer"]').click();
+  }
+  verifier([...vus].every((m) => liste.includes(m)), `bonne réponse : seulement les mots de reglages.json (${[...vus].join(" / ")})`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await nouvellePage({ progression: avecLire(), reglages: (r) => ({ ...r, messages: { bonneReponse: ["Bien joué."] } }) });
+  await page.goto(URL_APPLI); await ouvrirSection(page);
+  await cliquer(page, "Rouler");
+  await page.locator(".choix-btn").nth((await exercice(page)).bonne).click(); await cliquer(page, "Valider");
+  verifier((await page.locator(".bulle.bien").innerText()).trim() === "Bien joué.", "réglage : la liste des mots de bonne réponse se change dans reglages.json");
+  await ctx.close();
+}
+{
+  // Niveau 3 : « Lire » en haut, pas de « Question 1 sur 3 » ; la barre avance à chaque question répondue.
+  const { ctx, page } = await nouvellePage({ progression: avecLire({ niveau: 3 }) });
+  await page.goto(URL_APPLI); await ouvrirSection(page);
+  await cliquer(page, "Rouler");
+  const e = await exercice(page);
+  const tag = (await page.locator(".tag").innerText()).replace(/[\u00A0\u202F]/g, " ");
+  verifier(e.niveau === 3 && e.nq === 3 && tag === "Lire · niveau 3" && !/Question/.test(await texteBas(page)), `niveau 3 : « ${tag} » en haut, sans « Question 1 sur 3 »`);
+  verifier(await largeurBarre(page) === 0, "la barre part de 0 au début de la séance");
+  await capture(page, "13-niveau3-question1");
+  const etapes = [];
+  for (let q = 0; q < 3; q++) {
+    const x = await exercice(page);
+    await page.locator(".choix-btn").nth(x.bonne).click(); await cliquer(page, "Valider");
+    etapes.push(await largeurBarre(page));
+    if (q === 0) await capture(page, "14-niveau3-bonne-reponse");
+    await page.locator('[data-action="continuer"]').click();
+  }
+  const attendu = [1, 2, 3].map((k) => +((k / 3 / 6) * 100).toFixed(1));
+  verifier(etapes.join() === attendu.join(), `la barre avance à chaque question répondue : ${etapes.join(" %, ")} % (attendu ${attendu.join(", ")})`);
+  verifier(await largeurBarre(page) === attendu[2], "l'exercice suivant repart de là où la barre était");
+  for (let i = 1; i < 6; i++) await repondre(page);
+  verifier(await page.locator(".gros-km").isVisible() || await page.locator(".decor.grand").isVisible(), "6 exercices : la séance se termine");
+  verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
+  await ctx.close();
+}
+{
+  // Niveaux 1 et 2 : une question par exercice, la barre avance d'un sixième.
+  const { ctx, page } = await nouvellePage({ progression: avecLire() });
+  await page.goto(URL_APPLI); await ouvrirSection(page);
+  await cliquer(page, "Rouler");
+  await page.locator(".choix-btn").nth((await exercice(page)).bonne).click(); await cliquer(page, "Valider");
+  verifier(await largeurBarre(page) === +(100 / 6).toFixed(1), `niveau 1 : la barre avance d'un exercice sur 6 (${await largeurBarre(page)} %)`);
   await ctx.close();
 }
 

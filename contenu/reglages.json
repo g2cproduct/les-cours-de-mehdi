@@ -21,6 +21,10 @@
   "reussitesPourNiveau3": 8
  },
 
+ "messages": {
+  "bonneReponse": ["C'est ça.", "Bonne réponse.", "Exact.", "Bien joué."]
+ },
+
  "accueil": {
   "conseil": "auto"
  },
@@ -53,14 +57,6 @@
    {"nom": "Rabat", "km": 625, "detail": "stade Prince Moulay Abdellah", "decor": "ocean", "phrase": "Le stade Prince Moulay Abdellah est ici."},
    {"nom": "Casablanca", "km": 715, "detail": "Wydad et Raja", "decor": "mosquee", "phrase": "Le Wydad et le Raja jouent ici."},
    {"nom": "Marrakech", "km": 955, "detail": "circuit Moulay El Hassan", "decor": "palmiers", "phrase": "Le circuit Moulay El Hassan est ici."}
-  ]},
-  {"id": "nord-mediterranee", "nom": "De Tanger à Saïdia", "pays": "Maroc", "etapes": [
-   {"nom": "Tanger", "km": 0, "detail": "Ittihad de Tanger"},
-   {"nom": "Tétouan", "km": 60, "detail": "Moghreb de Tétouan"},
-   {"nom": "Chefchaouen", "km": 125},
-   {"nom": "Al Hoceïma", "km": 335},
-   {"nom": "Nador", "km": 500},
-   {"nom": "Saïdia", "km": 560}
   ]},
   {"id": "france-circuits", "nom": "La France des circuits", "pays": "France", "etapes": [
    {"nom": "Paris", "km": 0, "detail": "Parc des Princes"},
