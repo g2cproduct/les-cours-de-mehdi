@@ -286,6 +286,7 @@ ${M2.map((n, i) => `<section class="planche">
 const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>En route · Accueil à trois sections et module Maths</title>
+<meta name="claude:search" content="Maquettes d'écrans iPhone pour une appli d'apprentissage pour adultes : accueil à trois sections (Lire, Écrire, Maths), carte de voyage au Maroc, liste des voyages, et module de calcul en trois niveaux avec indice, réponse et réussite. Style route de jour : fond crème, bleu nuit, jaune des panneaux, dessins simples de billets, pneus et ticket de garage. Une note de conception sous chaque écran.">
 <style>${css}</style></head>
 <body class="maquette">${fines(corps)}</body></html>`;
 const SORTIE = fileURLToPath(new URL("./sections-maths.html", import.meta.url));
