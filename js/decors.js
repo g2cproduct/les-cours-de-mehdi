@@ -12,11 +12,14 @@ const vague = (y, l = 3) => `<path d="M-10 ${y} q20 -6 40 0 t40 0 t40 0 t40 0 t4
 
 // Le sol part de x = -400 : à l'accueil, le décor est calé à droite et le sol continue sous le texte.
 // À gauche (x < 110), rien ne monte au-dessus de y = 112 : le nom de l'étape reste sur le ciel.
+// Et rien de foncé (bleu nuit, vert) au-dessus de y = 150 : le nom, en bleu nuit, passerait dessus et deviendrait illisible.
+// L'eau (plage, océan) commence à y = 166, pour rester sous le nom même sur un bandeau bas (petit iPhone).
+// Le test 8 de outils/tester-appli.mjs vérifie qu'aucune lettre n'est posée sur du foncé.
 export const DECORS = {
   plage: soleil(262, 58, 24)
-    + `<rect x="-400" y="116" width="730" height="38" ${F("texte")}/>${vague(128)}`
-    + `<path d="M-400 152 H-10 q80 -10 170 -4 t170 -4 V210 H-400z" ${F("sable")}/>`
-    + `<path d="M228 158 V188" ${T("texte", 4)}/><path d="M206 160 a22 18 0 0 1 44 0z" ${F("accent")}/><path d="M206 160 a22 18 0 0 1 44 0z" ${T("texte", 3)}/>`,
+    + `<rect x="-400" y="166" width="730" height="26" ${F("texte")}/>${vague(176)}`
+    + `<path d="M-400 190 H-10 q80 -6 170 -3 t170 -3 V210 H-400z" ${F("sable")}/>`
+    + `<path d="M228 150 V200" ${T("texte", 4)}/><path d="M206 152 a22 18 0 0 1 44 0z" ${F("accent")}/><path d="M206 152 a22 18 0 0 1 44 0z" ${T("texte", 3)}/>`,
 
   orangers: `<rect x="-400" y="146" width="730" height="64" ${F("sable")}/>`
     + [[156, 116, 30], [226, 100, 38], [290, 118, 26]].map(([x, y, r]) =>
@@ -35,9 +38,9 @@ export const DECORS = {
     + [100, 172].map((x) => `<path d="M${x} 206 V160 q0 -24 24 -34 q24 10 24 34 V206" style="fill:var(--c-indice);stroke:var(--c-texte);stroke-width:9;stroke-linejoin:round"/>`).join("")
     + `<rect x="-400" y="178" width="430" height="32" ${F("reussite")}/><rect x="290" y="172" width="40" height="38" ${F("reussite")}/>`,
 
-  ocean: `<rect x="110" y="98" width="80" height="22" ${F("sable")}/>`
-    + `<rect x="232" y="60" width="18" height="60" ${F("surface")}/><path d="M228 62 L241 44 L254 62z" ${F("reussite")}/>`
-    + `<rect x="-400" y="118" width="730" height="92" ${F("texte")}/>${vague(138)}${vague(170)}`,
+  ocean: `<rect x="110" y="146" width="80" height="22" ${F("sable")}/>`
+    + `<rect x="232" y="108" width="18" height="60" ${F("surface")}/><path d="M228 110 L241 92 L254 110z" ${F("reussite")}/>`
+    + `<rect x="-400" y="166" width="730" height="44" ${F("texte")}/>${vague(180)}${vague(198)}`,
 
   palmiers: soleil(268, 46, 20)
     + `<rect x="-400" y="140" width="730" height="28" ${F("sable")}/><rect x="-400" y="166" width="730" height="44" ${F("texte")}/>`
@@ -75,7 +78,7 @@ export const DECORS = {
 
   // Pour un voyage sans décors (LCM-13 fera ceux de la France) : une route dans la campagne.
   route: soleil(268, 52, 20)
-    + `<path d="M-400 156 H-10 q90 -22 170 -10 t170 -8 V210 H-400z" ${F("reussite")}/>`
+    + `<path d="M-400 166 H-10 q90 -24 170 -14 t170 -10 V210 H-400z" ${F("reussite")}/>`
     + `<path d="M150 210 q30 -40 130 -60" ${T("texte", 16)}/>`,
 };
 
