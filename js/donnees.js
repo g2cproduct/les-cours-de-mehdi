@@ -12,7 +12,7 @@ export async function chargerDonnees() {
 
 // Valeurs par défaut si un réglage manque ou est mal écrit : l'appli ne doit jamais planter pour ça.
 const DEFAUT = { seance: { exercices: 6 }, kilometres: { parExercice: 10, parSeance: 20 }, messagesDoux: { minutesParJour: 20, heureDuSoir: 22 }, voix: { vitesse: 0.9, vitesseLente: 0.65 },
-  lire: { niveauDepart: 1, reussitesPourNiveau2: 8, reussitesPourNiveau3: 8 } };
+  lire: { niveauDepart: 1, reussitesPourNiveau2: 8, reussitesPourNiveau3: 8 }, messages: { bonneReponse: ["C'est ça."] } };
 function completerReglages(r) {
   const nombreEntre = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? v : d);
   const entier = (v, d, min, max) => (Number.isFinite(v) && v >= min && v <= max ? Math.round(v) : d);
@@ -36,6 +36,8 @@ function completerReglages(r) {
       reussitesPourNiveau2: entier(r?.lire?.reussitesPourNiveau2, DEFAUT.lire.reussitesPourNiveau2, 1, 100),
       reussitesPourNiveau3: entier(r?.lire?.reussitesPourNiveau3, DEFAUT.lire.reussitesPourNiveau3, 1, 100),
     },
+    // Mots dits après une bonne réponse (LCM-21), tirés au hasard : seulement des textes non vides.
+    messages: { bonneReponse: textes(r?.messages?.bonneReponse, DEFAUT.messages.bonneReponse) },
     // Noms des décors d'étape (« la médina ») : seulement des textes.
     decors: Object.fromEntries(Object.entries(r?.decors ?? {}).filter(([, v]) => typeof v === "string")),
     // Section conseillée sur l'accueil (LCM-19) : "auto" (la moins travaillée récemment) ou "lire", "ecrire", "maths".
@@ -46,6 +48,7 @@ function completerReglages(r) {
     tousVoyages: tous,
   };
 }
+const textes = (l, d) => { const t = Array.isArray(l) ? l.filter((x) => typeof x === "string" && x.trim()) : []; return t.length ? t : d; };
 const tousVoyages = (r) => (Array.isArray(r?.voyages) ? r.voyages : [])
   .filter((v) => v && typeof v.nom === "string" && Array.isArray(v.etapes) && (v.etapes.length >= 2 || v.etapes.length === 0))
   .map((v) => ({ ...v, pays: typeof v.pays === "string" ? v.pays : "", bientot: v.etapes.length === 0 }));

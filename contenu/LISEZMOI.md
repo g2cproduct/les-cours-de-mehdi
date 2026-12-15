@@ -107,6 +107,7 @@ Les faits d'actualité vieillissent (joueurs, clubs, transferts, classements). P
 | `lire.niveauDepart` | Le niveau où commence le module « Lire » (1, 2 ou 3). Monter ce réglage fait passer Mehdi à ce niveau ; il ne redescend jamais. |
 | `lire.reussitesPourNiveau2` | Le nombre d'exercices réussis au niveau 1 pour passer au niveau 2 (8 par défaut). |
 | `lire.reussitesPourNiveau3` | Pareil, du niveau 2 au niveau 3. |
+| `messages.bonneReponse` | Les mots affichés après une bonne réponse, tirés au hasard : `["C'est ça.", "Bonne réponse.", "Exact.", "Bien joué."]`. Des mots simples et clairs, 8 mots au plus, sans point d'exclamation. |
 | `decors` | Les décors d'étape et leur nom affiché à l'arrivée (« Nouveau décor : la médina »). Le dessin de chaque décor est dans `js/decors.js` : on ne peut pas en inventer un nouveau ici. |
 | `voyages` | La liste des voyages, dans l'ordre, regroupés par pays. Le premier est ouvert, les suivants s'ouvrent quand le précédent est fini. Les trois sections (Lire, Écrire, Maths) roulent sur ces mêmes voyages, chacune avec ses kilomètres. |
 

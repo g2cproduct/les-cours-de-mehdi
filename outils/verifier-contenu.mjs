@@ -101,6 +101,15 @@ for (const cle of ["vitesse", "vitesseLente"]) {
   const v = r.voix?.[cle];
   if (!(typeof v === "number" && v >= 0.5 && v <= 1.5)) signaler("reglages.json", `voix.${cle} doit être un nombre entre 0.5 et 1.5, avec un point (actuellement : ${v})`);
 }
+// Mots dits après une bonne réponse (LCM-21) : des mots simples, courts, sans point d'exclamation (CHARTE.md § 5).
+const bonneReponse = r.messages?.bonneReponse;
+if (!Array.isArray(bonneReponse) || !bonneReponse.length) signaler("reglages.json", "messages.bonneReponse : il faut une liste d'au moins un message (\"bonneReponse\": [\"C'est ça.\"])");
+else bonneReponse.forEach((m, i) => {
+  const ou = `reglages.json messages.bonneReponse n°${i + 1}`;
+  verifierTexte(ou, m, MAX_MOTS_MESSAGE);
+  if (typeof m === "string" && m.includes("!")) signaler(ou, `pas de point d'exclamation : « ${m} »`);
+  if (bonneReponse.indexOf(m) !== i) signaler(ou, `en double : « ${m} »`);
+});
 // Accueil à trois sections (LCM-19) : la section conseillée.
 const CONSEILS = ["auto", "lire", "ecrire", "maths"];
 if (!CONSEILS.includes(r.accueil?.conseil)) signaler("reglages.json", `accueil.conseil doit valoir ${CONSEILS.map((c) => `"${c}"`).join(", ")} (actuellement : ${r.accueil?.conseil})`);
@@ -133,6 +142,7 @@ Object.entries(r.decors ?? {}).forEach(([cle, nom]) => {
   if (typeof nom !== "string" || !nom) signaler("reglages.json decors", `« ${cle} » : le nom affiché manque`);
 });
 console.log(`${(r.voyages ?? []).length} voyages (${paysVus.join(", ")}), ${r.seance?.exercices} exercices par séance, ${Object.keys(r.decors ?? {}).length} décors d'étape`);
+if (Array.isArray(bonneReponse)) console.log(`Bonne réponse : ${bonneReponse.map((m) => `« ${m} »`).join(", ")}`);
 
 const compte = (l, k) => Object.entries(l.reduce((a, o) => ((a[o[k]] = (a[o[k]] ?? 0) + 1), a), {})).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`${mots.length} mots (${compte(mots, "theme")} | niveaux ${compte(mots, "niveau")})`);

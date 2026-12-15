@@ -73,7 +73,7 @@ export const DECORS = {
     + `<rect x="-400" y="144" width="730" height="12" ${F("sable")}/>`
     + `<rect x="-400" y="156" width="730" height="54" ${F("texte")}/>${vague(172)}${vague(194)}`,
 
-  // Pour un voyage sans décors (LCM-13 fera ceux de Tanger → Saïdia) : une route dans la campagne.
+  // Pour un voyage sans décors (LCM-13 fera ceux de la France) : une route dans la campagne.
   route: soleil(268, 52, 20)
     + `<path d="M-400 156 H-10 q90 -22 170 -10 t170 -8 V210 H-400z" ${F("reussite")}/>`
     + `<path d="M150 210 q30 -40 130 -60" ${T("texte", 16)}/>`,
