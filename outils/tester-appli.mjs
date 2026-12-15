@@ -119,7 +119,7 @@ function voixSimulee() {
   verifier(await page.getByRole("button").count() === 4 && await page.locator(".principal").count() === 1, "carte : un seul gros bouton (Rouler), Accueil, Mes voyages et Écouter");
   await capture(page, "1-accueil");
   await cliquer(page, "Rouler");
-  verifier((await page.locator(".tag").innerText()).includes("Lire · niveau 1"), "« Rouler » lance une séance, au niveau 1 de « Lire »");
+  verifier((await page.locator(".tag").innerText()).trim() === "Lire" && (await exercice(page)).niveau === 1, "« Rouler » lance une séance, au niveau 1 de « Lire » ; l'en-tête dit seulement « Lire »");
   await capture(page, "3-exercice");
   for (let i = 0; i < 5; i++) await repondre(page);
   verifier(await page.locator(".exo").isVisible(), "5 exercices faits : la séance continue");
@@ -444,7 +444,7 @@ const largeurBarre = (page) => page.locator(".barre i").evaluate((e) => parseFlo
   await cliquer(page, "Rouler");
   const e = await exercice(page);
   const tag = (await page.locator(".tag").innerText()).replace(/[\u00A0\u202F]/g, " ");
-  verifier(e.niveau === 3 && e.nq === 3 && tag === "Lire · niveau 3" && !/Question/.test(await texteBas(page)), `niveau 3 : « ${tag} » en haut, sans « Question 1 sur 3 »`);
+  verifier(e.niveau === 3 && e.nq === 3 && tag === "Lire" && !/Question|niveau/i.test(await texteBas(page)), `niveau 3 : « ${tag} » seul en haut, sans « Question 1 sur 3 » ni le niveau`);
   verifier(await largeurBarre(page) === 0, "la barre part de 0 au début de la séance");
   await capture(page, "13-niveau3-question1");
   const etapes = [];
@@ -470,6 +470,7 @@ const largeurBarre = (page) => page.locator(".barre i").evaluate((e) => parseFlo
   await cliquer(page, "Rouler");
   await page.locator(".choix-btn").nth((await exercice(page)).bonne).click(); await cliquer(page, "Valider");
   verifier(await largeurBarre(page) === +(100 / 6).toFixed(1), `niveau 1 : la barre avance d'un exercice sur 6 (${await largeurBarre(page)} %)`);
+  verifier(!/niveau/i.test(await texteBas(page)), "niveau 1 : le niveau n'est jamais affiché");
   await ctx.close();
 }
 

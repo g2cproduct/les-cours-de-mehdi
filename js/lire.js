@@ -173,12 +173,12 @@ export function avanceeSeance(ex, faits, total) {
 const attrsH1 = 'tabindex="-1"';
 
 // ctx : { km (total de la section), fraction (de la séance déjà faite, voir avanceeSeance), gain (km gagnés à cet exercice) }
-// En haut, le même repère à tous les niveaux : « Lire · niveau 3 ». La barre est le seul repère de progression (LCM-21).
+// En haut, « Lire » seul, à tous les niveaux : le niveau n'est jamais affiché à Mehdi (CHARTE.md § 7, LCM-21).
+// La barre est le seul repère de progression.
 export function ecranLire(ex, ctx) {
   const Q = ex.questions[ex.q], final = fini(ex);
-  const niveau = `Lire · niveau ${ex.niveau}`;
   const gain = final && derniereQuestion(ex) && ctx.gain ? `<span class="gain">+${nombre(ctx.gain)} km</span>` : "";
-  const entete = `<div class="entete-lire"><div class="ligne"><span class="tag">${esc(niveau)}</span><span class="km-total">${gain}<b>${esc(nombre(ctx.km) + " km")}</b></span></div>
+  const entete = `<div class="entete-lire"><div class="ligne"><span class="tag">Lire</span><span class="km-total">${gain}<b>${esc(nombre(ctx.km) + " km")}</b></span></div>
     <div class="barre" aria-hidden="true"><i style="width:${(ctx.fraction * 100).toFixed(1)}%"></i></div></div>`;
 
   // La consigne, ou à défaut la question, est le titre de l'écran.

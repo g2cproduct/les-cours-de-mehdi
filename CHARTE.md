@@ -139,6 +139,7 @@ L'appli ne doit jamais fatiguer ni stresser. **Ces règles passent avant tout le
 | Temps | **Aucun chronomètre, aucun compte à rebours**, aucune limite de temps pour répondre. Le temps passé n'est jamais affiché à Mehdi. |
 | Animations | Seulement des **fondus de moins de 0,3 s**. Rien qui clignote, ne vibre ou ne défile tout seul. Pas de confettis. Si « Réduire les animations » est activé sur l'iPhone : aucune animation. |
 | Résultats | Pas de note, de score, de pourcentage ni de classement. On affiche seulement les kilomètres gagnés. |
+| Niveau | Le niveau n'est **jamais affiché à Mehdi** : en séance, l'en-tête dit seulement « Lire ». Le niveau change sans que l'appli le dise ; écrit, il ressemblerait à une note. Il sert à l'accompagnant, dans le bilan (LCM-21, validé le 15/12/2026). |
 | Difficulté | Si un exercice est raté deux fois de suite, le suivant est plus facile, sans le dire à Mehdi. Ces adaptations sont visibles dans la partie accompagnant et dans le bilan. |
 | Sortie | On peut quitter à tout moment. Rien n'est perdu et rien ne lui est reproché au retour. |
 
@@ -152,6 +153,7 @@ Les valeurs chiffrées (6 exercices, 20 minutes, 22 h, 10 km, 20 km) sont regrou
 - [ ] Un bouton 🔊 Écouter, à droite de la consigne et de chaque texte.
 - [ ] Le texte tient sans défiler, en 24 px minimum.
 - [ ] Les exemples parlent de voitures, de mécanique ou de foot, dans une situation de la vie de famille ou entre amis.
+- [ ] Aucun niveau, note ou score affiché à Mehdi.
 - [ ] Aucun mot qui juge (« faux », « erreur », « raté », « nul »), aucun rouge.
 - [ ] Aucun chronomètre, aucune animation de plus de 0,3 s.
 - [ ] Le ton est celui d'un adulte qui parle à un adulte.
