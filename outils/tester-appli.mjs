@@ -444,20 +444,21 @@ const largeurBarre = (page) => page.locator(".barre i").evaluate((e) => parseFlo
   await cliquer(page, "Rouler");
   const e = await exercice(page);
   const tag = (await page.locator(".tag").innerText()).replace(/[\u00A0\u202F]/g, " ");
-  verifier(e.niveau === 3 && e.nq === 3 && tag === "Lire" && !/Question|niveau/i.test(await texteBas(page)), `niveau 3 : « ${tag} » seul en haut, sans « Question 1 sur 3 » ni le niveau`);
+  verifier(e.niveau === 3 && e.nq >= 2 && tag === "Lire" && !/Question|niveau/i.test(await texteBas(page)), `niveau 3 : « ${tag} » seul en haut, sans « Question 1 sur ${e.nq} » ni le niveau`);
   verifier(await largeurBarre(page) === 0, "la barre part de 0 au début de la séance");
   await capture(page, "13-niveau3-question1");
   const etapes = [];
-  for (let q = 0; q < 3; q++) {
+  for (let q = 0; q < e.nq; q++) {
     const x = await exercice(page);
     await page.locator(".choix-btn").nth(x.bonne).click(); await cliquer(page, "Valider");
     etapes.push(await largeurBarre(page));
     if (q === 0) await capture(page, "14-niveau3-bonne-reponse");
     await page.locator('[data-action="continuer"]').click();
   }
-  const attendu = [1, 2, 3].map((k) => +((k / 3 / 6) * 100).toFixed(1));
+  // Un texte a 2 ou 3 questions : chaque question répondue fait avancer la barre d'un exercice divisé par ce nombre.
+  const attendu = [...Array(e.nq).keys()].map((k) => +(((k + 1) / e.nq / 6) * 100).toFixed(1));
   verifier(etapes.join() === attendu.join(), `la barre avance à chaque question répondue : ${etapes.join(" %, ")} % (attendu ${attendu.join(", ")})`);
-  verifier(await largeurBarre(page) === attendu[2], "l'exercice suivant repart de là où la barre était");
+  verifier(await largeurBarre(page) === attendu.at(-1), "l'exercice suivant repart de là où la barre était");
   for (let i = 1; i < 6; i++) await repondre(page);
   verifier(await page.locator(".gros-km").isVisible() || await page.locator(".decor.grand").isVisible(), "6 exercices : la séance se termine");
   verifier(page.erreurs.length === 0, `aucune erreur JavaScript ${page.erreurs.join(" | ")}`);
@@ -550,6 +551,18 @@ const largeurBarre = (page) => page.locator(".barre i").evaluate((e) => parseFlo
     document.querySelectorAll(".pastille").forEach((p) => { const a = r(p); if (zone && (a.top < zone.top || a.bottom > zone.bottom)) pb.push("une pastille dépasse"); });
     return pb.join(", ");
   });
+  // Le nom de l'étape (bleu nuit) ne doit être posé sur rien de foncé dans le décor (bleu nuit, vert) : on regarde,
+  // sous chaque lettre, ce qui est dessiné (bug de Rabat : la mer passait derrière le nom).
+  const nomSurFonce = () => page.evaluate(() => {
+    const zone = document.querySelector(".decor.bandeau .ou .lu-texte"), rects = [];
+    const tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) { const rg = document.createRange(); rg.selectNodeContents(tw.currentNode); rects.push(...[...rg.getClientRects()].filter((x) => x.width > 2)); }
+    const fonce = (el) => el.closest?.(".decor-svg") && /fill:var\(--c-(texte|reussite)\)|stroke:var\(--c-texte\)/.test(el.getAttribute("style") ?? "");
+    let pire = 0;
+    for (const t of rects) for (let x = t.left + 1; x < t.right; x += 2) for (let y = t.top + 1; y < t.bottom; y += 2)
+      if (document.elementsFromPoint(x, y).some(fonce)) pire = Math.max(pire, Math.round(t.bottom - y));
+    return pire;
+  });
   const pbs = [];
   let avant = 0;
   for (const v of voyagesR) {
@@ -567,6 +580,8 @@ const largeurBarre = (page) => page.locator(".barre i").evaluate((e) => parseFlo
           const pb = await probleme();
           if (pb) pbs.push(`accueil à trois sections, ${e.nom} : ${pb}`);
           await cliquer(page, "C'est parti");
+          const fonce = await nomSurFonce();
+          if (fonce) pbs.push(`carte ${e.nom} : le nom passe sur le décor foncé (${fonce} px)`);
         }
         const t = (await titre(page)).replace(/^Mans$/, "Le Mans");
         if (t !== e.nom && !(i === v.etapes.length - 1 && ecran === "accueil")) pbs.push(`${ecran} ${e.nom} : titre « ${t} »`);
